@@ -1,0 +1,176 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<title>Yılmaz Studio</title>
+<meta name="claude:search" content="Yılmaz Studio oyun stüdyosu web sitesi önizlemesi. Türkçe ve İngilizce; stüdyo tanıtımı, ilk oyun Dust &amp; Relic sayfası, basın kiti, destek ve geri bildirim bölümleri. Sıcak kâğıt tonlu, serif başlıklı, sade bir tasarım. Admin paneli ve veri tabanı henüz bağlı değil.">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<link rel="icon" href="assets/logo-icon.png">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,700&family=Manrope:wght@400;600;800&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#f6f2ea;--sf:#fff;--ink:#1d1d1f;--mut:#5f5a52;--ln:#ddd5c6;--ac:#b4532a;--ac2:#8a3d1c;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]){--bg:#17150f;--sf:#221f17;--ink:#f1ece0;--mut:#b2aa9a;--ln:#38332a;--ac:#e07a4a;--ac2:#f0a07a;color-scheme:dark}}
+:root[data-theme=dark]{--bg:#17150f;--sf:#221f17;--ink:#f1ece0;--mut:#b2aa9a;--ln:#38332a;--ac:#e07a4a;--ac2:#f0a07a;color-scheme:dark}
+html{scroll-padding-top:env(safe-area-inset-top,0px);height:100%}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:400 16px/1.65 Manrope,system-ui,sans-serif;min-height:100%}
+html[lang=tr] [lang=en],html[lang=en] [lang=tr]{display:none!important}
+h1,h2,h3{font-family:Fraunces,Georgia,serif;line-height:1.15;margin:0 0 .5em}
+h1{font-size:clamp(2.2rem,6vw,4rem)}h2{font-size:clamp(1.5rem,3.5vw,2.2rem)}h3{font-size:1.2rem}
+a{color:var(--ac2)}
+header{position:sticky;top:env(safe-area-inset-top,0px);z-index:20;display:flex;align-items:center;gap:14px;padding:10px 20px;background:var(--bg);border-bottom:1px solid var(--ln)}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);background:var(--bg);z-index:30}
+.burger{width:44px;height:44px;border:1px solid var(--ln);background:var(--sf);border-radius:10px;cursor:pointer;display:grid;place-content:center;gap:5px}
+.burger i{display:block;width:20px;height:2px;background:var(--ink)}
+.brand{background:#fff;border-radius:8px;padding:4px 8px;display:flex}.brand img{height:30px;width:auto;display:block}
+.sp{flex:1}
+.lang{display:flex;border:1px solid var(--ln);border-radius:999px;overflow:hidden;background:var(--sf)}
+.lang button{border:0;background:none;color:var(--ink);font:800 .8rem Manrope,sans-serif;padding:9px 14px;cursor:pointer}
+.lang button[aria-pressed=true]{background:var(--ink);color:var(--bg)}
+nav{position:fixed;top:0;left:0;bottom:0;width:min(320px,86vw);background:var(--sf);border-right:1px solid var(--ln);z-index:40;padding:calc(20px + env(safe-area-inset-top,0px)) 16px 20px;transform:translateX(-102%);transition:transform .25s;overflow:auto}
+nav.open{transform:none}
+nav a{display:block;padding:12px 14px;border-radius:10px;text-decoration:none;color:var(--ink);font-weight:600}
+nav a:hover,nav a.on{background:var(--bg);color:var(--ac2)}
+.scrim{position:fixed;inset:0;background:#0006;z-index:35;display:none}.scrim.show{display:block}
+main{max-width:1040px;margin:0 auto;padding:40px 20px 72px}
+.page{display:none;animation:in .35s ease}.page.on{display:block}
+@keyframes in{from{opacity:0;transform:translateY(8px)}}
+@media(prefers-reduced-motion:reduce){.page,nav{animation:none;transition:none}}
+.lead{color:var(--mut);font-size:1.15rem;max-width:60ch}
+.grid{display:grid;gap:18px;grid-template-columns:repeat(auto-fit,minmax(260px,1fr))}
+.card{background:var(--sf);border:1px solid var(--ln);border-radius:16px;padding:22px}
+.ph{aspect-ratio:16/9;border-radius:12px;background:repeating-linear-gradient(135deg,var(--bg) 0 14px,var(--ln) 14px 15px);display:grid;place-items:center;color:var(--mut);font-size:.85rem;text-align:center;padding:10px}
+.cover{background:linear-gradient(160deg,#3a2a1c,#b4532a);color:#f6e9d8;font-family:Fraunces,serif;font-size:1.6rem;border-radius:12px;aspect-ratio:16/9;display:grid;place-items:center;text-align:center;padding:12px}
+.chip{display:inline-block;font:800 .72rem Manrope,sans-serif;letter-spacing:.04em;text-transform:uppercase;padding:4px 10px;border-radius:999px;border:1px solid var(--ln);color:var(--mut);margin:0 6px 6px 0}
+.chip.warn{border-color:var(--ac);color:var(--ac2)}
+.btn{display:inline-block;padding:12px 20px;border-radius:999px;border:0;background:var(--ink);color:var(--bg);font:800 .9rem Manrope,sans-serif;text-decoration:none;cursor:pointer;margin:0 8px 8px 0}
+.btn.alt{background:none;border:1px solid var(--ink);color:var(--ink)}
+.btn[disabled],.btn.off{opacity:.5;cursor:not-allowed}
+.note{border-left:4px solid var(--ac);background:var(--sf);padding:14px 18px;border-radius:0 12px 12px 0;margin:20px 0;color:var(--mut)}
+.hero{display:grid;gap:30px;grid-template-columns:1.2fr 1fr;align-items:center;margin-bottom:56px}
+@media(max-width:760px){.hero{grid-template-columns:1fr}}
+.logobox{background:#fff;border-radius:16px;padding:16px;display:grid;place-items:center}.logobox img{max-width:100%;height:auto;display:block}
+.row{display:flex;gap:10px;flex-wrap:wrap}
+label{display:block;font-weight:600;margin:14px 0 6px}
+input,select,textarea{width:100%;padding:12px;border:1px solid var(--ln);border-radius:10px;background:var(--bg);color:var(--ink);font:inherit}
+section.s{margin-top:44px}
+details{border-bottom:1px solid var(--ln);padding:12px 0}summary{cursor:pointer;font-weight:600}
+footer{border-top:1px solid var(--ln);padding:28px 20px;text-align:center;color:var(--mut);font-size:.9rem}
+footer .logobox{display:inline-grid;padding:8px 14px;margin-bottom:12px}footer img{height:26px}
+</style>
+</head>
+<body>
+<header>
+<button class="burger" id="bg" aria-label="Menu" aria-expanded="false"><i></i><i></i><i></i></button>
+<a class="brand" href="#home" aria-label="Yılmaz Studio"><img src="assets/logo-icon.png" alt="Yılmaz Studio" style="height:30px;width:30px;object-fit:contain"></a>
+<div class="sp"></div>
+<div class="lang" role="group" aria-label="Language"><button data-l="tr">TR</button><button data-l="en">EN</button></div>
+</header>
+<div class="scrim" id="sc"></div>
+<nav id="nv">
+<a href="#home"><span lang="tr">Ana sayfa</span><span lang="en">Home</span></a>
+<a href="#games"><span lang="tr">Oyunlarımız</span><span lang="en">Our games</span></a>
+<a href="#news"><span lang="tr">Güncellemeler ve duyurular</span><span lang="en">Updates &amp; announcements</span></a>
+<a href="#devlogs"><span lang="tr">Geliştirme günlükleri</span><span lang="en">Devlogs</span></a>
+<a href="#press"><span lang="tr">Basın kiti</span><span lang="en">Press kit</span></a>
+<a href="#support"><span lang="tr">SSS ve destek</span><span lang="en">FAQ &amp; support</span></a>
+<a href="#feedback"><span lang="tr">Geri bildirim</span><span lang="en">Feedback</span></a>
+<a href="#about"><span lang="tr">Hakkımızda</span><span lang="en">About</span></a>
+<a href="#account"><span lang="tr">Giriş / Hesap oluştur</span><span lang="en">Sign in / Create account</span></a>
+</nav>
+<main>
+
+<div class="page" id="p-home">
+<div class="hero"><div>
+<h1><span lang="tr">Sakin, özenli oyunlar.</span><span lang="en">Calm, careful games.</span></h1>
+<p class="lead"><span lang="tr">Yılmaz Studio oyunlar geliştiriyor. İlk oyunumuz Dust &amp; Relic hazırlık aşamasında.</span><span lang="en">Yılmaz Studio makes games. Our first game, Dust &amp; Relic, is in development.</span></p>
+<a class="btn" href="#game-dust-relic"><span lang="tr">Dust &amp; Relic'e göz at</span><span lang="en">Explore Dust &amp; Relic</span></a>
+<a class="btn alt" href="#games"><span lang="tr">Tüm oyunlar</span><span lang="en">All games</span></a>
+</div><div class="logobox"><img src="assets/logo-main.png" alt="Yılmaz Studio"></div></div>
+<section class="s"><h2><span lang="tr">Öne çıkan oyun</span><span lang="en">Featured game</span></h2>
+<a href="#game-dust-relic" style="text-decoration:none;color:inherit"><div class="card"><div class="cover">Dust &amp; Relic<br><small style="font:600 .9rem Manrope">Salih Usta'nın Atölyesi</small></div>
+<p><span class="chip warn"><span lang="tr">Demo hazırlık aşamasında</span><span lang="en">Demo in preparation</span></span><span class="chip">PC / Steam</span></p></div></a></section>
+<section class="s"><h2><span lang="tr">Son duyurular</span><span lang="en">Latest announcements</span></h2><p class="lead"><span lang="tr">Henüz yayımlanmış duyuru yok.</span><span lang="en">No announcements published yet.</span></p></section>
+<section class="s"><h2><span lang="tr">Bizi takip edin</span><span lang="en">Follow us</span></h2>
+<a class="btn" href="https://www.youtube.com/@Yilmazstudiogames" target="_blank" rel="noopener">YouTube</a><a class="btn" href="https://www.instagram.com/yilmazstudiogames/" target="_blank" rel="noopener">Instagram</a></section>
+</div>
+
+<div class="page" id="p-games"><h1><span lang="tr">Oyunlarımız</span><span lang="en">Our games</span></h1>
+<div class="grid"><a href="#game-dust-relic" style="text-decoration:none;color:inherit"><div class="card"><div class="cover">Dust &amp; Relic</div><h3 style="margin-top:14px">Salih Usta'nın Atölyesi</h3><p style="color:var(--mut)"><span lang="tr">Sakin antika temizleme, onarma ve dükkân işletme simülasyonu.</span><span lang="en">A calm antique cleaning, repair and shop-management sim.</span></p><span class="chip">PC / Steam</span><span class="chip warn"><span lang="tr">Demo hazırlanıyor</span><span lang="en">Demo in preparation</span></span></div></a></div>
+<div class="note"><span lang="tr">Yeni oyunlar şimdilik kodla eklenir. Admin panelinden ekleme için veri tabanı kurulumu gerekiyor.</span><span lang="en">New games are currently added in code. Adding from an admin panel needs the database setup.</span></div></div>
+
+<div class="page" id="p-game-dust-relic">
+<p><a href="#games">← <span lang="tr">Oyunlarımız</span><span lang="en">Our games</span></a></p>
+<h1>Dust &amp; Relic</h1><p class="lead">Salih Usta'nın Atölyesi</p>
+<p><span class="chip"><span lang="tr">Tek oyunculu</span><span lang="en">Single player</span></span><span class="chip">PC / Steam (<span lang="tr">hedef</span><span lang="en">target</span>)</span><span class="chip warn"><span lang="tr">Demo hazırlık aşamasında</span><span lang="en">Demo in preparation</span></span></p>
+<div class="cover" style="margin:18px 0">Dust &amp; Relic</div>
+<p><span class="btn off" aria-disabled="true"><span lang="tr">Steam bağlantısı yakında</span><span lang="en">Steam link coming</span></span><span class="btn alt off" aria-disabled="true"><span lang="tr">Demo yakında</span><span lang="en">Demo coming</span></span></p>
+<div lang="tr"><p>Sakin bir antika temizleme, onarma ve dükkân işletme simülasyonu. Eski eşyaları temizleyip onarır, atölyeyi geliştirir ve Salih Usta'nın geçmişini yadigâr eşyalardan çıkan notlarla keşfedersin.</p></div>
+<div lang="en"><p>A calm antique cleaning, repair and shop-management simulation. Clean and restore old objects, grow your workshop, and uncover Salih Usta's past through notes found in keepsakes.</p></div>
+<section class="s"><h2><span lang="tr">Ekran görüntüleri ve fragman</span><span lang="en">Screenshots &amp; trailer</span></h2><div class="grid"><div class="ph"><span lang="tr">Ekran görüntüsü yok — gerçek görüntüler hazır olunca eklenecek</span><span lang="en">No screenshot yet — real images will be added when ready</span></div><div class="ph"><span lang="tr">Fragman henüz yok</span><span lang="en">No trailer yet</span></div></div></section>
+<section class="s"><h2><span lang="tr">Bilgiler</span><span lang="en">Facts</span></h2><ul>
+<li><span lang="tr">Çıkış tarihi açıklanmadı.</span><span lang="en">Release date not announced.</span></li>
+<li><span lang="tr">Çok oyunculu mod yok.</span><span lang="en">No multiplayer mode.</span></li>
+<li><span lang="tr">Gerçek parayla oyun içi satın alım yok.</span><span lang="en">No real-money in-game purchases.</span></li></ul></section>
+<section class="s"><h2><span lang="tr">Sürüm notları ve bilinen sorunlar</span><span lang="en">Patch notes &amp; known issues</span></h2><p class="lead"><span lang="tr">Henüz demo yayımlanmadı; notlar demo ile birlikte burada görünecek.</span><span lang="en">No demo released yet; notes will appear here with it.</span></p></section>
+<section class="s"><h2><span lang="tr">Erişilebilirlik</span><span lang="en">Accessibility</span></h2><p class="lead"><span lang="tr">Erişilebilirlik bilgileri henüz belirlenmedi.</span><span lang="en">Accessibility details not decided yet.</span></p></section>
+<section class="s"><h2><span lang="tr">SSS</span><span lang="en">FAQ</span></h2>
+<details><summary><span lang="tr">Çok oyunculu mu?</span><span lang="en">Is it multiplayer?</span></summary><p><span lang="tr">Hayır, tek oyunculu.</span><span lang="en">No, it is single player.</span></p></details>
+<details><summary><span lang="tr">Oyun içi satın alım var mı?</span><span lang="en">Are there in-game purchases?</span></summary><p><span lang="tr">Hayır, gerçek parayla satın alım yok.</span><span lang="en">No real-money purchases.</span></p></details>
+<details><summary><span lang="tr">Ne zaman çıkıyor?</span><span lang="en">When is it released?</span></summary><p><span lang="tr">Çıkış tarihi henüz açıklanmadı.</span><span lang="en">The release date has not been announced.</span></p></details></section>
+</div>
+
+<div class="page" id="p-news"><h1><span lang="tr">Güncellemeler ve duyurular</span><span lang="en">Updates &amp; announcements</span></h1><p class="lead"><span lang="tr">Henüz yayımlanmış duyuru yok.</span><span lang="en">Nothing published yet.</span></p><div class="note"><span lang="tr">Duyuru yazma/planlama admin paneli ve veri tabanı gerektirir — kurulum gerekiyor.</span><span lang="en">Writing and scheduling posts needs the admin panel and database — setup required.</span></div></div>
+<div class="page" id="p-devlogs"><h1><span lang="tr">Geliştirme günlükleri</span><span lang="en">Devlogs</span></h1><p class="lead"><span lang="tr">Henüz günlük yok.</span><span lang="en">No devlogs yet.</span></p><div class="note"><span lang="tr">Kurulum gerekiyor (admin paneli + veri tabanı).</span><span lang="en">Setup required (admin panel + database).</span></div></div>
+
+<div class="page" id="p-press"><h1><span lang="tr">Basın kiti</span><span lang="en">Press kit</span></h1>
+<p class="lead"><span lang="tr">Yılmaz Studio logoları. Lütfen oranını değiştirmeden ve yeniden çizmeden kullanın.</span><span lang="en">Yılmaz Studio logos. Please use them without redrawing or changing proportions.</span></p>
+<div class="grid"><div class="logobox"><img src="assets/logo-main.png" alt="Yılmaz Studio logo"></div><div class="logobox"><img src="assets/logo-icon.png" alt="YS" style="width:140px"></div><div class="logobox"><img src="assets/logo-wordmark.png" alt="Yılmaz Studio"></div></div>
+<div class="note"><span lang="tr">İndirme bağlantıları, oyun kapakları/ekran görüntüleri ve iletişim e-postası henüz eklenmedi. Gerçek dosyalar depolama kurulunca eklenecek.</span><span lang="en">Download links, game art/screenshots and a contact email are not added yet. Real files will be added once storage is set up.</span></div></div>
+
+<div class="page" id="p-support"><h1><span lang="tr">SSS ve destek</span><span lang="en">FAQ &amp; support</span></h1>
+<span class="chip warn"><span lang="tr">Taslak</span><span lang="en">Draft</span></span>
+<details open><summary><span lang="tr">Sorun veya öneri nasıl iletilir?</span><span lang="en">How do I report a bug or suggestion?</span></summary><p><span lang="tr">Geri bildirim sayfasındaki formu kullanabilirsiniz; form bağlanınca hesap gerekmeyecek.</span><span lang="en">Use the Feedback page; no account will be required once the form is connected.</span></p></details>
+<details><summary><span lang="tr">Topluluk kuralları ve yardım merkezi</span><span lang="en">Community rules &amp; help center</span></summary><p><span lang="tr">Henüz yazılmadı — metinleri sen onaylayınca eklenecek.</span><span lang="en">Not written yet — will be added once you approve the text.</span></p></details></div>
+
+<div class="page" id="p-feedback"><h1><span lang="tr">Geri bildirim</span><span lang="en">Feedback</span></h1>
+<div class="note"><b><span lang="tr">Bu form şu an çalışmıyor.</span><span lang="en">This form is not working yet.</span></b> <span lang="tr">Mesajı kaydedecek bir veri tabanı bağlı değil; bu yüzden gönderme kapalı. Alanlar yalnızca önizleme.</span><span lang="en">No database is connected to store messages, so sending is disabled. Fields are preview only.</span></div>
+<div class="card"><fieldset disabled style="border:0;padding:0;margin:0">
+<label><span lang="tr">Oyun</span><span lang="en">Game</span></label><select><option>Dust &amp; Relic</option></select>
+<label><span lang="tr">Kategori</span><span lang="en">Category</span></label><select><option lang="tr">Hata</option><option lang="tr">Öneri</option><option lang="tr">Diğer</option></select>
+<label><span lang="tr">Açıklama ve tekrar etme adımları</span><span lang="en">Description and steps to reproduce</span></label><textarea rows="4"></textarea>
+<label><span lang="tr">Bilgisayar bilgisi (isteğe bağlı)</span><span lang="en">PC specs (optional)</span></label><input>
+<label><span lang="tr">E-posta (isteğe bağlı)</span><span lang="en">Email (optional)</span></label><input type="email"><br>
+<button class="btn" disabled><span lang="tr">Gönder (kurulum gerekiyor)</span><span lang="en">Send (setup required)</span></button></fieldset></div></div>
+
+<div class="page" id="p-about"><h1><span lang="tr">Hakkımızda</span><span lang="en">About</span></h1>
+<div class="logobox" style="max-width:420px"><img src="assets/logo-wordmark.png" alt="Yılmaz Studio"></div>
+<p class="lead" style="margin-top:20px"><span lang="tr">Yılmaz Studio, oyun geliştiren bir stüdyo. Ekip ve hikâye metnini sen yazınca buraya ekleyeceğim; bilgi uydurmuyorum.</span><span lang="en">Yılmaz Studio is a game development studio. The team and story text will be added once you write it; nothing is invented here.</span></p></div>
+
+<div class="page" id="p-account"><h1><span lang="tr">Giriş / Hesap oluştur</span><span lang="en">Sign in / Create account</span></h1>
+<div class="note"><span lang="tr"><b>Kurulum gerekiyor.</b> Hesaplar, roller (admin/editör) ve parola yönetimi güvenli bir sunucu servisi (ör. Supabase) olmadan çalışmaz. Bu önizlemede giriş formu bilerek yok; sahte giriş göstermiyorum. Ziyaretçiler hesap olmadan siteyi gezebilir.</span><span lang="en"><b>Setup required.</b> Accounts, roles (admin/editor) and password handling cannot work without a secure backend service (e.g. Supabase). There is deliberately no login form in this preview, to avoid a fake one. Visitors can browse without an account.</span></div></div>
+
+</main>
+<footer>
+<div class="logobox"><img src="assets/logo-wordmark.png" alt="Yılmaz Studio"></div>
+<div><a href="https://www.youtube.com/@Yilmazstudiogames" target="_blank" rel="noopener">YouTube</a> · <a href="https://www.instagram.com/yilmazstudiogames/" target="_blank" rel="noopener">Instagram</a></div>
+<p><span lang="tr">Bu önizleme analitik veya çerez kullanmaz. Tarayıcıda yalnızca seçtiğiniz dil saklanır. Gizlilik politikası yayından önce eklenecek.</span><span lang="en">This preview uses no analytics or cookies. Only your chosen language is stored in the browser. A privacy policy will be added before launch.</span></p>
+</footer>
+<script>
+(function(){
+var pages=["home","games","game-dust-relic","news","devlogs","press","support","feedback","about","account"];
+var nv=document.getElementById("nv"),sc=document.getElementById("sc"),bg=document.getElementById("bg");
+function lang(l){document.documentElement.lang=l;document.querySelectorAll(".lang button").forEach(function(b){b.setAttribute("aria-pressed",String(b.dataset.l===l))});try{localStorage.setItem("lang",l)}catch(e){}}
+var s=null;try{s=localStorage.getItem("lang")}catch(e){}
+lang(s==="tr"||s==="en"?s:((navigator.language||"").toLowerCase().indexOf("en")===0?"en":"tr"));
+document.querySelectorAll(".lang button").forEach(function(b){b.onclick=function(){lang(b.dataset.l)}});
+function menu(o){nv.classList.toggle("open",o);sc.classList.toggle("show",o);bg.setAttribute("aria-expanded",String(o))}
+bg.onclick=function(){menu(!nv.classList.contains("open"))};sc.onclick=function(){menu(false)};
+function route(){var h=(location.hash||"#home").slice(1);if(pages.indexOf(h)<0)h="home";
+document.querySelectorAll(".page").forEach(function(p){p.classList.toggle("on",p.id==="p-"+h)});
+document.querySelectorAll("nav a").forEach(function(a){a.classList.toggle("on",a.getAttribute("href")==="#"+h)});menu(false);window.scrollTo(0,0)}
+addEventListener("hashchange",route);route();
+})();
+</script>
+</body>
+</html>
