@@ -76,7 +76,7 @@ footer .logobox{display:inline-grid;padding:8px 14px;margin-bottom:12px}footer i
 <a href="#support"><span lang="tr">SSS ve destek</span><span lang="en">FAQ &amp; support</span></a>
 <a href="#feedback"><span lang="tr">Geri bildirim</span><span lang="en">Feedback</span></a>
 <a href="#about"><span lang="tr">Hakkımızda</span><span lang="en">About</span></a>
-<a href="#account"><span lang="tr">Giriş / Hesap oluştur</span><span lang="en">Sign in / Create account</span></a>
+<a href="#account"><span lang="tr">Giriş / Hesap oluştur</span><span lang="en">Sign in / Create account</span></a>\n<a href="#admin" hidden>Yönetim paneli / Admin</a>
 </nav>
 <main>
 
@@ -90,7 +90,7 @@ footer .logobox{display:inline-grid;padding:8px 14px;margin-bottom:12px}footer i
 <section class="s"><h2><span lang="tr">Öne çıkan oyun</span><span lang="en">Featured game</span></h2>
 <a href="#game-dust-relic" style="text-decoration:none;color:inherit"><div class="card"><div class="cover">Dust &amp; Relic<br><small style="font:600 .9rem Manrope">Salih Usta'nın Atölyesi</small></div>
 <p><span class="chip warn"><span lang="tr">Demo hazırlık aşamasında</span><span lang="en">Demo in preparation</span></span><span class="chip">PC / Steam</span></p></div></a></section>
-<section class="s"><h2><span lang="tr">Son duyurular</span><span lang="en">Latest announcements</span></h2><p class="lead"><span lang="tr">Henüz yayımlanmış duyuru yok.</span><span lang="en">No announcements published yet.</span></p></section>
+<section class="s"><h2><span lang="tr">Son duyurular</span><span lang="en">Latest announcements</span></h2><div id="latest-announcements" class="grid"><p>Yükleniyor…</p></div></section>
 <section class="s"><h2><span lang="tr">Bizi takip edin</span><span lang="en">Follow us</span></h2>
 <a class="btn" href="https://www.youtube.com/@Yilmazstudiogames" target="_blank" rel="noopener">YouTube</a><a class="btn" href="https://www.instagram.com/yilmazstudiogames/" target="_blank" rel="noopener">Instagram</a></section>
 </div>
@@ -120,8 +120,8 @@ footer .logobox{display:inline-grid;padding:8px 14px;margin-bottom:12px}footer i
 <details><summary><span lang="tr">Ne zaman çıkıyor?</span><span lang="en">When is it released?</span></summary><p><span lang="tr">Çıkış tarihi henüz açıklanmadı.</span><span lang="en">The release date has not been announced.</span></p></details></section>
 </div>
 
-<div class="page" id="p-news"><h1><span lang="tr">Güncellemeler ve duyurular</span><span lang="en">Updates &amp; announcements</span></h1><p class="lead"><span lang="tr">Henüz yayımlanmış duyuru yok.</span><span lang="en">Nothing published yet.</span></p><div class="note"><span lang="tr">Duyuru yazma/planlama admin paneli ve veri tabanı gerektirir — kurulum gerekiyor.</span><span lang="en">Writing and scheduling posts needs the admin panel and database — setup required.</span></div></div>
-<div class="page" id="p-devlogs"><h1><span lang="tr">Geliştirme günlükleri</span><span lang="en">Devlogs</span></h1><p class="lead"><span lang="tr">Henüz günlük yok.</span><span lang="en">No devlogs yet.</span></p><div class="note"><span lang="tr">Kurulum gerekiyor (admin paneli + veri tabanı).</span><span lang="en">Setup required (admin panel + database).</span></div></div>
+<div class="page" id="p-news"><h1><span lang="tr">Güncellemeler ve duyurular</span><span lang="en">Updates &amp; announcements</span></h1><div id="news-posts" class="grid"></div><div class="note"><span lang="tr">Duyuru yazma/planlama admin paneli ve veri tabanı gerektirir — kurulum gerekiyor.</span><span lang="en">Writing and scheduling posts needs the admin panel and database — setup required.</span></div></div>
+<div class="page" id="p-devlogs"><h1><span lang="tr">Geliştirme günlükleri</span><span lang="en">Devlogs</span></h1><div id="devlog-posts" class="grid"></div><div class="note"><span lang="tr">Kurulum gerekiyor (admin paneli + veri tabanı).</span><span lang="en">Setup required (admin panel + database).</span></div></div>
 
 <div class="page" id="p-press"><h1><span lang="tr">Basın kiti</span><span lang="en">Press kit</span></h1>
 <p class="lead"><span lang="tr">Yılmaz Studio logoları. Lütfen oranını değiştirmeden ve yeniden çizmeden kullanın.</span><span lang="en">Yılmaz Studio logos. Please use them without redrawing or changing proportions.</span></p>
@@ -134,21 +134,42 @@ footer .logobox{display:inline-grid;padding:8px 14px;margin-bottom:12px}footer i
 <details><summary><span lang="tr">Topluluk kuralları ve yardım merkezi</span><span lang="en">Community rules &amp; help center</span></summary><p><span lang="tr">Henüz yazılmadı — metinleri sen onaylayınca eklenecek.</span><span lang="en">Not written yet — will be added once you approve the text.</span></p></details></div>
 
 <div class="page" id="p-feedback"><h1><span lang="tr">Geri bildirim</span><span lang="en">Feedback</span></h1>
-<div class="note"><b><span lang="tr">Bu form şu an çalışmıyor.</span><span lang="en">This form is not working yet.</span></b> <span lang="tr">Mesajı kaydedecek bir veri tabanı bağlı değil; bu yüzden gönderme kapalı. Alanlar yalnızca önizleme.</span><span lang="en">No database is connected to store messages, so sending is disabled. Fields are preview only.</span></div>
-<div class="card"><fieldset disabled style="border:0;padding:0;margin:0">
-<label><span lang="tr">Oyun</span><span lang="en">Game</span></label><select><option>Dust &amp; Relic</option></select>
-<label><span lang="tr">Kategori</span><span lang="en">Category</span></label><select><option lang="tr">Hata</option><option lang="tr">Öneri</option><option lang="tr">Diğer</option></select>
-<label><span lang="tr">Açıklama ve tekrar etme adımları</span><span lang="en">Description and steps to reproduce</span></label><textarea rows="4"></textarea>
-<label><span lang="tr">Bilgisayar bilgisi (isteğe bağlı)</span><span lang="en">PC specs (optional)</span></label><input>
-<label><span lang="tr">E-posta (isteğe bağlı)</span><span lang="en">Email (optional)</span></label><input type="email"><br>
-<button class="btn" disabled><span lang="tr">Gönder (kurulum gerekiyor)</span><span lang="en">Send (setup required)</span></button></fieldset></div></div>
+<p class="lead"><span lang="tr">Mesajın doğrudan stüdyoya iletilir. Hesap açman gerekmez.</span><span lang="en">Send a message to the studio. No account is required.</span></p>
+<form id="feedback-form" class="card">
+<label for="fb-category"><span lang="tr">Kategori</span><span lang="en">Category</span></label>
+<select id="fb-category" required><option value="bug">Hata / Bug</option><option value="suggestion">Öneri / Suggestion</option><option value="other">Diğer / Other</option></select>
+<label for="fb-message"><span lang="tr">Mesaj</span><span lang="en">Message</span></label>
+<textarea id="fb-message" rows="5" minlength="5" maxlength="5000" required></textarea>
+<label for="fb-specs"><span lang="tr">Bilgisayar bilgisi (isteğe bağlı)</span><span lang="en">PC details (optional)</span></label><input id="fb-specs" maxlength="500">
+<label for="fb-email"><span lang="tr">E-posta (isteğe bağlı)</span><span lang="en">Email (optional)</span></label><input id="fb-email" type="email" maxlength="254">
+<button class="btn" type="submit"><span lang="tr">Gönder</span><span lang="en">Send</span></button>
+<p id="feedback-status" role="status"></p></form></div>
 
 <div class="page" id="p-about"><h1><span lang="tr">Hakkımızda</span><span lang="en">About</span></h1>
 <div class="logobox" style="max-width:420px"><img src="assets/logo-wordmark.png" alt="Yılmaz Studio"></div>
 <p class="lead" style="margin-top:20px"><span lang="tr">Yılmaz Studio, oyun geliştiren bir stüdyo. Ekip ve hikâye metnini sen yazınca buraya ekleyeceğim; bilgi uydurmuyorum.</span><span lang="en">Yılmaz Studio is a game development studio. The team and story text will be added once you write it; nothing is invented here.</span></p></div>
 
 <div class="page" id="p-account"><h1><span lang="tr">Giriş / Hesap oluştur</span><span lang="en">Sign in / Create account</span></h1>
-<div class="note"><span lang="tr"><b>Kurulum gerekiyor.</b> Hesaplar, roller (admin/editör) ve parola yönetimi güvenli bir sunucu servisi (ör. Supabase) olmadan çalışmaz. Bu önizlemede giriş formu bilerek yok; sahte giriş göstermiyorum. Ziyaretçiler hesap olmadan siteyi gezebilir.</span><span lang="en"><b>Setup required.</b> Accounts, roles (admin/editor) and password handling cannot work without a secure backend service (e.g. Supabase). There is deliberately no login form in this preview, to avoid a fake one. Visitors can browse without an account.</span></div></div>
+<div id="auth-state" class="note">Supabase bağlantısı kuruluyor…</div>
+<form id="auth-form" class="card">
+<label for="auth-email">E-posta / Email</label><input id="auth-email" type="email" autocomplete="email" required>
+<label for="auth-password"><span lang="tr">Şifre</span><span lang="en">Password</span></label><input id="auth-password" type="password" minlength="8" autocomplete="current-password" required>
+<div class="row"><button class="btn" type="submit" id="sign-in"><span lang="tr">Giriş yap</span><span lang="en">Sign in</span></button><button class="btn alt" type="button" id="sign-up"><span lang="tr">Hesap oluştur</span><span lang="en">Create account</span></button><button class="btn alt" type="button" id="sign-out" hidden><span lang="tr">Çıkış</span><span lang="en">Sign out</span></button></div>
+<p id="auth-status" role="status"></p></form>
+<div id="admin-entry" hidden><a class="btn" href="#admin">Yönetim paneli / Admin panel</a></div></div>
+
+<div class="page" id="p-admin"><h1>Yönetim paneli / Admin</h1><p id="admin-status" class="note"></p>
+<div id="admin-tools" hidden><form id="post-form" class="card"><h2>Duyuru veya günlük ekle</h2>
+<label>Tür</label><select id="post-kind"><option value="announcement">Duyuru</option><option value="devlog">Geliştirme günlüğü</option></select>
+<label>Başlık (TR)</label><input id="post-title-tr" required maxlength="180">
+<label>Başlık (EN)</label><input id="post-title-en" maxlength="180">
+<label>İçerik (TR)</label><textarea id="post-body-tr" required rows="5"></textarea>
+<label>İçerik (EN)</label><textarea id="post-body-en" rows="5"></textarea>
+<label><input id="post-published" type="checkbox" style="width:auto"> Yayımla</label>
+<button class="btn" type="submit">Kaydet</button><p id="post-status" role="status"></p></form>
+<div class="card"><h2>Geri bildirimler</h2><div id="admin-feedback">Yükleniyor…</div></div>
+<div class="card"><h2>Medya yükle</h2><input id="media-file" type="file"><button class="btn" id="upload-media" type="button">Yükle</button><p id="media-status"></p></div>
+</div></div>
 
 </main>
 <footer>
@@ -158,7 +179,7 @@ footer .logobox{display:inline-grid;padding:8px 14px;margin-bottom:12px}footer i
 </footer>
 <script>
 (function(){
-var pages=["home","games","game-dust-relic","news","devlogs","press","support","feedback","about","account"];
+var pages=["home","games","game-dust-relic","news","devlogs","press","support","feedback","about","account","admin"];
 var nv=document.getElementById("nv"),sc=document.getElementById("sc"),bg=document.getElementById("bg");
 function lang(l){document.documentElement.lang=l;document.querySelectorAll(".lang button").forEach(function(b){b.setAttribute("aria-pressed",String(b.dataset.l===l))});try{localStorage.setItem("lang",l)}catch(e){}}
 var s=null;try{s=localStorage.getItem("lang")}catch(e){}
@@ -171,6 +192,26 @@ document.querySelectorAll(".page").forEach(function(p){p.classList.toggle("on",p
 document.querySelectorAll("nav a").forEach(function(a){a.classList.toggle("on",a.getAttribute("href")==="#"+h)});menu(false);window.scrollTo(0,0)}
 addEventListener("hashchange",route);route();
 })();
+</script>
+<script type="module">
+import { createClient } from "https://esm.sh/@supabase/supabase-js@2";
+const db=createClient("https://rfvlbfiufpsupmwiwprp.supabase.co","sb_publishable_-9qaEhJuCiDotvczaGrTjQ_iGYKf-3m");
+const byId=(id)=>document.getElementById(id);
+const status=(id,msg)=>{const e=byId(id);if(e)e.textContent=msg};
+async function role(){const {data:{user}}=await db.auth.getUser();if(!user)return null;const {data}=await db.from("profiles").select("role").eq("id",user.id).maybeSingle();return data?.role||"member"}
+async function loadPosts(kind,target){const box=byId(target);if(!box)return;const {data,error}=await db.from("posts").select("id,title_tr,title_en,body_tr,body_en,created_at").eq("kind",kind).eq("published",true).order("created_at",{ascending:false});if(error){box.textContent="İçerik şu an yüklenemedi.";return}if(!data?.length){box.textContent="Henüz yayımlanmış içerik yok.";return}box.replaceChildren(...data.map(p=>{const a=document.createElement("article");a.className="card";const h=document.createElement("h3");h.textContent=document.documentElement.lang==="en"?(p.title_en||p.title_tr):p.title_tr;const body=document.createElement("p");body.textContent=document.documentElement.lang==="en"?(p.body_en||p.body_tr):p.body_tr;a.append(h,body);return a}))}
+byId("feedback-form")?.addEventListener("submit",async e=>{e.preventDefault();const b=e.submitter;b.disabled=true;const {error}=await db.from("feedback").insert({category:byId("fb-category").value,message:byId("fb-message").value.trim(),pc_specs:byId("fb-specs").value.trim()||null,contact_email:byId("fb-email").value.trim()||null});status("feedback-status",error?"Gönderilemedi; lütfen tekrar dene.":"Geri bildirimin gönderildi. Teşekkürler.");if(!error)e.target.reset();b.disabled=false});
+byId("auth-form")?.addEventListener("submit",async e=>{e.preventDefault();const {error}=await db.auth.signInWithPassword({email:byId("auth-email").value,password:byId("auth-password").value});status("auth-status",error?error.message:"Giriş yapıldı.")});
+byId("sign-up")?.addEventListener("click",async()=>{const {error}=await db.auth.signUp({email:byId("auth-email").value,password:byId("auth-password").value});status("auth-status",error?error.message:"Kayıt isteği alındı. E-postanı doğrula.")});
+byId("sign-out")?.addEventListener("click",async()=>{await db.auth.signOut();location.reload()});
+async function refreshAuth(){const {data:{user}}=await db.auth.getUser();const out=byId("sign-out"),entry=byId("admin-entry");if(out)out.hidden=!user;if(entry)entry.hidden=!user;const state=byId("auth-state");if(state)state.textContent=user?"Oturum açık: "+user.email:"Giriş yapmadın.";const r=await role();const adminNav=document.querySelector('nav a[href="#admin"]');if(adminNav)adminNav.hidden=!(r==="admin"||r==="editor");const tools=byId("admin-tools");if(tools)tools.hidden=!(r==="admin"||r==="editor");const ast=byId("admin-status");if(ast)ast.textContent=!user?"Yönetim için giriş yap.":(r==="admin"||r==="editor"?"Yetkili oturum.":"Bu hesapta yönetim yetkisi yok.");if(r==="admin"||r==="editor")await loadFeedback()}
+async function loadFeedback(){const box=byId("admin-feedback");if(!box)return;const {data,error}=await db.from("feedback").select("category,message,contact_email,status,created_at").order("created_at",{ascending:false}).limit(50);if(error){box.textContent="Geri bildirimler yüklenemedi.";return}box.replaceChildren(...(data||[]).map(f=>{const d=document.createElement("p");d.textContent=f.category+" · "+f.status+" · "+f.message+(f.contact_email?" · "+f.contact_email:"");return d}))}
+byId("post-form")?.addEventListener("submit",async e=>{e.preventDefault();const {data:{user}}=await db.auth.getUser();const {error}=await db.from("posts").insert({kind:byId("post-kind").value,title_tr:byId("post-title-tr").value,title_en:byId("post-title-en").value||null,body_tr:byId("post-body-tr").value,body_en:byId("post-body-en").value||null,published:byId("post-published").checked,created_by:user?.id});status("post-status",error?"Kaydedilemedi: "+error.message:"İçerik kaydedildi.");if(!error)e.target.reset()});
+byId("upload-media")?.addEventListener("click",async()=>{const f=byId("media-file").files[0];if(!f)return status("media-status","Önce dosya seç.");const {data:{user}}=await db.auth.getUser();const path=Date.now()+"-"+f.name.replace(/[^a-zA-Z0-9._-]/g,"_");const up=await db.storage.from("studio-media").upload(path,f,{upsert:false});if(up.error)return status("media-status",up.error.message);const {error}=await db.from("media_assets").insert({title:f.name,file_path:path,file_type:"other",uploaded_by:user.id});status("media-status",error?"Dosya yüklendi, kayıt eklenemedi.":"Dosya yüklendi.")});
+db.auth.onAuthStateChange(()=>{setTimeout(refreshAuth,0)});
+refreshAuth();loadPosts("announcement","latest-announcements");loadPosts("devlog","latest-devlogs");
+document.querySelectorAll('nav a[href="#news"]').forEach(a=>a.addEventListener("click",()=>loadPosts("announcement","news-posts")));
+document.querySelectorAll('nav a[href="#devlogs"]').forEach(a=>a.addEventListener("click",()=>loadPosts("devlog","devlog-posts")));
 </script>
 </body>
 </html>
