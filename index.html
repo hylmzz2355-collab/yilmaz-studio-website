@@ -313,8 +313,8 @@ byId("post-form")?.addEventListener("submit",async e=>{e.preventDefault();const 
 byId("upload-media")?.addEventListener("click",async()=>{const f=byId("media-file").files[0];if(!f)return status("media-status","Önce dosya seç.");const {data:{user}}=await db.auth.getUser();const path=Date.now()+"-"+f.name.replace(/[^a-zA-Z0-9._-]/g,"_");const up=await db.storage.from("studio-media").upload(path,f,{upsert:false});if(up.error)return status("media-status",up.error.message);const {error}=await db.from("media_assets").insert({title:f.name,file_path:path,file_type:"other",uploaded_by:user.id});status("media-status",error?"Dosya yüklendi, kayıt eklenemedi.":"Dosya yüklendi.")});
 db.auth.onAuthStateChange(()=>{setTimeout(refreshAuth,0)});
 refreshAuth();loadPosts("announcement","latest-announcements");
-document.querySelectorAll('nav a[href="#news"]').forEach(a=>a.addEventListener("click",()=>loadPosts("announcement","news-posts")));
-document.querySelectorAll('nav a[href="#devlogs"]').forEach(a=>a.addEventListener("click",()=>loadPosts("devlog","devlog-posts")));
+function loadForHash(){const h=(location.hash||"").slice(1);if(h==="news")loadPosts("announcement","news-posts");else if(h==="devlogs")loadPosts("devlog","devlog-posts")}
+addEventListener("hashchange",loadForHash);loadForHash();
 </script>
 </body>
 </html>
