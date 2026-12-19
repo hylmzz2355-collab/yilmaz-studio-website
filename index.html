@@ -2,13 +2,13 @@
 <html lang="tr">
 <head>
 <meta charset="utf-8">
-<title>Yılmaz Studio | Sakin, özenli oyunlar</title>
-<meta name="description" content="Yılmaz Studio sakin, özenli oyunlar geliştiriyor. İlk oyunumuz Salih Usta'nın atölyesinde geçen rahat bir antika temizleme, onarım ve dükkân simülasyonu.">
+<title>Mendery | Yılmaz Studio</title>
+<meta name="description" content="Yılmaz Studio sakin, özenli oyunlar geliştiriyor. İlk oyunumuz Mendery, Salih Usta'nın atölyesinde geçen rahat bir antika temizleme, onarım ve dükkân simülasyonu.">
 <link rel="canonical" href="https://yilmazstudio.com/">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Yılmaz Studio">
-<meta property="og:title" content="Yılmaz Studio | Sakin, özenli oyunlar">
-<meta property="og:description" content="Sakin, özenli oyunlar. İlk oyunumuz rahat bir antika temizleme, onarım ve dükkân simülasyonu.">
+<meta property="og:title" content="Mendery | Yılmaz Studio">
+<meta property="og:description" content="Sakin, özenli oyunlar. İlk oyunumuz Mendery: rahat bir antika temizleme, onarım ve dükkân simülasyonu.">
 <meta property="og:url" content="https://yilmazstudio.com/">
 <meta property="og:image" content="https://yilmazstudio.com/assets/og-image.png">
 <meta property="og:image:width" content="1200">
@@ -141,6 +141,9 @@ footer p{margin:6px 0}
 .thumb{width:100%;aspect-ratio:16/9;object-fit:cover;border-radius:10px;background:var(--ln)}
 .btn.sm{padding:7px 12px;font-size:.8rem;margin:4px 6px 0 0}.btn.danger{background:#a33}
 .inline{display:flex;gap:8px;align-items:center}.inline input[type=checkbox]{width:auto}
+.acct{padding:8px 14px;border-radius:999px;border:1px solid var(--ln);background:var(--sf);color:var(--ink);text-decoration:none;font:700 .85rem Manrope,sans-serif;white-space:nowrap}.acct:hover{color:var(--ac2)}
+.btn.google{background:#fff;color:#1f1f1f;border:1px solid #dadce0}
+@media(max-width:480px){.acct{padding:7px 10px}}
 </style>
 </head>
 <body>
@@ -156,6 +159,7 @@ footer p{margin:6px 0}
 <a class="cta" href="#demo">Demo</a>
 </div>
 <div class="sp"></div>
+<a class="acct" id="acct-link" href="#account"><span lang="tr">Giriş yap</span><span lang="en">Sign in</span></a>
 <div class="lang" role="group" aria-label="Language"><button data-l="tr">TR</button><button data-l="en">EN</button></div>
 </header>
 <div class="scrim" id="sc"></div>
@@ -170,6 +174,7 @@ footer p{margin:6px 0}
 <a href="#support"><span lang="tr">SSS ve destek</span><span lang="en">FAQ &amp; support</span></a>
 <a href="#feedback"><span lang="tr">Geri bildirim ve sorun bildir</span><span lang="en">Feedback &amp; bug reports</span></a>
 <a href="#about"><span lang="tr">Hakkımızda</span><span lang="en">About</span></a>
+<a href="#account" id="acct-nav"><span lang="tr">Hesabım / Giriş</span><span lang="en">My account / Sign in</span></a>
 <a href="#admin" id="admin-nav" hidden>Yönetim paneli <span class="badge" id="admin-nav-badge" hidden></span></a>
 </nav>
 <main>
@@ -178,12 +183,12 @@ footer p{margin:6px 0}
 <div class="hero"><div>
 <p class="eyebrow">Yılmaz Studio</p>
 <h1><span lang="tr">Sakin, özenli oyunlar.</span><span lang="en">Calm, careful games.</span></h1>
-<p class="lead"><span lang="tr">Yılmaz Studio oyunlar geliştiriyor. İlk oyunumuz <span data-game>Dust &amp; Relic</span> hazırlık aşamasında.</span><span lang="en">Yılmaz Studio makes games. Our first game, <span data-game>Dust &amp; Relic</span>, is in development.</span></p>
-<a class="btn" href="#game"><span lang="tr">Oyunu keşfet</span><span lang="en">Explore the game</span></a>
+<p class="lead"><span lang="tr">Yılmaz Studio oyunlar geliştiriyor. İlk oyunumuz <span data-game>Mendery</span> hazırlık aşamasında.</span><span lang="en">Yılmaz Studio makes games. Our first game, <span data-game>Mendery</span>, is in development.</span></p>
+<a class="btn" href="#mendery"><span lang="tr">Oyunu keşfet</span><span lang="en">Explore the game</span></a>
 <a class="btn alt" href="#games"><span lang="tr">Tüm oyunlar</span><span lang="en">All games</span></a>
 <div class="stores" data-stores></div>
-</div><a href="#game" style="text-decoration:none" aria-label="Oyun sayfası / Game page"><div class="cover big"><div><span data-game>Dust &amp; Relic</span><small>Salih Usta'nın Atölyesi</small></div></div></a></div>
-<section class="s"><p class="eyebrow"><span lang="tr">İlk oyunumuz</span><span lang="en">Our first game</span></p><h2><span data-game>Dust &amp; Relic</span></h2>
+</div><a href="#mendery" style="text-decoration:none" aria-label="Mendery"><div class="cover big"><div><span data-game>Mendery</span><small>Salih Usta'nın Atölyesi</small></div></div></a></div>
+<section class="s"><p class="eyebrow"><span lang="tr">İlk oyunumuz</span><span lang="en">Our first game</span></p><h2><span data-game>Mendery</span></h2>
 <p class="lead"><span lang="tr">Büyükbabandan kalan antika dükkânında eşyaları temizle, onar ve sat; yadigârlardan çıkan notlarla Salih Usta'nın hikâyesini keşfet.</span><span lang="en">Clean, repair and sell antiques in the shop your grandfather left you, and uncover Salih Usta's story through notes hidden in his keepsakes.</span></p>
 <div class="grid" style="margin-top:20px">
 <div class="card feat"><div class="n">01</div><h3><span lang="tr">Temizle</span><span lang="en">Clean</span></h3><p><span lang="tr">Fırçalar, süngerler ve fısfıslarla çamuru, tozu, lekeyi ve pası katman katman sök.</span><span lang="en">Strip away mud, dust, stains and rust layer by layer with brushes, sponges and sprays.</span></p></div>
@@ -191,7 +196,7 @@ footer p{margin:6px 0}
 <div class="card feat"><div class="n">03</div><h3><span lang="tr">Hikâyeyi keşfet</span><span lang="en">Uncover the story</span></h3><p><span lang="tr">Salih Usta'nın yadigârlarından çıkan notları ve fotoğrafları Hatıra Defteri'nde topla.</span><span lang="en">Collect the notes and photos from Salih Usta's keepsakes in his Memory Book.</span></p></div>
 </div>
 <p style="margin-top:20px"><span class="chip warn"><span lang="tr">Demo hazırlık aşamasında</span><span lang="en">Demo in preparation</span></span><span class="chip">PC</span><span class="chip"><span lang="tr">Tek oyunculu</span><span lang="en">Single player</span></span></p>
-<a class="btn" href="#game"><span lang="tr">Oyun sayfasına git</span><span lang="en">Go to the game page</span></a></section>
+<a class="btn" href="#mendery"><span lang="tr">Oyun sayfasına git</span><span lang="en">Go to the game page</span></a></section>
 <section class="s" id="ba-home" hidden><h2><span lang="tr">Önce ve sonra</span><span lang="en">Before and after</span></h2><div data-ba></div></section>
 <section class="s" id="latest-section" hidden><h2><span lang="tr">Son duyurular</span><span lang="en">Latest announcements</span></h2><div id="latest-announcements" class="grid"></div></section>
 <section class="s"><h2><span lang="tr">Demo çıkınca haber al</span><span lang="en">Get notified when the demo is out</span></h2><div data-nl></div></section>
@@ -201,14 +206,14 @@ footer p{margin:6px 0}
 </div>
 
 <div class="page" id="p-games"><h1><span lang="tr">Oyunlarımız</span><span lang="en">Our games</span></h1>
-<div class="grid"><a href="#game" style="text-decoration:none;color:inherit"><div class="card"><div class="cover"><span data-game>Dust &amp; Relic</span></div><h3 style="margin-top:14px">Salih Usta'nın Atölyesi</h3><p style="color:var(--mut)"><span lang="tr">Sakin antika temizleme, onarma ve dükkân işletme simülasyonu.</span><span lang="en">A calm antique cleaning, repair and shop-management sim.</span></p><span class="chip">PC</span><span class="chip warn"><span lang="tr">Demo hazırlanıyor</span><span lang="en">Demo in preparation</span></span></div></a></div></div>
+<div class="grid"><a href="#mendery" style="text-decoration:none;color:inherit"><div class="card"><div class="cover"><span data-game>Mendery</span></div><h3 style="margin-top:14px">Salih Usta'nın Atölyesi</h3><p style="color:var(--mut)"><span lang="tr">Sakin antika temizleme, onarma ve dükkân işletme simülasyonu.</span><span lang="en">A calm antique cleaning, repair and shop-management sim.</span></p><span class="chip">PC</span><span class="chip warn"><span lang="tr">Demo hazırlanıyor</span><span lang="en">Demo in preparation</span></span></div></a></div></div>
 
-<div class="page" id="p-game">
+<div class="page" id="p-mendery">
 <p><a href="#games">← <span lang="tr">Oyunlarımız</span><span lang="en">Our games</span></a></p>
-<h1><span data-game>Dust &amp; Relic</span></h1><p class="lead">Salih Usta'nın Atölyesi</p>
+<h1><span data-game>Mendery</span></h1><p class="lead">Salih Usta'nın Atölyesi</p>
 <p><span class="chip"><span lang="tr">Tek oyunculu</span><span lang="en">Single player</span></span><span class="chip">PC</span><span class="chip warn"><span lang="tr">Demo hazırlık aşamasında</span><span lang="en">Demo in preparation</span></span></p>
 <div id="trailer-box" class="video" style="margin:18px 0" hidden></div>
-<div class="cover" id="game-cover" style="margin:18px 0"><span data-game>Dust &amp; Relic</span></div>
+<div class="cover" id="game-cover" style="margin:18px 0"><span data-game>Mendery</span></div>
 <div class="stores"><a class="btn" href="#demo"><span lang="tr">Demo</span><span lang="en">Demo</span></a></div>
 <div class="stores" data-stores></div>
 <div lang="tr"><p>Büyükbaban Salih Usta'dan eski bir antika tamir dükkânı miras kaldı, ama onu pek tanımıyordun. Müşterilerin getirdiği eşyaları temizle, kırık parçaları onar, satın aldığın antikaları vitrinde sat. Dükkândaki yadigâr eşyaları temizledikçe içlerinden çıkan notlar ve fotoğraflarla Salih Usta'nın hikâyesini adım adım keşfet.</p></div>
@@ -233,7 +238,7 @@ footer p{margin:6px 0}
 <details><summary><span lang="tr">Demoyu nereden indirebilirim?</span><span lang="en">Where can I get the demo?</span></summary><p><span lang="tr">Demo çıktığında <a href="#demo">demo sayfasında</a> ve itch.io'da olacak.</span><span lang="en">When it is out, it will be on the <a href="#demo">demo page</a> and on itch.io.</span></p></details></section>
 </div>
 
-<div class="page" id="p-demo"><h1><span lang="tr"><span data-game>Dust &amp; Relic</span> demosu</span><span lang="en"><span data-game>Dust &amp; Relic</span> demo</span></h1>
+<div class="page" id="p-demo"><h1><span lang="tr"><span data-game>Mendery</span> demosu</span><span lang="en"><span data-game>Mendery</span> demo</span></h1>
 <div id="demo-ready" hidden>
 <p class="lead"><span lang="tr">Demo hazır. Windows için indirip hemen oynayabilirsin.</span><span lang="en">The demo is ready. Download it for Windows and start playing.</span></p>
 <div class="card"><ul class="facts"><li><b><span lang="tr">Sürüm</span><span lang="en">Version</span></b> <span data-text="demo_version">-</span></li><li><b><span lang="tr">Boyut</span><span lang="en">Size</span></b> <span data-text="demo_size">-</span></li><li><b>Platform</b> Windows (PC)</li><li><b><span lang="tr">Süre</span><span lang="en">Length</span></b> <span lang="tr">yaklaşık 45–60 dakika</span><span lang="en">about 45–60 minutes</span></li></ul>
@@ -248,11 +253,11 @@ footer p{margin:6px 0}
 </div>
 
 <div class="page" id="p-roadmap"><h1><span lang="tr">Yol haritası</span><span lang="en">Roadmap</span></h1>
-<p class="lead"><span lang="tr"><span data-game>Dust &amp; Relic</span> için planladığımız adımlar. Tarihler hedeftir, değişebilir.</span><span lang="en">The steps we have planned for <span data-game>Dust &amp; Relic</span>. Dates are targets and may change.</span></p>
+<p class="lead"><span lang="tr"><span data-game>Mendery</span> için planladığımız adımlar. Tarihler hedeftir, değişebilir.</span><span lang="en">The steps we have planned for <span data-game>Mendery</span>. Dates are targets and may change.</span></p>
 <ul class="rm" id="roadmap-list"></ul></div>
 
 <div class="page" id="p-news"><h1><span lang="tr">Güncellemeler ve duyurular</span><span lang="en">Updates &amp; announcements</span></h1><div id="news-posts" class="grid"></div></div>
-<div class="page" id="p-devlogs"><h1><span lang="tr">Geliştirme günlükleri</span><span lang="en">Devlogs</span></h1><p class="lead"><span lang="tr"><span data-game>Dust &amp; Relic</span> oyununun nasıl geliştiğini adım adım anlatıyoruz.</span><span lang="en">How <span data-game>Dust &amp; Relic</span> is coming together, step by step.</span></p><div id="devlog-posts" class="grid"></div><div data-nl style="margin-top:24px"></div></div>
+<div class="page" id="p-devlogs"><h1><span lang="tr">Geliştirme günlükleri</span><span lang="en">Devlogs</span></h1><p class="lead"><span lang="tr"><span data-game>Mendery</span> oyununun nasıl geliştiğini adım adım anlatıyoruz.</span><span lang="en">How <span data-game>Mendery</span> is coming together, step by step.</span></p><div id="devlog-posts" class="grid"></div><div data-nl style="margin-top:24px"></div></div>
 
 <div class="page" id="p-press"><h1><span lang="tr">Basın kiti</span><span lang="en">Press kit</span></h1>
 <p class="lead"><span lang="tr">Yılmaz Studio logoları. Lütfen oranını değiştirmeden ve yeniden çizmeden kullanın.</span><span lang="en">Yılmaz Studio logos. Please use them without redrawing or changing proportions.</span></p>
@@ -262,7 +267,7 @@ footer p{margin:6px 0}
 <div class="card"><div class="logobox"><img src="assets/logo-wordmark.png" alt="Yılmaz Studio"></div><a class="dl" data-download="logo-wordmark" href="assets/logo-wordmark.png" download><span lang="tr">Yazı logosu (PNG) indir</span><span lang="en">Download wordmark (PNG)</span></a></div>
 </div>
 <section class="s"><h2><span lang="tr">Oyun bilgileri</span><span lang="en">Fact sheet</span></h2><div class="card"><ul class="facts">
-<li><b><span lang="tr">Oyun</span><span lang="en">Game</span></b> <span data-game>Dust &amp; Relic</span>: Salih Usta'nın Atölyesi</li>
+<li><b><span lang="tr">Oyun</span><span lang="en">Game</span></b> <span data-game>Mendery</span>: Salih Usta'nın Atölyesi</li>
 <li><b><span lang="tr">Geliştirici</span><span lang="en">Developer</span></b> Yılmaz Studio</li>
 <li><b><span lang="tr">Tür</span><span lang="en">Genre</span></b> <span lang="tr">Rahat antika temizleme, onarım ve dükkân simülasyonu</span><span lang="en">Cozy antique cleaning, repair and shop sim</span></li>
 <li><b>Platform</b> PC</li>
@@ -291,11 +296,12 @@ footer p{margin:6px 0}
 <div class="hp" aria-hidden="true"><label for="fb-website">Website</label><input id="fb-website" tabindex="-1" autocomplete="off"></div>
 <button class="btn" type="submit"><span lang="tr">Gönder</span><span lang="en">Send</span></button>
 <p id="feedback-status" role="status"></p>
+<p class="small" id="fb-account-hint" hidden><span lang="tr">Giriş yaptığın için bu bildirimi <a href="#account">Hesabım</a> sayfasından takip edebilirsin.</span><span lang="en">You are signed in, so you can follow this report on <a href="#account">My account</a>.</span></p>
 <p style="color:var(--mut);font-size:.9rem"><span lang="tr">E-posta adresini yalnızca sana dönüş yapmak için kullanırız. Ayrıntılar: <a href="#privacy">Gizlilik politikası</a>.</span><span lang="en">We only use your email to reply to you. Details: <a href="#privacy">Privacy policy</a>.</span></p></form></div>
 
 <div class="page" id="p-about"><h1><span lang="tr">Hakkımızda</span><span lang="en">About</span></h1>
 <div class="logobox" style="max-width:420px"><img src="assets/logo-wordmark.png" alt="Yılmaz Studio"></div>
-<p class="lead" style="margin-top:20px"><span lang="tr">Yılmaz Studio sakin, özenli oyunlar geliştiren bir oyun stüdyosu. İlk oyunumuz <a href="#game"><span data-game>Dust &amp; Relic</span></a> şu anda geliştiriliyor.</span><span lang="en">Yılmaz Studio is a game studio making calm, careful games. Our first game, <a href="#game"><span data-game>Dust &amp; Relic</span></a>, is in development.</span></p>
+<p class="lead" style="margin-top:20px"><span lang="tr">Yılmaz Studio sakin, özenli oyunlar geliştiren bir oyun stüdyosu. İlk oyunumuz <a href="#mendery"><span data-game>Mendery</span></a> şu anda geliştiriliyor.</span><span lang="en">Yılmaz Studio is a game studio making calm, careful games. Our first game, <a href="#mendery"><span data-game>Mendery</span></a>, is in development.</span></p>
 <h2 style="margin-top:32px"><span lang="tr">İletişim</span><span lang="en">Contact</span></h2>
 <p><a href="mailto:destek@yilmazstudio.com" data-track="email">destek@yilmazstudio.com</a> · <a data-track="youtube" href="https://www.youtube.com/@Yilmazstudiogames" target="_blank" rel="noopener">YouTube</a> · <a data-track="instagram" href="https://www.instagram.com/yilmazstudiogames/" target="_blank" rel="noopener">Instagram</a><span data-setting-wrap="discord_url" hidden> · <a data-setting="discord_url" data-track="discord" target="_blank" rel="noopener">Discord</a></span></p></div>
 
@@ -306,15 +312,15 @@ footer p{margin:6px 0}
 <div lang="tr">
 <p>Bu sayfa, yilmazstudio.com'u kullandığında hangi kişisel verilerin işlendiğini 6698 sayılı Kişisel Verilerin Korunması Kanunu (KVKK) kapsamında açıklar. Veri sorumlusu Yılmaz Studio'dur. Sorular ve başvurular için: <a href="mailto:destek@yilmazstudio.com">destek@yilmazstudio.com</a></p>
 <h3>Topladığımız bilgiler</h3>
-<ul><li><b>Geri bildirim ve sorun bildirimi formu:</b> seçtiğin kategori, mesajın ve isteğe bağlı olarak bilgisayar bilgilerin ile e-posta adresin.</li><li><b>E-posta bülteni:</b> e-posta adresin, dil tercihin ve onay verdiğin tarih. Yalnızca onay kutusunu işaretleyerek kaydolursan tutulur.</li><li><b>Yönetici girişi:</b> yalnızca stüdyo ekibinin kullandığı hesaplar için e-posta adresi ve giriş bilgileri.</li></ul>
+<ul><li><b>Geri bildirim ve sorun bildirimi formu:</b> seçtiğin kategori, mesajın ve isteğe bağlı olarak bilgisayar bilgilerin ile e-posta adresin.</li><li><b>E-posta bülteni:</b> e-posta adresin, dil tercihin ve onay verdiğin tarih. Yalnızca onay kutusunu işaretleyerek kaydolursan tutulur.</li><li><b>İsteğe bağlı hesap:</b> e-posta adresin, şifren (şifrelenmiş olarak), görünen adın, beta testçisi olmak isteyip istemediğin ve hesabınla gönderdiğin sorun bildirimleri. Google ile giriş yaparsan Google bize adını, e-posta adresini ve profil resmini iletir.</li></ul>
 <h3>Bilgileri nasıl kullanıyoruz</h3>
-<p>Geri bildirimleri hataları düzeltmek ve oyunlarımızı geliştirmek için kullanırız. Geri bildirimde e-posta verdiysen yalnızca sana dönüş yapmak için kullanırız. Bülten adresini yalnızca <span data-game>Dust &amp; Relic</span> demosu, çıkışı ve stüdyo haberleri hakkında e-posta göndermek için açık rızana dayanarak kullanırız. Bilgilerini satmayız ve reklam için kullanmayız.</p>
+<p>Geri bildirimleri hataları düzeltmek ve oyunlarımızı geliştirmek için kullanırız. Geri bildirimde e-posta verdiysen yalnızca sana dönüş yapmak için kullanırız. Bülten adresini yalnızca <span data-game>Mendery</span> demosu, çıkışı ve stüdyo haberleri hakkında e-posta göndermek için açık rızana dayanarak kullanırız. Hesap bilgilerini yalnızca giriş yapman, sorun bildirimlerini sana göstermek ve beta testçisi olmak istediysen sana test sürümü göndermek için kullanırız. Bilgilerini satmayız ve reklam için kullanmayız.</p>
 <h3>Ziyaret sayımı ve çerezler</h3>
-<p>Sitede analitik ya da reklam çerezi yok. Hangi sayfaların kaç kez açıldığını, ziyaretin genel kaynağını (doğrudan, arama motoru, sosyal medya ya da diğer) ve YouTube, Instagram, itch.io, Steam gibi bağlantılara ve indirme düğmelerine kaç kez tıklandığını yalnızca günlük toplam sayılar olarak tutarız. Bu sayımda IP adresi, tarayıcı bilgisi ya da seni tanımlayan herhangi bir bilgi saklanmaz. Tarayıcında yalnızca seçtiğin dil saklanır; yönetici girişi yapıldığında oturum bilgisi de saklanır.</p>
+<p>Sitede analitik ya da reklam çerezi yok. Hangi sayfaların kaç kez açıldığını, ziyaretin genel kaynağını (doğrudan, arama motoru, sosyal medya ya da diğer) ve YouTube, Instagram, itch.io, Steam gibi bağlantılara ve indirme düğmelerine kaç kez tıklandığını yalnızca günlük toplam sayılar olarak tutarız. Bu sayımda IP adresi, tarayıcı bilgisi ya da seni tanımlayan herhangi bir bilgi saklanmaz. Tarayıcında yalnızca seçtiğin dil saklanır; giriş yaptığında oturum bilgin de saklanır.</p>
 <h3>Hizmet sağlayıcılar ve aktarım</h3>
 <p>Site Cloudflare üzerinde barındırılır. Geri bildirimler, bülten adresleri ve hesaplar Supabase'de (Avrupa Birliği, İrlanda) saklanır. Yazı tipleri Google Fonts'tan, bir kod kütüphanesi esm.sh'den yüklenir; fragman varsa YouTube'un çerezsiz oynatıcısından gösterilir. Bu sağlayıcılar teknik olarak IP adresini görebilir. Bu nedenle verilerin yurt dışındaki sunucularda işlenmesi söz konusudur.</p>
 <h3>Saklama</h3>
-<p>Geri bildirimleri işimiz bittiğinde sileriz. Bülten adresini sen abonelikten çıkana kadar tutarız; çıktığında artık e-posta göndermeyiz ve isteğin üzerine adresi tamamen sileriz.</p>
+<p>Hesabını, sen silene kadar saklarız. Hesabım sayfasından hesabını ve verilerini istediğin an silebilirsin; bu durumda gönderdiğin sorun bildirimleri adın ve e-postan çıkarılarak saklanır. Geri bildirimleri işimiz bittiğinde sileriz. Bülten adresini sen abonelikten çıkana kadar tutarız; çıktığında artık e-posta göndermeyiz ve isteğin üzerine adresi tamamen sileriz.</p>
 <h3>Bültenden çıkma</h3>
 <p>Gönderdiğimiz her e-postada abonelikten çıkma bağlantısı yer alır. İstediğin zaman <a href="mailto:destek@yilmazstudio.com">destek@yilmazstudio.com</a> adresine yazarak da çıkabilirsin.</p>
 <h3>Hakların</h3>
@@ -323,29 +329,55 @@ footer p{margin:6px 0}
 <div lang="en">
 <p>This page explains what personal data is processed when you use yilmazstudio.com, in line with Turkey's Personal Data Protection Law No. 6698 (KVKK). The data controller is Yılmaz Studio. Questions and requests: <a href="mailto:destek@yilmazstudio.com">destek@yilmazstudio.com</a></p>
 <h3>What we collect</h3>
-<ul><li><b>Feedback and bug report form:</b> the category you pick, your message and, if you choose, your PC details and email address.</li><li><b>Email newsletter:</b> your email address, language and the date you gave consent. Kept only if you sign up by ticking the consent box.</li><li><b>Admin sign-in:</b> email address and sign-in details for accounts used only by the studio team.</li></ul>
+<ul><li><b>Feedback and bug report form:</b> the category you pick, your message and, if you choose, your PC details and email address.</li><li><b>Email newsletter:</b> your email address, language and the date you gave consent. Kept only if you sign up by ticking the consent box.</li><li><b>Optional account:</b> your email address, your password (stored encrypted), your display name, whether you want to be a beta tester and the bug reports you send while signed in. If you sign in with Google, Google shares your name, email address and profile picture with us.</li></ul>
 <h3>How we use it</h3>
-<p>We use feedback to fix bugs and improve our games. If you give your email with feedback, we only use it to reply to you. We use your newsletter address, based on your explicit consent, only to email you about the <span data-game>Dust &amp; Relic</span> demo, its release and studio news. We do not sell your information or use it for advertising.</p>
+<p>We use feedback to fix bugs and improve our games. If you give your email with feedback, we only use it to reply to you. We use your newsletter address, based on your explicit consent, only to email you about the <span data-game>Mendery</span> demo, its release and studio news. We use your account data only to sign you in, show you your bug reports and, if you opted in, send you test builds. We do not sell your information or use it for advertising.</p>
 <h3>Visit counting and cookies</h3>
-<p>The site has no analytics or advertising cookies. We keep only daily totals of how many times each page was opened, the general source of a visit (direct, search engine, social media or other) and how many times links such as YouTube, Instagram, itch.io and Steam and the download buttons were clicked. No IP address, browser details or anything that identifies you is stored. Your browser only stores your chosen language, plus a session when an admin signs in.</p>
+<p>The site has no analytics or advertising cookies. We keep only daily totals of how many times each page was opened, the general source of a visit (direct, search engine, social media or other) and how many times links such as YouTube, Instagram, itch.io and Steam and the download buttons were clicked. No IP address, browser details or anything that identifies you is stored. Your browser only stores your chosen language, plus your session when you sign in.</p>
 <h3>Service providers and transfers</h3>
 <p>The site is hosted on Cloudflare. Feedback, newsletter addresses and accounts are stored with Supabase (European Union, Ireland). Fonts load from Google Fonts and a code library from esm.sh; a trailer, if shown, plays from YouTube's privacy-enhanced player. These providers can technically see your IP address, so your data is processed on servers outside Turkey.</p>
 <h3>Retention</h3>
-<p>We delete feedback once we no longer need it. We keep your newsletter address until you unsubscribe; after that we stop emailing you and delete the address on request.</p>
+<p>We keep your account until you delete it. You can delete your account and data at any time on the My account page; bug reports you sent are then kept without your name or email. We delete feedback once we no longer need it. We keep your newsletter address until you unsubscribe; after that we stop emailing you and delete the address on request.</p>
 <h3>Unsubscribing</h3>
 <p>Every email we send includes an unsubscribe link. You can also unsubscribe at any time by emailing <a href="mailto:destek@yilmazstudio.com">destek@yilmazstudio.com</a>.</p>
 <h3>Your rights</h3>
 <p>Under Article 11 of the KVKK you can ask whether your data is processed, request information, ask for it to be corrected or deleted, and withdraw your consent. Send requests to <a href="mailto:destek@yilmazstudio.com">destek@yilmazstudio.com</a>.</p>
 </div></div>
 
-<div class="page" id="p-account"><h1>Yönetici girişi / Admin sign-in</h1>
-<div id="auth-state" class="note">Giriş durumu kontrol ediliyor…</div>
-<form id="auth-form" class="card">
-<label for="auth-email">E-posta / Email</label><input id="auth-email" type="email" autocomplete="email" required>
-<label for="auth-password">Şifre / Password</label><input id="auth-password" type="password" minlength="8" autocomplete="current-password" required>
-<div class="row"><button class="btn" type="submit" id="sign-in">Giriş yap</button><button class="btn alt" type="button" id="forgot-password">Şifremi unuttum</button><button class="btn alt" type="button" id="save-new-password" hidden>Yeni şifreyi kaydet</button><button class="btn alt" type="button" id="sign-out" hidden>Çıkış</button></div>
-<p id="auth-status" role="status"></p></form>
-<div id="admin-entry" hidden><a class="btn" href="#admin">Yönetim paneline git</a></div></div>
+<div class="page" id="p-account">
+<div id="acc-out">
+<h1><span lang="tr">Giriş yap veya kayıt ol</span><span lang="en">Sign in or create an account</span></h1>
+<p class="lead"><span lang="tr">Hesap açmak isteğe bağlı. Hesabınla beta testçisi olabilir, gönderdiğin sorun bildirimlerini takip edebilir ve bülten tercihini yönetebilirsin.</span><span lang="en">An account is optional. With one you can join as a beta tester, follow the bug reports you send and manage your newsletter preference.</span></p>
+<div class="card" style="max-width:520px">
+<button class="btn google" type="button" id="google-btn" style="width:100%"><span lang="tr">Google ile devam et</span><span lang="en">Continue with Google</span></button>
+<p class="small" style="text-align:center;margin:10px 0"><span lang="tr">ya da e-posta ile</span><span lang="en">or with email</span></p>
+<div class="adm-tabs" role="tablist"><button type="button" role="tab" data-mode="in" aria-selected="true"><span lang="tr">Giriş yap</span><span lang="en">Sign in</span></button><button type="button" role="tab" data-mode="up" aria-selected="false"><span lang="tr">Kayıt ol</span><span lang="en">Create account</span></button></div>
+<form id="auth-form">
+<div id="name-row" hidden><label for="auth-name"><span lang="tr">Görünen ad (isteğe bağlı)</span><span lang="en">Display name (optional)</span></label><input id="auth-name" maxlength="60" autocomplete="nickname"></div>
+<label for="auth-email">E-posta / Email</label><input id="auth-email" type="email" autocomplete="email" required maxlength="254">
+<label for="auth-password"><span lang="tr">Şifre (en az 8 karakter)</span><span lang="en">Password (at least 8 characters)</span></label><input id="auth-password" type="password" minlength="8" autocomplete="current-password" required>
+<div class="row" style="margin-top:14px"><button class="btn" type="submit" id="auth-submit"><span class="m-in"><span lang="tr">Giriş yap</span><span lang="en">Sign in</span></span><span class="m-up" hidden><span lang="tr">Kayıt ol</span><span lang="en">Create account</span></span></button><button class="btn alt" type="button" id="forgot-password"><span lang="tr">Şifremi unuttum</span><span lang="en">Forgot password</span></button></div>
+<p id="auth-status" role="status"></p>
+<p class="small"><span lang="tr">Hesap bilgilerinin nasıl işlendiğini <a href="#privacy">gizlilik politikasında</a> okuyabilirsin.</span><span lang="en">How your account data is handled: <a href="#privacy">privacy policy</a>.</span></p>
+</form></div></div>
+<div id="acc-recovery" class="card" style="max-width:520px" hidden><h2><span lang="tr">Yeni şifre belirle</span><span lang="en">Set a new password</span></h2><label for="new-password"><span lang="tr">Yeni şifre</span><span lang="en">New password</span></label><input id="new-password" type="password" minlength="8" autocomplete="new-password"><button class="btn" type="button" id="save-new-password" style="margin-top:12px"><span lang="tr">Kaydet</span><span lang="en">Save</span></button><p id="recovery-status" role="status"></p></div>
+<div id="acc-in" hidden>
+<h1><span lang="tr">Hesabım</span><span lang="en">My account</span></h1>
+<p class="lead" id="acc-email"></p>
+<div id="admin-entry" hidden><a class="btn" href="#admin">Yönetim paneline git</a></div>
+<div class="adm-grid" style="margin-top:16px">
+<form class="card" id="profile-form"><h3><span lang="tr">Profil</span><span lang="en">Profile</span></h3><label for="profile-name"><span lang="tr">Görünen ad</span><span lang="en">Display name</span></label><input id="profile-name" maxlength="60"><button class="btn sm" type="submit"><span lang="tr">Kaydet</span><span lang="en">Save</span></button><p class="small" id="profile-status" role="status"></p></form>
+<div class="card"><h3><span lang="tr">Beta testçisi</span><span lang="en">Beta tester</span></h3><p class="small"><span lang="tr">Demo ve yeni sürümler çıkmadan önce denemek isteyenlere e-postayla test sürümü gönderebiliriz.</span><span lang="en">We may email test builds to people who want to try the demo and new versions early.</span></p><label class="inline"><input type="checkbox" id="beta-toggle"><span><span lang="tr">Beta testçisi olmak istiyorum</span><span lang="en">I want to be a beta tester</span></span></label><p class="small" id="beta-status" role="status"></p></div>
+<div class="card"><h3><span lang="tr">Bülten</span><span lang="en">Newsletter</span></h3><label class="inline" style="align-items:flex-start"><input type="checkbox" id="nl-toggle" style="margin-top:5px"><span class="small"><span lang="tr"><span data-game>Mendery</span> demosu ve Yılmaz Studio haberleri için hesabımdaki e-posta adresime e-posta gönderilmesine açık rıza veriyorum. İstediğim zaman buradan çıkabilirim.</span><span lang="en">I agree to receive emails about the <span data-game>Mendery</span> demo and Yılmaz Studio news at my account email. I can turn this off here at any time.</span></span></label><p class="small" id="nl-status" role="status"></p></div>
+</div>
+<section class="s"><h2><span lang="tr">Sorun bildirimlerim</span><span lang="en">My reports</span></h2><div id="my-reports"></div><a class="btn alt" href="#feedback"><span lang="tr">Yeni bildirim gönder</span><span lang="en">Send a new report</span></a></section>
+<section class="s"><h2><span lang="tr">Hesap</span><span lang="en">Account</span></h2>
+<button class="btn alt" type="button" id="sign-out"><span lang="tr">Çıkış yap</span><span lang="en">Sign out</span></button>
+<details style="margin-top:16px"><summary><span lang="tr">Hesabımı ve verilerimi sil</span><span lang="en">Delete my account and data</span></summary>
+<p class="small"><span lang="tr">Hesabın, profilin ve bülten aboneliğin kalıcı olarak silinir. Gönderdiğin sorun bildirimleri adın ve e-postan çıkarılarak saklanır. Bu işlem geri alınamaz. Onaylamak için kutuya SİL yaz.</span><span lang="en">Your account, profile and newsletter subscription are permanently deleted. Bug reports you sent are kept without your name or email. This cannot be undone. Type DELETE to confirm.</span></p>
+<input id="delete-confirm" maxlength="10" style="max-width:200px" autocomplete="off"><button class="btn danger" type="button" id="delete-account" style="margin-left:8px"><span lang="tr">Kalıcı olarak sil</span><span lang="en">Delete permanently</span></button><p class="small" id="delete-status" role="status"></p></details></section>
+</div>
+</div>
 
 <div class="page" id="p-admin"><h1>Yönetim paneli</h1><p id="admin-status" class="note">Yükleniyor…</p><div id="admin-root"></div></div>
 
@@ -356,8 +388,8 @@ footer p{margin:6px 0}
 <p><a href="mailto:destek@yilmazstudio.com" data-track="email">destek@yilmazstudio.com</a> · <a href="#privacy"><span lang="tr">Gizlilik politikası</span><span lang="en">Privacy policy</span></a></p>
 <p>© 2026 Yılmaz Studio</p>
 </footer>
-<template id="nl-tpl"><div class="nl"><p style="margin:0 0 10px"><span lang="tr">Demo çıktığında ve önemli bir gelişme olduğunda e-posta gönderelim. Ayda en fazla birkaç e-posta.</span><span lang="en">We'll email you when the demo is out and when there is big news. A few emails a month at most.</span></p><form class="nl-form" novalidate><input type="email" name="email" required maxlength="254" autocomplete="email" placeholder="e-posta@ornek.com" aria-label="E-posta / Email"><button class="btn" type="submit" style="margin:0"><span lang="tr">Kaydol</span><span lang="en">Sign up</span></button><label class="consent"><input type="checkbox" name="consent" required><span><span lang="tr"><span data-game>Dust &amp; Relic</span> demosu ve Yılmaz Studio haberleri için bana e-posta gönderilmesine açık rıza veriyorum. İstediğim zaman abonelikten çıkabilirim. Ayrıntılar: <a href="#privacy">Gizlilik politikası</a>.</span><span lang="en">I agree to receive emails about the <span data-game>Dust &amp; Relic</span> demo and Yılmaz Studio news. I can unsubscribe at any time. Details: <a href="#privacy">Privacy policy</a>.</span></span></label><p class="small" role="status" style="flex-basis:100%;margin:0"></p></form></div></template>
-<script src="assets/site.js?v=8"></script>
-<script type="module" src="assets/app.js?v=8"></script>
+<template id="nl-tpl"><div class="nl"><p style="margin:0 0 10px"><span lang="tr">Demo çıktığında ve önemli bir gelişme olduğunda e-posta gönderelim. Ayda en fazla birkaç e-posta.</span><span lang="en">We'll email you when the demo is out and when there is big news. A few emails a month at most.</span></p><form class="nl-form" novalidate><input type="email" name="email" required maxlength="254" autocomplete="email" placeholder="e-posta@ornek.com" aria-label="E-posta / Email"><button class="btn" type="submit" style="margin:0"><span lang="tr">Kaydol</span><span lang="en">Sign up</span></button><label class="consent"><input type="checkbox" name="consent" required><span><span lang="tr"><span data-game>Mendery</span> demosu ve Yılmaz Studio haberleri için bana e-posta gönderilmesine açık rıza veriyorum. İstediğim zaman abonelikten çıkabilirim. Ayrıntılar: <a href="#privacy">Gizlilik politikası</a>.</span><span lang="en">I agree to receive emails about the <span data-game>Mendery</span> demo and Yılmaz Studio news. I can unsubscribe at any time. Details: <a href="#privacy">Privacy policy</a>.</span></span></label><p class="small" role="status" style="flex-basis:100%;margin:0"></p></form></div></template>
+<script src="assets/site.js?v=9"></script>
+<script type="module" src="assets/app.js?v=9"></script>
 </body>
 </html>

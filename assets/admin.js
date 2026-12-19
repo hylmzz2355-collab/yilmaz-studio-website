@@ -26,7 +26,7 @@ function csv(name, rows) {
 }
 const field = (label, input) => h("div", null, h("label", { text: label }), input);
 
-const TABS = [["overview", "Genel bakış"], ["feedback", "Geri bildirimler"], ["newsletter", "Bülten"], ["posts", "Duyuru ve günlükler"], ["roadmap", "Yol haritası"], ["media", "Galeri ve medya"], ["settings", "Site ayarları"]];
+const TABS = [["overview", "Genel bakış"], ["feedback", "Geri bildirimler"], ["newsletter", "Bülten"], ["posts", "Duyuru ve günlükler"], ["roadmap", "Yol haritası"], ["media", "Galeri ve medya"], ["accounts", "Hesaplar"], ["settings", "Site ayarları"]];
 
 export function mount(el, c) {
   ctx = c; root = el;
@@ -48,15 +48,15 @@ function render() {
   const tabs = h("div", { class: "adm-tabs", role: "tablist" }, TABS.map(([k, label]) => h("button", { type: "button", role: "tab", "aria-selected": String(k === tab), onclick: () => { tab = k; render(); } }, label, k === "feedback" ? h("span", { class: "badge", "data-fb-badge": "", hidden: !lastNew }, lastNew || "") : null)));
   const body = h("div", null, h("p", { class: "small", text: "Yükleniyor…" }));
   root.append(tabs, body);
-  ({ overview, feedback, newsletter, posts, roadmap, media, settings })[tab](body).catch((e) => { body.textContent = "Bir hata oluştu: " + (e?.message || e); });
+  ({ overview, feedback, newsletter, posts, roadmap, media, accounts, settings })[tab](body).catch((e) => { body.textContent = "Bir hata oluştu: " + (e?.message || e); });
 }
 
 // ---------------- Genel bakış ----------------
-const PAGE_LABELS = { home: "Ana sayfa", games: "Oyunlarımız", game: "Oyun sayfası", demo: "Demo", play: "Mini oyun", roadmap: "Yol haritası", news: "Duyurular", devlogs: "Günlükler", press: "Basın kiti", support: "Destek", feedback: "Geri bildirim", about: "Hakkımızda", privacy: "Gizlilik", unsubscribe: "Bülten çıkışı", newsletter: "Bülten" };
+const PAGE_LABELS = { home: "Ana sayfa", games: "Oyunlarımız", mendery: "Oyun sayfası", demo: "Demo", roadmap: "Yol haritası", news: "Duyurular", devlogs: "Günlükler", press: "Basın kiti", support: "Destek", feedback: "Geri bildirim", about: "Hakkımızda", privacy: "Gizlilik", unsubscribe: "Bülten çıkışı", newsletter: "Bülten" };
 const SRC_LABELS = { direct: "Doğrudan", search: "Arama motoru", social: "Sosyal medya", other: "Diğer siteler" };
 const CLICK_LABELS = { youtube: "YouTube", instagram: "Instagram", discord: "Discord", steam: "Steam", itch: "itch.io", email: "E-posta bağlantısı" };
 const DL_LABELS = { demo: "Demo", "logo-main": "Ana logo", "logo-icon": "Simge", "logo-wordmark": "Yazı logosu" };
-const EV_LABELS = { newsletter_signup: "Bülten kaydı", feedback_sent: "Geri bildirim gönderildi", minigame_start: "Mini oyuna başlayan", minigame_done: "Mini oyunu bitiren", trailer_play: "Fragman oynatma" };
+const EV_LABELS = { newsletter_signup: "Bülten kaydı", feedback_sent: "Geri bildirim gönderildi", trailer_play: "Fragman oynatma", signup: "Yeni hesap (kayıt formu)", beta_join: "Beta testçisi olan" };
 
 async function overview(body) {
   const from = istDay(rangeDays - 1);
@@ -110,9 +110,13 @@ const FB_STATUS = { new: "Yeni", reviewing: "Okundu", resolved: "Çözüldü", c
 const FB_CAT = { bug: "Hata", suggestion: "Öneri", other: "Diğer" };
 let fbFilter = "open";
 async function feedback(body) {
-  let q = ctx.db.from("feedback").select("id,category,message,pc_specs,contact_email,status,admin_note,created_at,updated_at").order("created_at", { ascending: false }).limit(500);
+  let q = ctx.db.from("feedback").select("id,category,message,pc_specs,contact_email,status,user_id,created_at,updated_at").order("created_at", { ascending: false }).limit(500);
   if (fbFilter === "open") q = q.in("status", ["new", "reviewing"]); else if (fbFilter !== "all") q = q.eq("status", fbFilter);
   const { data, error } = await q; if (error) throw error;
+  const notes = {};
+  if (data.length) { const { data: nd } = await ctx.db.from("feedback_notes").select("feedback_id,note").in("feedback_id", data.map((f) => f.id)); (nd || []).forEach((n) => { notes[n.feedback_id] = n.note; }); }
+  data.forEach((f) => { f.admin_note = notes[f.id] || ""; });
+  const saveNote = async (id, text) => { const r = text ? await ctx.db.from("feedback_notes").upsert({ feedback_id: id, note: text, updated_at: new Date().toISOString() }) : await ctx.db.from("feedback_notes").delete().eq("feedback_id", id); if (r.error) { toast("Not kaydedilemedi: " + r.error.message); return false; } return true; };
   const filter = h("select", { style: "width:auto", onchange: (e) => { fbFilter = e.target.value; render(); } }, [["open", "Açık olanlar"], ["new", "Yeni"], ["reviewing", "Okundu"], ["resolved", "Çözüldü"], ["closed", "Kapatıldı"], ["all", "Tümü"]].map(([v, l]) => h("option", { value: v, selected: v === fbFilter ? "" : null }, l)));
   const update = async (id, patch) => { const { error } = await ctx.db.from("feedback").update({ ...patch, updated_at: new Date().toISOString() }).eq("id", id); if (error) toast("Kaydedilemedi: " + error.message); else { toast("Kaydedildi."); poll(true); } return !error; };
   const items = data.map((f) => {
@@ -124,9 +128,10 @@ async function feedback(body) {
       h("div", { class: "msg", text: f.message }),
       f.pc_specs ? h("p", { class: "small" }, "Bilgisayar: ", f.pc_specs) : null,
       mail ? h("p", { class: "small" }, "İletişim: ", mail) : null,
+      f.user_id ? h("p", { class: "small", text: "Hesabıyla gönderdi; kişi bu bildirimin durumunu Hesabım sayfasında görüyor (notunu görmüyor)." }) : null,
       h("div", { class: "inline", style: "flex-wrap:wrap;margin-top:8px" }, st, note),
       h("div", null,
-        h("button", { class: "btn sm", type: "button", onclick: async () => { if (await update(f.id, { status: st.value, admin_note: note.value.trim() || null })) render(); } }, "Kaydet"),
+        h("button", { class: "btn sm", type: "button", onclick: async () => { if (await saveNote(f.id, note.value.trim()) && await update(f.id, { status: st.value })) render(); } }, "Kaydet"),
         f.status === "new" ? h("button", { class: "btn alt sm", type: "button", onclick: async () => { if (await update(f.id, { status: "reviewing" })) render(); } }, "Okundu yap") : null,
         h("button", { class: "btn alt sm", type: "button", onclick: async () => { if (await update(f.id, { status: "resolved" })) render(); } }, "Çözüldü"),
         h("button", { class: "btn danger sm", type: "button", onclick: async () => { if (!confirm("Bu geri bildirim kalıcı olarak silinsin mi?")) return; const { error } = await ctx.db.from("feedback").delete().eq("id", f.id); if (error) toast("Silinemedi: " + error.message); else { toast("Silindi."); poll(true); render(); } } }, "Sil")));
@@ -291,7 +296,7 @@ async function media(body) {
 
 // ---------------- Site ayarları ----------------
 const SETTINGS = [
-  ["game_name", "Oyunun adı", "Örn. Dust & Relic", "Sitedeki bütün oyun adı geçişleri buradan değişir. Boş bırakılırsa sitedeki varsayılan ad kalır."],
+  ["game_name", "Oyunun adı", "Örn. Mendery", "Sitedeki bütün oyun adı geçişleri buradan değişir. Boş bırakılırsa sitedeki varsayılan ad kalır."],
   ["steam_url", "Steam mağaza sayfası", "https://store.steampowered.com/app/…", "Girilince “Steam'de istek listesine ekle” düğmeleri görünür."],
   ["itch_url", "itch.io sayfası", "https://yilmazstudio.itch.io/…", "Girilince itch.io düğmeleri görünür."],
   ["discord_url", "Discord davet bağlantısı", "https://discord.gg/…", "Girilince Discord bağlantıları görünür."],
@@ -320,4 +325,20 @@ async function settings(body) {
   } }, h("h3", { text: "Bağlantılar ve demo" }), SETTINGS.map(([key, label, ph, hint]) => { inputs[key] = h("input", { value: s[key] || "", placeholder: ph, maxlength: 500 }); return h("div", null, h("label", { text: label }), inputs[key], hint ? h("p", { class: "small", style: "margin:4px 0 0", text: hint }) : null); }),
   h("p", { class: "small", text: "Boş bırakılan alanlar sitede gizli kalır." }), h("button", { class: "btn", type: "submit", style: "margin-top:12px" }, "Kaydet"), st);
   body.replaceChildren(form);
+}
+
+// ---------------- Hesaplar ----------------
+const PROVIDER = { email: "E-posta", google: "Google" };
+async function accounts(body) {
+  const { data, error } = await ctx.db.rpc("admin_list_users");
+  if (error) throw error;
+  const beta = data.filter((u) => u.beta_tester);
+  const kpi = (n, label) => h("div", { class: "kpi" }, h("b", { text: n }), h("span", { text: label }));
+  body.replaceChildren(
+    h("div", { class: "kpis" }, kpi(data.length, "Kayıtlı hesap"), kpi(beta.length, "Beta testçisi"), kpi(data.filter((u) => u.provider === "google").length, "Google ile giren"), kpi(data.filter((u) => !u.confirmed).length, "E-postasını doğrulamayan")),
+    h("div", { class: "inline", style: "flex-wrap:wrap;margin:14px 0" },
+      h("button", { class: "btn alt sm", type: "button", onclick: () => csv("beta-testcileri.csv", [["E-posta", "Ad", "Katılma tarihi"], ...beta.map((u) => [u.email, u.display_name, fmt(u.beta_joined_at)])]) }, "Beta testçilerini CSV indir")),
+    h("p", { class: "small", text: "Bu liste yalnızca yönetici hesabına görünür. Hesap yetkileri (yönetici olma) buradan değiştirilemez." }),
+    data.length ? h("table", { class: "tbl" }, h("thead", null, h("tr", null, ["E-posta", "Ad", "Giriş türü", "Beta", "Kayıt", "Son giriş", "Rol"].map((x) => h("th", { text: x })))),
+      h("tbody", null, data.map((u) => h("tr", null, h("td", { text: u.email || "-" }), h("td", { text: u.display_name || "-" }), h("td", { text: PROVIDER[u.provider] || u.provider }), h("td", { text: u.beta_tester ? "Evet" : "-" }), h("td", { text: fmt(u.created_at) }), h("td", { text: fmt(u.last_sign_in_at) }), h("td", { text: u.role === "admin" ? "Yönetici" : u.role === "editor" ? "Editör" : "Üye" }))))) : h("p", { class: "small", text: "Henüz hesap yok." }));
 }

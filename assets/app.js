@@ -141,7 +141,7 @@ function loadForPage(page) {
   if (page === "news") loadPosts("announcement", "news-posts");
   if (page === "devlogs") loadPosts("devlog", "devlog-posts");
   if (page === "roadmap") loadRoadmap();
-  if ((page === "game" || page === "press") && !loaded.gallery) { loaded.gallery = true; loadGallery(); }
+  if ((page === "mendery" || page === "press") && !loaded.gallery) { loaded.gallery = true; loadGallery(); }
   if (page === "unsubscribe") unsubscribe();
   if (page === "admin") openAdmin();
 }
@@ -182,24 +182,67 @@ $("feedback-form")?.addEventListener("submit", async (e) => {
   b.disabled = false;
 });
 
-// ---------- Yönetici girişi ----------
+// ---------- Hesaplar: isteğe bağlı kayıt ve giriş (e-posta/şifre, Google) ----------
 const say = (id, m) => { const x = $(id); if (x) x.textContent = m; };
+const initialHref = location.href;
+const cameFromAuth = /access_token=|[?&]code=|type=signup|type=recovery|type=magiclink/.test(initialHref);
+let recoveryMode = /type=recovery/.test(initialHref);
+const authErr = (error) => {
+  const m = (error && error.message) || "";
+  if (/Invalid login credentials/i.test(m)) return t("E-posta ya da şifre hatalı.", "Wrong email or password.");
+  if (/Email not confirmed/i.test(m)) return t("E-posta adresini henüz doğrulamadın. Gelen kutundaki bağlantıya tıkla.", "Please confirm your email first using the link in your inbox.");
+  if (/already registered/i.test(m)) return t("Bu e-posta ile zaten bir hesap var. Giriş yapmayı dene.", "An account with this email already exists. Try signing in.");
+  if (/Signups not allowed/i.test(m)) return t("Şu an yeni kayıt alınmıyor.", "Sign-ups are closed right now.");
+  if (/provider is not enabled/i.test(m)) return t("Google ile giriş şu an kullanılamıyor.", "Google sign-in is not available right now.");
+  if (/rate limit/i.test(m)) return t("Çok fazla deneme yapıldı; biraz sonra tekrar dene.", "Too many attempts; please try again later.");
+  if (/Password should be/i.test(m)) return t("Şifre yeterince güçlü değil; daha uzun ve harf ile rakam içeren bir şifre dene.", "That password is too weak; try a longer one with letters and numbers.");
+  return t("Bir sorun oluştu: ", "Something went wrong: ") + m;
+};
+let authMode = "in";
+document.querySelectorAll("#acc-out [data-mode]").forEach((b) => b.addEventListener("click", () => {
+  authMode = b.dataset.mode;
+  document.querySelectorAll("#acc-out [data-mode]").forEach((o) => o.setAttribute("aria-selected", String(o === b)));
+  $("name-row").hidden = authMode !== "up";
+  document.querySelector("#auth-submit .m-in").hidden = authMode !== "in";
+  document.querySelector("#auth-submit .m-up").hidden = authMode !== "up";
+  $("auth-password").autocomplete = authMode === "up" ? "new-password" : "current-password";
+  say("auth-status", "");
+}));
 $("auth-form")?.addEventListener("submit", async (e) => {
   e.preventDefault();
-  const { error } = await db.auth.signInWithPassword({ email: $("auth-email").value, password: $("auth-password").value });
-  say("auth-status", error ? "Giriş yapılamadı: " + error.message : "Giriş yapıldı.");
-  if (!error && await role() === "admin") location.hash = "#admin";
+  const email = $("auth-email").value.trim(), password = $("auth-password").value, btn = $("auth-submit");
+  if (password.length < 8) return say("auth-status", t("Şifre en az 8 karakter olmalı.", "Password must be at least 8 characters."));
+  btn.disabled = true;
+  if (authMode === "up") {
+    const name = $("auth-name").value.trim().slice(0, 60);
+    const { data, error } = await db.auth.signUp({ email, password, options: { emailRedirectTo: location.origin + "/", data: name ? { display_name: name } : {} } });
+    btn.disabled = false;
+    if (error) return say("auth-status", authErr(error));
+    track("event", "signup");
+    if (data.session) { location.hash = "#account"; return; }
+    say("auth-status", t("Neredeyse tamam! " + email + " adresine bir doğrulama bağlantısı gönderdik. Bağlantıya tıklayınca hesabın açılır (spam klasörüne de bak).", "Almost done! We sent a confirmation link to " + email + ". Click it to activate your account (check spam too)."));
+  } else {
+    const { error } = await db.auth.signInWithPassword({ email, password });
+    btn.disabled = false;
+    if (error) return say("auth-status", authErr(error));
+    say("auth-status", "");
+    if (await role() === "admin" && YS.page === "account") location.hash = "#admin";
+  }
+});
+$("google-btn")?.addEventListener("click", async () => {
+  const { error } = await db.auth.signInWithOAuth({ provider: "google", options: { redirectTo: location.origin + "/" } });
+  if (error) say("auth-status", authErr(error));
 });
 $("forgot-password")?.addEventListener("click", async () => {
-  const email = $("auth-email").value.trim(); if (!email) return say("auth-status", "Önce e-posta adresini yaz.");
-  const { error } = await db.auth.resetPasswordForEmail(email, { redirectTo: "https://yilmazstudio.com/" });
-  say("auth-status", error ? error.message : "Şifre yenileme bağlantısı gönderildi; gelen kutunu ve spam klasörünü kontrol et.");
+  const email = $("auth-email").value.trim(); if (!email) return say("auth-status", t("Önce e-posta adresini yaz.", "Enter your email first."));
+  const { error } = await db.auth.resetPasswordForEmail(email, { redirectTo: location.origin + "/" });
+  say("auth-status", error ? authErr(error) : t("Şifre yenileme bağlantısı gönderildi; gelen kutunu ve spam klasörünü kontrol et.", "We sent a password reset link; check your inbox and spam folder."));
 });
 $("save-new-password")?.addEventListener("click", async () => {
-  const password = $("auth-password").value; if (password.length < 8) return say("auth-status", "Şifre en az 8 karakter olmalı.");
+  const password = $("new-password").value; if (password.length < 8) return say("recovery-status", t("Şifre en az 8 karakter olmalı.", "Password must be at least 8 characters."));
   const { error } = await db.auth.updateUser({ password });
-  say("auth-status", error ? error.message : "Şifren güncellendi.");
-  if (!error) $("save-new-password").hidden = true;
+  say("recovery-status", error ? authErr(error) : t("Şifren güncellendi.", "Your password was updated."));
+  if (!error) { recoveryMode = false; setTimeout(refreshAuth, 1200); }
 });
 $("sign-out")?.addEventListener("click", async () => { await db.auth.signOut(); location.hash = "#home"; location.reload(); });
 
@@ -209,18 +252,77 @@ async function role() {
   return data?.role || "member";
 }
 YS.role = role;
+
+// Hesabım
+const FB_STATUS_PUBLIC = { new: ["Alındı", "Received"], reviewing: ["İnceleniyor", "Being reviewed"], resolved: ["Çözüldü", "Resolved"], closed: ["Kapatıldı", "Closed"] };
+const FB_CAT_PUBLIC = { bug: ["Hata", "Bug"], suggestion: ["Öneri", "Suggestion"], other: ["Diğer", "Other"] };
+async function loadAccount(user) {
+  $("acc-email").textContent = t("Giriş yapılan hesap: ", "Signed in as: ") + (user.email || "");
+  const { data: prof } = await db.from("profiles").select("display_name,beta_tester").eq("id", user.id).maybeSingle();
+  $("profile-name").value = prof?.display_name || "";
+  $("beta-toggle").checked = !!prof?.beta_tester;
+  say("beta-status", prof?.beta_tester ? t("Beta testçisi listesindesin.", "You are on the beta tester list.") : "");
+  const { data: nl } = await db.rpc("my_newsletter_status");
+  $("nl-toggle").checked = nl === "active";
+  const { data: reps } = await db.from("feedback").select("category,message,status,created_at").eq("user_id", user.id).order("created_at", { ascending: false }).limit(50);
+  const box = $("my-reports"); box.textContent = "";
+  if (!reps?.length) { box.append(el("p", "small", t("Hesabınla gönderdiğin bir bildirim yok.", "You haven't sent any reports while signed in."))); return; }
+  reps.forEach((r) => {
+    const d = el("div", "fb-item");
+    const head = el("div");
+    head.append(el("span", "chip", t(...(FB_CAT_PUBLIC[r.category] || [r.category, r.category]))), el("span", "chip" + (r.status === "resolved" ? " done" : r.status === "new" ? "" : " warn"), t(...(FB_STATUS_PUBLIC[r.status] || [r.status, r.status]))), el("span", "small", new Date(r.created_at).toLocaleDateString(document.documentElement.lang === "en" ? "en-GB" : "tr-TR")));
+    d.append(head, el("div", "msg", r.message.length > 400 ? r.message.slice(0, 400) + "…" : r.message));
+    box.append(d);
+  });
+}
+$("profile-form")?.addEventListener("submit", async (e) => {
+  e.preventDefault();
+  const { data: { user } } = await db.auth.getUser(); if (!user) return;
+  const { error } = await db.from("profiles").update({ display_name: $("profile-name").value.trim().slice(0, 60) || null }).eq("id", user.id);
+  say("profile-status", error ? authErr(error) : t("Kaydedildi.", "Saved."));
+});
+$("beta-toggle")?.addEventListener("change", async (e) => {
+  const { data: { user } } = await db.auth.getUser(); if (!user) return;
+  const on = e.target.checked;
+  const { error } = await db.from("profiles").update({ beta_tester: on }).eq("id", user.id);
+  if (error) { e.target.checked = !on; return say("beta-status", authErr(error)); }
+  if (on) track("event", "beta_join");
+  say("beta-status", on ? t("Beta testçisi listesine eklendin. Test sürümü hazır olunca hesabındaki e-postaya yazacağız.", "You're on the beta tester list. We'll email you when a test build is ready.") : t("Beta testçisi listesinden çıktın.", "You left the beta tester list."));
+});
+$("nl-toggle")?.addEventListener("change", async (e) => {
+  const on = e.target.checked;
+  const { data, error } = await db.rpc("set_my_newsletter", { p_on: on, p_lang: document.documentElement.lang === "en" ? "en" : "tr" });
+  if (error || data !== "ok") { e.target.checked = !on; return say("nl-status", data === "unconfirmed" ? t("Önce e-posta adresini doğrulamalısın.", "Please confirm your email first.") : t("Kaydedilemedi; lütfen tekrar dene.", "Could not save; please try again.")); }
+  if (on) track("event", "newsletter_signup");
+  say("nl-status", on ? t("Bülten aboneliğin açık.", "You're subscribed.") : t("Bülten aboneliğin kapatıldı.", "You're unsubscribed."));
+});
+$("delete-account")?.addEventListener("click", async () => {
+  const v = $("delete-confirm").value.trim().toUpperCase();
+  if (v !== "SİL" && v !== "SIL" && v !== "DELETE") return say("delete-status", t("Onaylamak için kutuya SİL yaz.", "Type DELETE in the box to confirm."));
+  $("delete-account").disabled = true;
+  const { data, error } = await db.rpc("delete_my_account");
+  if (error || data !== "ok") { $("delete-account").disabled = false; return say("delete-status", data === "staff" ? t("Yönetici hesabı buradan silinemez.", "Staff accounts can't be deleted here.") : t("Hesap silinemedi; lütfen tekrar dene ya da destek@yilmazstudio.com adresine yaz.", "Could not delete the account; try again or email destek@yilmazstudio.com.")); }
+  await db.auth.signOut(); YS.toast(t("Hesabın ve verilerin silindi.", "Your account and data were deleted.")); location.hash = "#home"; setTimeout(() => location.reload(), 1500);
+});
+
 async function refreshAuth() {
   const { data: { user } } = await db.auth.getUser();
-  const recovery = location.hash.indexOf("type=recovery") >= 0;
-  $("sign-out").hidden = !user; $("save-new-password").hidden = !recovery;
-  say("auth-state", recovery ? "Şifre yenileme bağlantısı doğrulandı. Yeni şifreni yazıp kaydet." : user ? "Oturum açık: " + user.email : "Giriş yapmadın.");
+  $("acc-recovery").hidden = !(recoveryMode && user);
+  $("acc-out").hidden = !!user;
+  $("acc-in").hidden = !user || (recoveryMode && !!user);
+  document.querySelectorAll("#acct-link [lang=tr]").forEach((s) => { s.textContent = user ? "Hesabım" : "Giriş yap"; });
+  document.querySelectorAll("#acct-link [lang=en]").forEach((s) => { s.textContent = user ? "My account" : "Sign in"; });
+  $("fb-account-hint").hidden = !user;
   const r = user ? await role() : null;
   const isAdmin = r === "admin";
   $("admin-entry").hidden = !isAdmin; $("admin-nav").hidden = !isAdmin;
   YS.isAdmin = isAdmin;
+  if (user && !recoveryMode) loadAccount(user);
   if (isAdmin) badge();
+  if (user && cameFromAuth && !YS.authRedirected) { YS.authRedirected = true; if (YS.page !== "account") location.hash = "#account"; }
   if (YS.page === "admin") openAdmin();
 }
+db.auth.onAuthStateChange((event) => { if (event === "PASSWORD_RECOVERY") { recoveryMode = true; location.hash = "#account"; } setTimeout(refreshAuth, 0); });
 async function badge() {
   const { count } = await db.from("feedback").select("id", { count: "exact", head: true }).eq("status", "new");
   const b = $("admin-nav-badge"); if (b) { b.textContent = count || ""; b.hidden = !count; }
@@ -234,11 +336,10 @@ async function openAdmin() {
   if (!user) { stEl.textContent = "Yönetim paneli için giriş yapmalısın."; $("admin-root").textContent = ""; const a = el("a", "btn", "Giriş yap"); a.href = "#account"; $("admin-root").append(a); return; }
   if (await role() !== "admin") { stEl.textContent = "Bu hesabın yönetim paneline erişim yetkisi yok."; $("admin-root").textContent = ""; return; }
   stEl.textContent = "Oturum: " + user.email;
-  if (!adminMod) adminMod = await import("./admin.js?v=8");
+  if (!adminMod) adminMod = await import("./admin.js?v=9");
   adminMod.mount($("admin-root"), { db, YS, mediaUrl, user, refreshSite: () => { loadSettings(); loaded.gallery = false; } });
 }
 
-db.auth.onAuthStateChange(() => setTimeout(refreshAuth, 0));
 loadSettings();
 loadPosts("announcement", "latest-announcements");
 onRoute(YS.page);
