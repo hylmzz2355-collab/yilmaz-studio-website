@@ -1,0 +1,3 @@
+-- Yılmaz Studio: SSS ve demo geri sayımı ayarları (19 Aralık 2026). Uygulanan migration: faq_and_countdown_settings
+-- site_settings: demo_date (YYYY-AA-GG), countdown_on ('0'/'1', varsayılan kapalı)
+-- faq_items: soru/cevap TR+EN, sıra, published (cevapsız soru yayımlanamaz). Okuma: herkes yalnızca yayındakileri; yazma: editör/yönetici.

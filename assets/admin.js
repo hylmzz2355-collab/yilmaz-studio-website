@@ -26,7 +26,7 @@ function csv(name, rows) {
 }
 const field = (label, input) => h("div", null, h("label", { text: label }), input);
 
-const TABS = [["overview", "Genel bakış"], ["feedback", "Geri bildirimler"], ["newsletter", "Bülten"], ["posts", "Duyuru ve günlükler"], ["roadmap", "Yol haritası"], ["media", "Galeri ve medya"], ["accounts", "Hesaplar"], ["settings", "Site ayarları"]];
+const TABS = [["overview", "Genel bakış"], ["feedback", "Geri bildirimler"], ["newsletter", "Bülten"], ["posts", "Duyuru ve günlükler"], ["roadmap", "Yol haritası"], ["faq", "SSS"], ["media", "Galeri ve medya"], ["accounts", "Hesaplar"], ["settings", "Site ayarları"]];
 
 export function mount(el, c) {
   ctx = c; root = el;
@@ -48,7 +48,7 @@ function render() {
   const tabs = h("div", { class: "adm-tabs", role: "tablist" }, TABS.map(([k, label]) => h("button", { type: "button", role: "tab", "aria-selected": String(k === tab), onclick: () => { tab = k; render(); } }, label, k === "feedback" ? h("span", { class: "badge", "data-fb-badge": "", hidden: !lastNew }, lastNew || "") : null)));
   const body = h("div", null, h("p", { class: "small", text: "Yükleniyor…" }));
   root.append(tabs, body);
-  ({ overview, feedback, newsletter, posts, roadmap, media, accounts, settings })[tab](body).catch((e) => { body.textContent = "Bir hata oluştu: " + (e?.message || e); });
+  ({ overview, feedback, newsletter, posts, roadmap, faq, media, accounts, settings })[tab](body).catch((e) => { body.textContent = "Bir hata oluştu: " + (e?.message || e); });
 }
 
 // ---------------- Genel bakış ----------------
@@ -297,12 +297,14 @@ async function media(body) {
 // ---------------- Site ayarları ----------------
 const SETTINGS = [
   ["game_name", "Oyunun adı", "Örn. Mendery", "Sitedeki bütün oyun adı geçişleri buradan değişir. Boş bırakılırsa sitedeki varsayılan ad kalır."],
-  ["steam_url", "Steam mağaza sayfası", "https://store.steampowered.com/app/…", "Girilince “Steam'de istek listesine ekle” düğmeleri görünür."],
+  ["steam_url", "Steam mağaza sayfası", "https://store.steampowered.com/app/…", "Steam sayfan açılınca adresini yaz; “Steam'de istek listesine ekle” düğmeleri o zaman sitede görünür. Boşken gizli."],
   ["itch_url", "itch.io sayfası", "https://yilmazstudio.itch.io/…", "Girilince itch.io düğmeleri görünür."],
   ["discord_url", "Discord davet bağlantısı", "https://discord.gg/…", "Girilince Discord bağlantıları görünür."],
   ["demo_url", "Demo indirme bağlantısı", "https://…/Demo.zip", "Girilince demo sayfası “Demoyu indir” düğmesiyle açılır ve indirmeler sayılır."],
   ["demo_version", "Demo sürümü", "0.1.0", ""],
   ["demo_size", "Demo boyutu", "850 MB", ""],
+  ["demo_date", "Demo hedef tarihi", "", "Geri sayım bu tarihe göre çalışır (gece 00:00, Türkiye saati)."],
+  ["countdown_on", "Demo geri sayımını sitede göster", "", "Açınca demo sayfasında ve ana sayfada geri sayım görünür. Demo indirme bağlantısı girilince kendiliğinden kapanır."],
   ["trailer_youtube", "Fragman (YouTube bağlantısı ya da video kimliği)", "https://www.youtube.com/watch?v=…", "Girilince oyun sayfasında fragman görünür."],
 ];
 function ytId(v) { const m = String(v).match(/(?:v=|youtu\.be\/|embed\/|shorts\/)([A-Za-z0-9_-]{11})/); return m ? m[1] : (/^[A-Za-z0-9_-]{11}$/.test(v) ? v : null); }
@@ -314,7 +316,8 @@ async function settings(body) {
     e.preventDefault(); st.textContent = "Kaydediliyor…";
     try {
       for (const [key] of SETTINGS) {
-        let v = inputs[key].value.trim();
+        let v = key === "countdown_on" ? (inputs[key].checked ? "1" : "0") : inputs[key].value.trim();
+        if (v && key === "demo_date" && !/^\d{4}-\d{2}-\d{2}$/.test(v)) throw new Error("Demo tarihi geçersiz.");
         if (v && key === "game_name" && v.length > 80) throw new Error("Oyun adı en fazla 80 karakter olabilir.");
         if (v && key.endsWith("_url") && !/^https:\/\/[^\s"<>]+$/.test(v)) throw new Error(`“${v}” https:// ile başlayan geçerli bir adres olmalı.`);
         if (v && key === "trailer_youtube") { const id = ytId(v); if (!id) throw new Error("Fragman için geçerli bir YouTube bağlantısı gir."); v = id; }
@@ -322,7 +325,10 @@ async function settings(body) {
       }
       toast("Ayarlar kaydedildi; site hemen güncellendi."); ctx.refreshSite(); render();
     } catch (er) { st.textContent = "Kaydedilemedi: " + er.message; }
-  } }, h("h3", { text: "Bağlantılar ve demo" }), SETTINGS.map(([key, label, ph, hint]) => { inputs[key] = h("input", { value: s[key] || "", placeholder: ph, maxlength: 500 }); return h("div", null, h("label", { text: label }), inputs[key], hint ? h("p", { class: "small", style: "margin:4px 0 0", text: hint }) : null); }),
+  } }, h("h3", { text: "Bağlantılar ve demo" }), SETTINGS.map(([key, label, ph, hint]) => {
+    if (key === "countdown_on") { inputs[key] = h("input", { type: "checkbox", checked: s[key] === "1" }); return h("div", null, h("label", { class: "inline" }, inputs[key], label), hint ? h("p", { class: "small", style: "margin:4px 0 0", text: hint }) : null); }
+    inputs[key] = key === "demo_date" ? h("input", { type: "date", value: s[key] || "", style: "max-width:220px" }) : h("input", { value: s[key] || "", placeholder: ph, maxlength: 500 });
+    return h("div", null, h("label", { text: label }), inputs[key], hint ? h("p", { class: "small", style: "margin:4px 0 0", text: hint }) : null); }),
   h("p", { class: "small", text: "Boş bırakılan alanlar sitede gizli kalır." }), h("button", { class: "btn", type: "submit", style: "margin-top:12px" }, "Kaydet"), st);
   body.replaceChildren(form);
 }
@@ -341,4 +347,32 @@ async function accounts(body) {
     h("p", { class: "small", text: "Bu liste yalnızca yönetici hesabına görünür. Hesap yetkileri (yönetici olma) buradan değiştirilemez." }),
     data.length ? h("table", { class: "tbl" }, h("thead", null, h("tr", null, ["E-posta", "Ad", "Giriş türü", "Beta", "Kayıt", "Son giriş", "Rol"].map((x) => h("th", { text: x })))),
       h("tbody", null, data.map((u) => h("tr", null, h("td", { text: u.email || "-" }), h("td", { text: u.display_name || "-" }), h("td", { text: PROVIDER[u.provider] || u.provider }), h("td", { text: u.beta_tester ? "Evet" : "-" }), h("td", { text: fmt(u.created_at) }), h("td", { text: fmt(u.last_sign_in_at) }), h("td", { text: u.role === "admin" ? "Yönetici" : u.role === "editor" ? "Editör" : "Üye" }))))) : h("p", { class: "small", text: "Henüz hesap yok." }));
+}
+
+// ---------------- SSS ----------------
+async function faq(body) {
+  const { data, error } = await ctx.db.from("faq_items").select("*").order("sort").order("created_at");
+  if (error) throw error;
+  const formBox = h("div", null, faqForm(null));
+  body.replaceChildren(
+    h("p", { class: "small", text: "Yayında olan sorular oyun sayfasında ve Destek sayfasında görünür. Cevabı belli olmayanları gizli tut; cevabı yazınca “Sitede göster”i işaretle." }),
+    h("div", { class: "adm-grid" },
+      h("div", { class: "card" }, h("h3", { text: "Sorular (sıra numarasına göre)" }), data.length ? h("table", { class: "tbl" }, h("tbody", null, data.map((f) => h("tr", null,
+        h("td", null, h("b", { text: f.sort + ". " + f.q_tr }), h("div", { class: "small", text: f.published ? "Yayında" : (f.a_tr ? "Gizli" : "Gizli · cevap yok") })),
+        h("td", null, h("button", { class: "btn alt sm", type: "button", onclick: () => { formBox.replaceChildren(faqForm(f)); formBox.scrollIntoView({ behavior: "smooth" }); } }, "Düzenle"),
+          h("button", { class: "btn danger sm", type: "button", onclick: async () => { if (!confirm("Bu soru silinsin mi?")) return; const { error } = await ctx.db.from("faq_items").delete().eq("id", f.id); if (error) toast(error.message); else { ctx.refreshSite(); render(); } } }, "Sil")))))) : h("p", { class: "small", text: "Henüz soru yok." })),
+      formBox));
+  function faqForm(f) {
+    const i = { q_tr: h("input", { required: true, maxlength: 200, value: f?.q_tr || "" }), q_en: h("input", { maxlength: 200, value: f?.q_en || "" }),
+      a_tr: h("textarea", { rows: 3, maxlength: 2000, value: f?.a_tr || "" }), a_en: h("textarea", { rows: 3, maxlength: 2000, value: f?.a_en || "" }),
+      sort: h("input", { type: "number", value: f?.sort ?? (data.length + 1) * 10, style: "max-width:120px" }), published: h("input", { type: "checkbox", checked: f ? f.published : false }) };
+    const st = h("p", { class: "small", role: "status" });
+    return h("form", { class: "card", onsubmit: async (e) => {
+      e.preventDefault();
+      const row = { q_tr: i.q_tr.value.trim(), q_en: i.q_en.value.trim() || null, a_tr: i.a_tr.value.trim() || null, a_en: i.a_en.value.trim() || null, sort: parseInt(i.sort.value, 10) || 0, published: i.published.checked, updated_at: new Date().toISOString() };
+      if (row.published && !row.a_tr) { st.textContent = "Sitede göstermek için önce Türkçe cevabı yaz."; return; }
+      const res = f ? await ctx.db.from("faq_items").update(row).eq("id", f.id) : await ctx.db.from("faq_items").insert(row);
+      if (res.error) st.textContent = "Kaydedilemedi: " + res.error.message; else { toast("Kaydedildi."); ctx.refreshSite(); render(); }
+    } }, h("h3", { text: f ? "Soruyu düzenle" : "Yeni soru" }), field("Soru (TR)", i.q_tr), field("Soru (EN)", i.q_en), field("Cevap (TR)", i.a_tr), field("Cevap (EN)", i.a_en), field("Sıra (küçük olan üstte)", i.sort), h("label", { class: "inline" }, i.published, "Sitede göster"), h("button", { class: "btn", type: "submit" }, "Kaydet"), f ? h("button", { class: "btn alt", type: "button", onclick: () => render() }, "Vazgeç") : null, st);
+  }
 }

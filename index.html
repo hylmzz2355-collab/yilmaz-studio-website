@@ -10,12 +10,16 @@
 <meta property="og:title" content="Mendery | Yılmaz Studio">
 <meta property="og:description" content="Sakin, özenli oyunlar. İlk oyunumuz Mendery: rahat bir antika temizleme, onarım ve dükkân simülasyonu.">
 <meta property="og:url" content="https://yilmazstudio.com/">
-<meta property="og:image" content="https://yilmazstudio.com/assets/og-image.png">
+<meta property="og:image" content="https://yilmazstudio.com/assets/og-mendery.png">
+<meta property="og:image:alt" content="Mendery: Salih Usta'nın Atölyesi, Yılmaz Studio">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta property="og:locale" content="tr_TR">
 <meta property="og:locale:alternate" content="en_US">
 <meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Mendery | Yılmaz Studio">
+<meta name="twitter:description" content="Rahat bir antika temizleme, onarım ve dükkân simülasyonu. Demo yakında.">
+<meta name="twitter:image" content="https://yilmazstudio.com/assets/og-mendery.png">
 <meta name="theme-color" content="#f6f2ea">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <link rel="icon" href="assets/logo-icon.png">
@@ -144,6 +148,7 @@ footer p{margin:6px 0}
 .acct{padding:8px 14px;border-radius:999px;border:1px solid var(--ln);background:var(--sf);color:var(--ink);text-decoration:none;font:700 .85rem Manrope,sans-serif;white-space:nowrap}.acct:hover{color:var(--ac2)}
 .btn.google{background:#fff;color:#1f1f1f;border:1px solid #dadce0}
 @media(max-width:480px){.acct{padding:7px 10px}}
+.cd{background:var(--sf);border:1px solid var(--ln);border-radius:16px;padding:20px;margin:16px 0}.cd-row{display:flex;gap:12px;flex-wrap:wrap}.cd-row div{background:var(--bg);border-radius:12px;padding:10px 16px;text-align:center;min-width:90px}.cd-row b{display:block;font:700 2.2rem Fraunces,serif;color:var(--ac2)}
 </style>
 </head>
 <body>
@@ -187,6 +192,7 @@ footer p{margin:6px 0}
 <a class="btn" href="#mendery"><span lang="tr">Oyunu keşfet</span><span lang="en">Explore the game</span></a>
 <a class="btn alt" href="#games"><span lang="tr">Tüm oyunlar</span><span lang="en">All games</span></a>
 <div class="stores" data-stores></div>
+<p class="small" data-countdown-line hidden></p>
 </div><a href="#mendery" style="text-decoration:none" aria-label="Mendery"><div class="cover big"><div><span data-game>Mendery</span><small>Salih Usta'nın Atölyesi</small></div></div></a></div>
 <section class="s"><p class="eyebrow"><span lang="tr">İlk oyunumuz</span><span lang="en">Our first game</span></p><h2><span data-game>Mendery</span></h2>
 <p class="lead"><span lang="tr">Büyükbabandan kalan antika dükkânında eşyaları temizle, onar ve sat; yadigârlardan çıkan notlarla Salih Usta'nın hikâyesini keşfet.</span><span lang="en">Clean, repair and sell antiques in the shop your grandfather left you, and uncover Salih Usta's story through notes hidden in his keepsakes.</span></p>
@@ -231,11 +237,7 @@ footer p{margin:6px 0}
 <li><span lang="tr">Gerçek parayla oyun içi satın alım yok.</span><span lang="en">No real-money in-game purchases.</span></li></ul></section>
 <section class="s"><h2><span lang="tr">Sürüm notları ve bilinen sorunlar</span><span lang="en">Patch notes &amp; known issues</span></h2><p class="lead"><span lang="tr">Henüz demo yayımlanmadı; notlar demo ile birlikte <a href="#devlogs">geliştirme günlüklerinde</a> yer alacak.</span><span lang="en">No demo released yet; notes will appear in the <a href="#devlogs">devlogs</a> with it.</span></p></section>
 <section class="s"><h2><span lang="tr">Erişilebilirlik</span><span lang="en">Accessibility</span></h2><p class="lead"><span lang="tr">Ayarlar menüsünde ses düzeyleri, fare hassasiyeti ve grafik ayarları yer alacak. Diğer erişilebilirlik seçeneklerini demo yaklaştıkça burada paylaşacağız.</span><span lang="en">The settings menu will include volume levels, mouse sensitivity and graphics options. We will share other accessibility options here as the demo gets closer.</span></p></section>
-<section class="s"><h2><span lang="tr">SSS</span><span lang="en">FAQ</span></h2>
-<details><summary><span lang="tr">Çok oyunculu mu?</span><span lang="en">Is it multiplayer?</span></summary><p><span lang="tr">Hayır, tek oyunculu.</span><span lang="en">No, it is single player.</span></p></details>
-<details><summary><span lang="tr">Oyun içi satın alım var mı?</span><span lang="en">Are there in-game purchases?</span></summary><p><span lang="tr">Hayır, gerçek parayla satın alım yok.</span><span lang="en">No real-money purchases.</span></p></details>
-<details><summary><span lang="tr">Ne zaman çıkıyor?</span><span lang="en">When is it released?</span></summary><p><span lang="tr">Çıkış tarihi henüz açıklanmadı. Önce bir demo yayımlayacağız; planı <a href="#roadmap">yol haritasında</a> görebilirsin.</span><span lang="en">The release date has not been announced. A demo comes first; see the <a href="#roadmap">roadmap</a>.</span></p></details>
-<details><summary><span lang="tr">Demoyu nereden indirebilirim?</span><span lang="en">Where can I get the demo?</span></summary><p><span lang="tr">Demo çıktığında <a href="#demo">demo sayfasında</a> ve itch.io'da olacak.</span><span lang="en">When it is out, it will be on the <a href="#demo">demo page</a> and on itch.io.</span></p></details></section>
+<section class="s" data-faq-wrap hidden><h2><span lang="tr">SSS</span><span lang="en">FAQ</span></h2><div data-faq></div></section>
 </div>
 
 <div class="page" id="p-demo"><h1><span lang="tr"><span data-game>Mendery</span> demosu</span><span lang="en"><span data-game>Mendery</span> demo</span></h1>
@@ -246,6 +248,7 @@ footer p{margin:6px 0}
 <section class="s"><h2><span lang="tr">Kurulum</span><span lang="en">How to install</span></h2><ol lang="tr"><li>İndirdiğin ZIP dosyasını bir klasöre çıkar.</li><li>Klasördeki oyun dosyasını çalıştır.</li><li>Bir sorunla karşılaşırsan <a href="#feedback">sorun bildir</a> sayfasından bize yaz.</li></ol><ol lang="en"><li>Extract the ZIP file into a folder.</li><li>Run the game file in that folder.</li><li>If something goes wrong, tell us on the <a href="#feedback">bug report</a> page.</li></ol></section>
 </div>
 <div id="demo-soon">
+<div class="cd" data-countdown hidden><p class="eyebrow"><span lang="tr">Demoya kalan süre</span><span lang="en">Demo countdown</span></p><div class="cd-row"><div><b data-cd="d">0</b><span lang="tr">gün</span><span lang="en">days</span></div><div><b data-cd="h">0</b><span lang="tr">saat</span><span lang="en">hours</span></div><div><b data-cd="m">0</b><span lang="tr">dakika</span><span lang="en">minutes</span></div></div><p class="small"><span lang="tr">Hedef tarih; değişirse burada güncelleriz. Çıktığında haber almak için aşağıdan kaydol.</span><span lang="en">Target date; we will update it here if it changes. Sign up below to hear when it is out.</span></p></div>
 <p class="lead"><span lang="tr">Yaklaşık 45–60 dakikalık demo hazırlanıyor. Çıktığında buradan ve itch.io'dan ücretsiz indirebileceksin.</span><span lang="en">A demo of about 45–60 minutes is in the works. When it is out you can download it for free here and on itch.io.</span></p>
 <div class="stores" data-stores></div>
 </div>
@@ -282,7 +285,7 @@ footer p{margin:6px 0}
 <details open><summary><span lang="tr">Sorun veya öneri nasıl iletilir?</span><span lang="en">How do I report a bug or suggestion?</span></summary><p><span lang="tr"><a href="#feedback">Geri bildirim</a> sayfasındaki formu kullanabilirsin; hesap gerekmez. İstersen <a href="mailto:destek@yilmazstudio.com">destek@yilmazstudio.com</a> adresine de yazabilirsin.</span><span lang="en">Use the form on the <a href="#feedback">Feedback</a> page; no account is needed. You can also email <a href="mailto:destek@yilmazstudio.com">destek@yilmazstudio.com</a>.</span></p></details>
 <details><summary><span lang="tr">Demo ne zaman çıkacak?</span><span lang="en">When will the demo be out?</span></summary><p><span lang="tr">Demo hazırlık aşamasında; hedefimizi <a href="#roadmap">yol haritasında</a> görebilirsin. Çıktığında e-posta almak için <a href="#demo">demo sayfasından</a> bültene kaydolabilirsin.</span><span lang="en">The demo is in preparation; see our target on the <a href="#roadmap">roadmap</a>. To get an email when it is out, sign up on the <a href="#demo">demo page</a>.</span></p></details>
 <details><summary><span lang="tr">Bültenden nasıl çıkarım?</span><span lang="en">How do I unsubscribe?</span></summary><p><span lang="tr">Gönderdiğimiz her e-postada abonelikten çıkma bağlantısı olacak. İstersen <a href="mailto:destek@yilmazstudio.com">destek@yilmazstudio.com</a> adresine yazarak da çıkabilirsin.</span><span lang="en">Every email we send will include an unsubscribe link. You can also email <a href="mailto:destek@yilmazstudio.com">destek@yilmazstudio.com</a>.</span></p></details>
-<details><summary><span lang="tr">Basın ve iş birlikleri</span><span lang="en">Press and business</span></summary><p><span lang="tr"><a href="#press">Basın kiti</a> sayfasında logolar ve oyun bilgileri var. Diğer sorular için: <a href="mailto:destek@yilmazstudio.com">destek@yilmazstudio.com</a></span><span lang="en">Logos and the fact sheet are on the <a href="#press">Press kit</a> page. For anything else: <a href="mailto:destek@yilmazstudio.com">destek@yilmazstudio.com</a></span></p></details></div>
+<details><summary><span lang="tr">Basın ve iş birlikleri</span><span lang="en">Press and business</span></summary><p><span lang="tr"><a href="#press">Basın kiti</a> sayfasında logolar ve oyun bilgileri var. Diğer sorular için: <a href="mailto:destek@yilmazstudio.com">destek@yilmazstudio.com</a></span><span lang="en">Logos and the fact sheet are on the <a href="#press">Press kit</a> page. For anything else: <a href="mailto:destek@yilmazstudio.com">destek@yilmazstudio.com</a></span></p></details><section class="s" data-faq-wrap hidden><h2><span lang="tr">Oyun hakkında</span><span lang="en">About the game</span></h2><div data-faq></div></section></div>
 
 <div class="page" id="p-feedback"><h1><span lang="tr">Geri bildirim ve sorun bildir</span><span lang="en">Feedback &amp; bug reports</span></h1>
 <p class="lead"><span lang="tr">Bir hata mı buldun, bir fikrin mi var? Mesajın doğrudan stüdyoya iletilir. Hesap açman gerekmez.</span><span lang="en">Found a bug or have an idea? Your message goes straight to the studio. No account is required.</span></p>
@@ -389,7 +392,7 @@ footer p{margin:6px 0}
 <p>© 2026 Yılmaz Studio</p>
 </footer>
 <template id="nl-tpl"><div class="nl"><p style="margin:0 0 10px"><span lang="tr">Demo çıktığında ve önemli bir gelişme olduğunda e-posta gönderelim. Ayda en fazla birkaç e-posta.</span><span lang="en">We'll email you when the demo is out and when there is big news. A few emails a month at most.</span></p><form class="nl-form" novalidate><input type="email" name="email" required maxlength="254" autocomplete="email" placeholder="e-posta@ornek.com" aria-label="E-posta / Email"><button class="btn" type="submit" style="margin:0"><span lang="tr">Kaydol</span><span lang="en">Sign up</span></button><label class="consent"><input type="checkbox" name="consent" required><span><span lang="tr"><span data-game>Mendery</span> demosu ve Yılmaz Studio haberleri için bana e-posta gönderilmesine açık rıza veriyorum. İstediğim zaman abonelikten çıkabilirim. Ayrıntılar: <a href="#privacy">Gizlilik politikası</a>.</span><span lang="en">I agree to receive emails about the <span data-game>Mendery</span> demo and Yılmaz Studio news. I can unsubscribe at any time. Details: <a href="#privacy">Privacy policy</a>.</span></span></label><p class="small" role="status" style="flex-basis:100%;margin:0"></p></form></div></template>
-<script src="assets/site.js?v=9"></script>
-<script type="module" src="assets/app.js?v=9"></script>
+<script src="assets/site.js?v=10"></script>
+<script type="module" src="assets/app.js?v=10"></script>
 </body>
 </html>

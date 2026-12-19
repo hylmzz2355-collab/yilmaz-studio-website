@@ -63,6 +63,7 @@ async function loadSettings() {
     tb.hidden = false; $("game-cover").hidden = true;
   } else { tb.hidden = true; $("game-cover").hidden = false; }
   applyName();
+  setupCountdown();
   if (settings.before_image && settings.after_image) YS.beforeAfter(mediaUrl(settings.before_image), mediaUrl(settings.after_image));
 }
 document.addEventListener("ys:lang", () => { if (Object.keys(settings).length) loadSettings(); });
@@ -134,6 +135,43 @@ async function loadRoadmap() {
     box.append(li);
   });
 }
+
+// ---------- Demo geri sayımı (panelden açılır) ----------
+let cdTimer = null;
+function setupCountdown() {
+  clearInterval(cdTimer);
+  const on = settings.countdown_on === "1" && /^\d{4}-\d{2}-\d{2}$/.test(settings.demo_date || "") && !isHttps(settings.demo_url);
+  const target = on ? new Date(settings.demo_date + "T00:00:00+03:00").getTime() : 0;
+  const boxes = document.querySelectorAll("[data-countdown]"), line = document.querySelector("[data-countdown-line]");
+  const tick = () => {
+    const left = target - Date.now();
+    const show = on && left > 0;
+    boxes.forEach((b) => { b.hidden = !show; });
+    if (line) line.hidden = !show;
+    if (!show) { clearInterval(cdTimer); return; }
+    const d = Math.floor(left / 864e5), hh = Math.floor(left % 864e5 / 36e5), mm = Math.floor(left % 36e5 / 6e4);
+    document.querySelectorAll("[data-cd=d]").forEach((e) => { e.textContent = d; });
+    document.querySelectorAll("[data-cd=h]").forEach((e) => { e.textContent = hh; });
+    document.querySelectorAll("[data-cd=m]").forEach((e) => { e.textContent = mm; });
+    if (line) { line.textContent = ""; const a = el("a", null, t("Demoya " + d + " gün kaldı", d + " days until the demo")); a.href = "#demo"; line.append(a); }
+  };
+  tick(); if (on) cdTimer = setInterval(tick, 30000);
+}
+
+// ---------- SSS (panelden yönetilir) ----------
+async function loadFaq() {
+  const { data } = await db.from("faq_items").select("q_tr,q_en,a_tr,a_en,sort").eq("published", true).order("sort").order("created_at");
+  const list = data || [];
+  document.querySelectorAll("[data-faq]").forEach((box) => {
+    box.textContent = "";
+    list.forEach((f) => {
+      const d = el("details"); d.append(el("summary", null, t(f.q_tr, f.q_en || f.q_tr)), el("p", null, t(f.a_tr, f.a_en || f.a_tr)));
+      box.append(d);
+    });
+  });
+  document.querySelectorAll("[data-faq-wrap]").forEach((w) => { w.hidden = !list.length; });
+}
+document.addEventListener("ys:lang", () => loadFaq());
 
 const loaded = {};
 function applyName() { const n = (settings.game_name || "").trim(); if (n) YS.setGameName(n); }
@@ -336,10 +374,11 @@ async function openAdmin() {
   if (!user) { stEl.textContent = "Yönetim paneli için giriş yapmalısın."; $("admin-root").textContent = ""; const a = el("a", "btn", "Giriş yap"); a.href = "#account"; $("admin-root").append(a); return; }
   if (await role() !== "admin") { stEl.textContent = "Bu hesabın yönetim paneline erişim yetkisi yok."; $("admin-root").textContent = ""; return; }
   stEl.textContent = "Oturum: " + user.email;
-  if (!adminMod) adminMod = await import("./admin.js?v=9");
-  adminMod.mount($("admin-root"), { db, YS, mediaUrl, user, refreshSite: () => { loadSettings(); loaded.gallery = false; } });
+  if (!adminMod) adminMod = await import("./admin.js?v=10");
+  adminMod.mount($("admin-root"), { db, YS, mediaUrl, user, refreshSite: () => { loadSettings(); loadFaq(); loaded.gallery = false; } });
 }
 
 loadSettings();
+loadFaq();
 loadPosts("announcement", "latest-announcements");
 onRoute(YS.page);
