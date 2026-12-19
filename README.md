@@ -11,7 +11,7 @@
 
 Çalışıyor:
 - TR | EN dil seçici (seçim tarayıcıda saklanır), menü, sayfa gezinmesi
-- Dust & Relic sayfası (yalnızca bildirilen bilgiler), gerçek YouTube/Instagram bağlantıları
+- Relic Restorer sayfası (yalnızca bildirilen bilgiler), gerçek YouTube/Instagram bağlantıları
 - Logoların gösterimi, mobil uyum, koyu/açık tema
 
 19 Aralık 2026 güncellemesi: iç notlar ziyaretçi metniyle değiştirildi, gizlilik sayfası (#privacy), iletişim e-postası, basın kiti indirmeleri, paylaşım önizlemesi (og-image), robots.txt eklendi. Veritabanı düzeltmesi: `supabase/2026-12-19-fix-public-read.sql`.

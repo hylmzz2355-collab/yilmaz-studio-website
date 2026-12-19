@@ -1,7 +1,7 @@
 /* Yılmaz Studio: dil, menü, sayfa geçişi, mini oyun. Veritabanı olmadan da çalışır. */
 (function(){
 "use strict";
-var PAGES=["home","games","game-dust-relic","demo","play","roadmap","news","devlogs","press","support","feedback","about","privacy","unsubscribe","account","admin"];
+var PAGES=["home","games","game-relic-restorer","demo","play","roadmap","news","devlogs","press","support","feedback","about","privacy","unsubscribe","account","admin"];
 var nv=document.getElementById("nv"),sc=document.getElementById("sc"),bg=document.getElementById("bg");
 var YS=window.YS={page:"home"};
 
@@ -17,6 +17,7 @@ bg.onclick=function(){menu(!nv.classList.contains("open"))};sc.onclick=function(
 YS.params=function(){var raw=(location.hash||"").slice(1),o={};raw.split("&").slice(1).forEach(function(p){var i=p.indexOf("=");if(i>0)o[decodeURIComponent(p.slice(0,i))]=decodeURIComponent(p.slice(i+1))});return o};
 function route(){var raw=(location.hash||"#home").slice(1);
 var h=raw.indexOf("access_token=")>=0||raw.indexOf("type=signup")>=0||raw.indexOf("type=recovery")>=0?"account":raw.split("&")[0];
+if(h==="game-dust-relic"){location.replace("#game-relic-restorer");return}
 if(PAGES.indexOf(h)<0)h="home";
 var changed=h!==YS.page||!YS.routed;YS.page=h;YS.routed=true;
 document.querySelectorAll(".page").forEach(function(p){p.classList.toggle("on",p.id==="p-"+h)});
@@ -109,7 +110,7 @@ function render(){ctx.drawImage(base,0,0);ctx.drawImage(rust,0,0);ctx.drawImage(
 function scrub(c,x,y,rad,str){c.save();c.globalCompositeOperation="destination-out";var g=c.createRadialGradient(x,y,0,x,y,rad);g.addColorStop(0,"rgba(0,0,0,"+str+")");g.addColorStop(1,"rgba(0,0,0,0)");c.fillStyle=g;c.beginPath();c.arc(x,y,rad,0,Math.PI*2);c.fill();c.restore()}
 function stroke(x,y){var rad=tool==="brush"?46:22;
 var pts=[[x,y]];if(last){var dx=x-last[0],dy=y-last[1],dist=Math.hypot(dx,dy),steps=Math.max(1,Math.ceil(dist/(rad/3)));pts=[];for(var i=1;i<=steps;i++)pts.push([last[0]+dx*i/steps,last[1]+dy*i/steps])}
-pts.forEach(function(p){if(tool==="brush"){scrub(mx,p[0],p[1],rad,.32)}else{scrub(rx,p[0],p[1],rad,.4);scrub(mx,p[0],p[1],rad,.5)}});
+pts.forEach(function(p){if(tool==="brush"){scrub(mx,p[0],p[1],rad,.55)}else{scrub(rx,p[0],p[1],rad,.6);scrub(mx,p[0],p[1],rad,.6)}});
 last=[x,y];dirty=true}
 var pctEl=document.getElementById("mg-pct"),bar=document.getElementById("mg-bar"),msg=document.getElementById("mg-msg");
 function measure(){if(!mask.length)return 0;var md=mx.getImageData(0,0,W,H).data,rd=rx.getImageData(0,0,W,H).data,c=0,mudLeft=0;

@@ -34,7 +34,7 @@ returns void language plpgsql security definer set search_path = ''
 as $$
 begin
   if p_kind = 'visit' and p_key in ('direct','search','social','other') then null;
-  elsif p_kind = 'view' and p_key in ('home','games','game-dust-relic','news','devlogs','post','roadmap','demo','play','press','support','feedback','about','privacy','newsletter','unsubscribe') then null;
+  elsif p_kind = 'view' and p_key in ('home','games','game-relic-restorer','news','devlogs','post','roadmap','demo','play','press','support','feedback','about','privacy','unsubscribe') then null;
   elsif p_kind = 'click' and p_key in ('youtube','instagram','discord','steam','itch','email') then null;
   elsif p_kind = 'download' and p_key in ('demo','logo-main','logo-icon','logo-wordmark') then null;
   elsif p_kind = 'event' and p_key in ('newsletter_signup','feedback_sent','minigame_start','minigame_done','trailer_play') then null;

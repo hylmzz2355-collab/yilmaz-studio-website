@@ -52,7 +52,7 @@ function render() {
 }
 
 // ---------------- Genel bakış ----------------
-const PAGE_LABELS = { home: "Ana sayfa", games: "Oyunlarımız", "game-dust-relic": "Dust & Relic", demo: "Demo", play: "Mini oyun", roadmap: "Yol haritası", news: "Duyurular", devlogs: "Günlükler", press: "Basın kiti", support: "Destek", feedback: "Geri bildirim", about: "Hakkımızda", privacy: "Gizlilik", unsubscribe: "Bülten çıkışı", newsletter: "Bülten" };
+const PAGE_LABELS = { home: "Ana sayfa", games: "Oyunlarımız", "game-relic-restorer": "Relic Restorer", demo: "Demo", play: "Mini oyun", roadmap: "Yol haritası", news: "Duyurular", devlogs: "Günlükler", press: "Basın kiti", support: "Destek", feedback: "Geri bildirim", about: "Hakkımızda", privacy: "Gizlilik", unsubscribe: "Bülten çıkışı", newsletter: "Bülten" };
 const SRC_LABELS = { direct: "Doğrudan", search: "Arama motoru", social: "Sosyal medya", other: "Diğer siteler" };
 const CLICK_LABELS = { youtube: "YouTube", instagram: "Instagram", discord: "Discord", steam: "Steam", itch: "itch.io", email: "E-posta bağlantısı" };
 const DL_LABELS = { demo: "Demo", "logo-main": "Ana logo", "logo-icon": "Simge", "logo-wordmark": "Yazı logosu" };
@@ -295,7 +295,7 @@ const SETTINGS = [
   ["steam_url", "Steam mağaza sayfası", "https://store.steampowered.com/app/…", "Girilince “Steam'de istek listesine ekle” düğmeleri görünür."],
   ["itch_url", "itch.io sayfası", "https://yilmazstudio.itch.io/…", "Girilince itch.io düğmeleri görünür."],
   ["discord_url", "Discord davet bağlantısı", "https://discord.gg/…", "Girilince Discord bağlantıları görünür."],
-  ["demo_url", "Demo indirme bağlantısı", "https://…/DustAndRelic_Demo.zip", "Girilince demo sayfası “Demoyu indir” düğmesiyle açılır ve indirmeler sayılır."],
+  ["demo_url", "Demo indirme bağlantısı", "https://…/RelicRestorer_Demo.zip", "Girilince demo sayfası “Demoyu indir” düğmesiyle açılır ve indirmeler sayılır."],
   ["demo_version", "Demo sürümü", "0.1.0", ""],
   ["demo_size", "Demo boyutu", "850 MB", ""],
   ["trailer_youtube", "Fragman (YouTube bağlantısı ya da video kimliği)", "https://www.youtube.com/watch?v=…", "Girilince oyun sayfasında fragman görünür."],
