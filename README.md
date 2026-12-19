@@ -14,7 +14,9 @@
 - Dust & Relic sayfası (yalnızca bildirilen bilgiler), gerçek YouTube/Instagram bağlantıları
 - Logoların gösterimi, mobil uyum, koyu/açık tema
 
-Çalışmıyor / kurulum gerekiyor (sitede de böyle yazıyor):
+19 Aralık 2026 güncellemesi: iç notlar ziyaretçi metniyle değiştirildi, gizlilik sayfası (#privacy), iletişim e-postası, basın kiti indirmeleri, paylaşım önizlemesi (og-image), robots.txt eklendi. Veritabanı düzeltmesi: `supabase/2026-12-19-fix-public-read.sql`.
+
+Henüz eksik:
 - Giriş, hesap, admin/editör rolleri, 2 aşamalı doğrulama
 - Admin paneli, duyuru/günlük, sürüm geçmişi, medya yükleme
 - Geri bildirim formu (gönderim kapalı, kaydedecek veri tabanı yok)
