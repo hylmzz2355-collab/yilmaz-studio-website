@@ -87,6 +87,60 @@ footer p{margin:6px 0}
 .fnav a{color:var(--mut);text-decoration:none}.fnav a:hover{color:var(--ac2)}
 .facts{list-style:none;padding:0;margin:0}.facts li{padding:8px 0;border-bottom:1px solid var(--ln)}.facts b{display:inline-block;min-width:9em}
 .dl{display:block;margin-top:10px;font-weight:600}
+@media(min-width:1000px){.burger{display:grid}}
+.topnav a.cta{background:var(--ac);color:#fff}.topnav a.cta:hover{background:var(--ac2);color:#fff}
+.stores{display:flex;flex-wrap:wrap;gap:8px;margin:14px 0}
+.btn.steam{background:#1b2838;color:#fff}.btn.itch{background:#fa5c5c;color:#fff}.btn.discord{background:#5865f2;color:#fff}
+.nl{background:var(--sf);border:1px solid var(--ln);border-radius:16px;padding:22px;margin-top:20px}
+.nl form{display:flex;flex-wrap:wrap;gap:10px;align-items:flex-start}.nl input[type=email]{flex:1 1 240px;width:auto}
+.nl .consent{display:flex;gap:10px;align-items:flex-start;font-weight:400;font-size:.92rem;color:var(--mut);flex-basis:100%;margin:4px 0 0}
+.nl .consent input{width:auto;margin-top:4px}
+.hp{position:absolute!important;left:-9999px!important;width:1px;height:1px;overflow:hidden}
+.ba{position:relative;border-radius:14px;overflow:hidden;aspect-ratio:16/9;background:#000;user-select:none}
+.ba img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block}
+.ba .after{clip-path:inset(0 0 0 var(--cut,50%))}
+.ba .line{position:absolute;top:0;bottom:0;left:var(--cut,50%);width:3px;background:#fff;box-shadow:0 0 0 1px #0004;transform:translateX(-1px);pointer-events:none}
+.ba .line::after{content:"⇆";position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);width:38px;height:38px;border-radius:50%;background:#fff;color:#3a2a1c;display:grid;place-items:center;font-weight:800}
+.ba .tag{position:absolute;top:10px;padding:4px 10px;border-radius:999px;background:#000a;color:#fff;font:800 .75rem Manrope,sans-serif}
+.ba .tag.l{left:10px}.ba .tag.r{right:10px}
+.ba input[type=range]{position:absolute;inset:0;width:100%;height:100%;opacity:0;cursor:ew-resize;margin:0;padding:0}
+.gal{display:grid;gap:12px;grid-template-columns:repeat(auto-fill,minmax(220px,1fr))}
+.gal figure{margin:0}.gal img{width:100%;aspect-ratio:16/9;object-fit:cover;border-radius:12px;display:block;cursor:zoom-in}
+.gal figcaption{font-size:.85rem;color:var(--mut);margin-top:4px}
+.video{position:relative;aspect-ratio:16/9;border-radius:14px;overflow:hidden;background:#000}.video iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
+.lb{position:fixed;inset:0;background:#000d;z-index:60;display:grid;place-items:center;padding:20px}.lb img{max-width:100%;max-height:90vh;border-radius:10px}
+.post .meta{color:var(--mut);font-size:.85rem;margin:0 0 6px}.post img.cov{width:100%;aspect-ratio:16/9;object-fit:cover;border-radius:12px;margin-bottom:12px}
+.post .body p{margin:.6em 0}.post button.more{background:none;border:0;color:var(--ac2);font:700 .9rem Manrope,sans-serif;cursor:pointer;padding:0}
+.rm{list-style:none;padding:0;margin:20px 0 0;border-left:3px solid var(--ln)}
+.rm li{position:relative;padding:0 0 26px 26px}.rm li::before{content:"";position:absolute;left:-9px;top:4px;width:15px;height:15px;border-radius:50%;background:var(--sf);border:3px solid var(--ln)}
+.rm li.in_progress::before{border-color:var(--ac);background:var(--ac)}.rm li.done::before{border-color:#3d8b5a;background:#3d8b5a}
+.rm .when{font:800 .78rem Manrope,sans-serif;letter-spacing:.04em;text-transform:uppercase;color:var(--ac2)}
+.rm h3{margin:4px 0}.rm p{margin:4px 0;color:var(--mut)}
+.chip.done{border-color:#3d8b5a;color:#3d8b5a}
+.play{display:grid;gap:18px;grid-template-columns:1fr 260px;align-items:start}
+@media(max-width:820px){.play{grid-template-columns:1fr}}
+.play canvas{width:100%;height:auto;display:block;border-radius:16px;touch-action:none;cursor:crosshair;background:#4a321f;box-shadow:0 18px 40px #3a2a1c33}
+.tools{display:flex;flex-wrap:wrap;gap:8px}.tool{border:2px solid var(--ln);background:var(--sf);color:var(--ink);border-radius:12px;padding:10px 12px;font:700 .9rem Manrope,sans-serif;cursor:pointer;text-align:left;flex:1 1 110px}
+.tool[aria-pressed=true]{border-color:var(--ac);color:var(--ac2)}.tool small{display:block;font-weight:400;color:var(--mut)}
+.meter{height:12px;border-radius:999px;background:var(--ln);overflow:hidden;margin:6px 0}.meter i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--ac),#3d8b5a);transition:width .2s}
+.big-pct{font:700 2.4rem Fraunces,serif;margin:0}
+.toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%);background:var(--ink);color:var(--bg);padding:12px 18px;border-radius:12px;z-index:70;font-weight:600;box-shadow:0 10px 30px #0004}
+.teaser{display:grid;gap:20px;grid-template-columns:1fr 1fr;align-items:center}@media(max-width:760px){.teaser{grid-template-columns:1fr}}
+.teaser .art{aspect-ratio:16/10;border-radius:14px;background:radial-gradient(circle at 50% 55%,#f4d58d 0 22%,#c9a14a 23% 27%,#6b4a2e 28%),#6b4a2e;position:relative;overflow:hidden}
+.teaser .art::after{content:"";position:absolute;inset:0;background:radial-gradient(circle at 35% 45%,#5c4024e6 0 14%,transparent 15%),radial-gradient(circle at 62% 62%,#5c4024d9 0 12%,transparent 13%),radial-gradient(circle at 55% 38%,#7a3e1acc 0 6%,transparent 7%)}
+.adm-tabs{display:flex;flex-wrap:wrap;gap:6px;margin:10px 0 18px}.adm-tabs button{border:1px solid var(--ln);background:var(--sf);color:var(--ink);border-radius:999px;padding:8px 14px;font:700 .85rem Manrope,sans-serif;cursor:pointer}
+.adm-tabs button[aria-selected=true]{background:var(--ink);color:var(--bg)}
+.badge{display:inline-block;min-width:20px;padding:0 6px;border-radius:999px;background:var(--ac);color:#fff;font:800 .72rem/20px Manrope,sans-serif;text-align:center;margin-left:4px}
+.kpis{display:grid;gap:12px;grid-template-columns:repeat(auto-fit,minmax(150px,1fr))}.kpi{background:var(--sf);border:1px solid var(--ln);border-radius:14px;padding:14px}.kpi b{display:block;font:700 1.8rem Fraunces,serif}.kpi span{color:var(--mut);font-size:.85rem}
+.bars{display:flex;align-items:flex-end;gap:3px;height:140px;margin-top:10px;border-bottom:1px solid var(--ln)}.bars div{flex:1;background:var(--ac);border-radius:3px 3px 0 0;min-height:2px;position:relative}
+.bars div:hover::after{content:attr(data-t);position:absolute;bottom:100%;left:50%;transform:translateX(-50%);background:var(--ink);color:var(--bg);font-size:.75rem;padding:3px 6px;border-radius:6px;white-space:nowrap}
+.tbl{width:100%;border-collapse:collapse;font-size:.92rem}.tbl th,.tbl td{text-align:left;padding:8px 6px;border-bottom:1px solid var(--ln);vertical-align:top}.tbl td.n{text-align:right;font-weight:700}
+.fb-item{border:1px solid var(--ln);border-radius:12px;padding:14px;margin-bottom:10px;background:var(--bg)}.fb-item.new{border-color:var(--ac)}
+.fb-item .msg{white-space:pre-wrap;margin:8px 0}.small{font-size:.85rem;color:var(--mut)}
+.adm-grid{display:grid;gap:16px;grid-template-columns:repeat(auto-fit,minmax(300px,1fr))}
+.thumb{width:100%;aspect-ratio:16/9;object-fit:cover;border-radius:10px;background:var(--ln)}
+.btn.sm{padding:7px 12px;font-size:.8rem;margin:4px 6px 0 0}.btn.danger{background:#a33}
+.inline{display:flex;gap:8px;align-items:center}.inline input[type=checkbox]{width:auto}
 </style>
 </head>
 <body>
@@ -95,12 +149,12 @@ footer p{margin:6px 0}
 <a class="brand" href="#home" aria-label="Yılmaz Studio"><img class="wm" src="assets/logo-wordmark.png" alt="Yılmaz Studio"></a>
 <div class="topnav" role="navigation" aria-label="Main">
 <a href="#games"><span lang="tr">Oyunlarımız</span><span lang="en">Games</span></a>
-<a href="#news"><span lang="tr">Duyurular</span><span lang="en">News</span></a>
 <a href="#devlogs"><span lang="tr">Günlükler</span><span lang="en">Devlogs</span></a>
+<a href="#roadmap"><span lang="tr">Yol haritası</span><span lang="en">Roadmap</span></a>
+<a href="#play"><span lang="tr">Tarayıcıda dene</span><span lang="en">Try it</span></a>
 <a href="#press"><span lang="tr">Basın kiti</span><span lang="en">Press kit</span></a>
 <a href="#support"><span lang="tr">Destek</span><span lang="en">Support</span></a>
-<a href="#feedback"><span lang="tr">Geri bildirim</span><span lang="en">Feedback</span></a>
-<a href="#about"><span lang="tr">Hakkımızda</span><span lang="en">About</span></a>
+<a class="cta" href="#demo">Demo</a>
 </div>
 <div class="sp"></div>
 <div class="lang" role="group" aria-label="Language"><button data-l="tr">TR</button><button data-l="en">EN</button></div>
@@ -109,13 +163,16 @@ footer p{margin:6px 0}
 <nav id="nv">
 <a href="#home"><span lang="tr">Ana sayfa</span><span lang="en">Home</span></a>
 <a href="#games"><span lang="tr">Oyunlarımız</span><span lang="en">Our games</span></a>
+<a href="#demo"><span lang="tr">Demo</span><span lang="en">Demo</span></a>
+<a href="#play"><span lang="tr">Tarayıcıda dene</span><span lang="en">Try it in your browser</span></a>
 <a href="#news"><span lang="tr">Güncellemeler ve duyurular</span><span lang="en">Updates &amp; announcements</span></a>
 <a href="#devlogs"><span lang="tr">Geliştirme günlükleri</span><span lang="en">Devlogs</span></a>
+<a href="#roadmap"><span lang="tr">Yol haritası</span><span lang="en">Roadmap</span></a>
 <a href="#press"><span lang="tr">Basın kiti</span><span lang="en">Press kit</span></a>
 <a href="#support"><span lang="tr">SSS ve destek</span><span lang="en">FAQ &amp; support</span></a>
-<a href="#feedback"><span lang="tr">Geri bildirim</span><span lang="en">Feedback</span></a>
+<a href="#feedback"><span lang="tr">Geri bildirim ve sorun bildir</span><span lang="en">Feedback &amp; bug reports</span></a>
 <a href="#about"><span lang="tr">Hakkımızda</span><span lang="en">About</span></a>
-<a href="#admin" hidden>Yönetim paneli / Admin</a>
+<a href="#admin" id="admin-nav" hidden>Yönetim paneli <span class="badge" id="admin-nav-badge" hidden></span></a>
 </nav>
 <main>
 
@@ -125,7 +182,8 @@ footer p{margin:6px 0}
 <h1><span lang="tr">Sakin, özenli oyunlar.</span><span lang="en">Calm, careful games.</span></h1>
 <p class="lead"><span lang="tr">Yılmaz Studio oyunlar geliştiriyor. İlk oyunumuz Dust &amp; Relic hazırlık aşamasında.</span><span lang="en">Yılmaz Studio makes games. Our first game, Dust &amp; Relic, is in development.</span></p>
 <a class="btn" href="#game-dust-relic"><span lang="tr">Dust &amp; Relic'e göz at</span><span lang="en">Explore Dust &amp; Relic</span></a>
-<a class="btn alt" href="#games"><span lang="tr">Tüm oyunlar</span><span lang="en">All games</span></a>
+<a class="btn alt" href="#play"><span lang="tr">Tarayıcıda dene</span><span lang="en">Try it in your browser</span></a>
+<div class="stores" data-stores></div>
 </div><a href="#game-dust-relic" style="text-decoration:none" aria-label="Dust &amp; Relic"><div class="cover big"><div>Dust &amp; Relic<small>Salih Usta'nın Atölyesi</small></div></div></a></div>
 <section class="s"><p class="eyebrow"><span lang="tr">İlk oyunumuz</span><span lang="en">Our first game</span></p><h2>Dust &amp; Relic</h2>
 <p class="lead"><span lang="tr">Büyükbabandan kalan antika dükkânında eşyaları temizle, onar ve sat; yadigârlardan çıkan notlarla Salih Usta'nın hikâyesini keşfet.</span><span lang="en">Clean, repair and sell antiques in the shop your grandfather left you, and uncover Salih Usta's story through notes hidden in his keepsakes.</span></p>
@@ -136,10 +194,13 @@ footer p{margin:6px 0}
 </div>
 <p style="margin-top:20px"><span class="chip warn"><span lang="tr">Demo hazırlık aşamasında</span><span lang="en">Demo in preparation</span></span><span class="chip">PC</span><span class="chip"><span lang="tr">Tek oyunculu</span><span lang="en">Single player</span></span></p>
 <a class="btn" href="#game-dust-relic"><span lang="tr">Oyun sayfasına git</span><span lang="en">Go to the game page</span></a></section>
+<section class="s"><div class="card teaser"><a href="#play" class="art" aria-label="Mini temizlik denemesi"></a><div><p class="eyebrow"><span lang="tr">1 dakikalık deneme</span><span lang="en">A one-minute taste</span></p><h2><span lang="tr">Salih Usta'nın cep saatini temizle</span><span lang="en">Clean Salih Usta's pocket watch</span></h2><p class="lead"><span lang="tr">Fareyle ya da parmağınla çamuru ve pası sil, saatin parlamasını izle. Kurulum yok, doğrudan tarayıcıda.</span><span lang="en">Wipe away the mud and rust with your mouse or finger and watch the brass shine. No install, right in your browser.</span></p><a class="btn" href="#play"><span lang="tr">Hemen dene</span><span lang="en">Try it now</span></a></div></div></section>
+<section class="s" id="ba-home" hidden><h2><span lang="tr">Önce ve sonra</span><span lang="en">Before and after</span></h2><div data-ba></div></section>
 <section class="s" id="latest-section" hidden><h2><span lang="tr">Son duyurular</span><span lang="en">Latest announcements</span></h2><div id="latest-announcements" class="grid"></div></section>
+<section class="s"><h2><span lang="tr">Demo çıkınca haber al</span><span lang="en">Get notified when the demo is out</span></h2><div data-nl></div></section>
 <section class="s"><h2><span lang="tr">Bizi takip edin</span><span lang="en">Follow us</span></h2>
-<p class="lead"><span lang="tr">Demo çıktığında ilk duyuru YouTube ve Instagram hesaplarımızda olacak.</span><span lang="en">The demo will be announced first on our YouTube and Instagram.</span></p>
-<a class="btn" href="https://www.youtube.com/@Yilmazstudiogames" target="_blank" rel="noopener">YouTube</a><a class="btn" href="https://www.instagram.com/yilmazstudiogames/" target="_blank" rel="noopener">Instagram</a></section>
+<p class="lead"><span lang="tr">Geliştirme sürecini YouTube ve Instagram hesaplarımızda paylaşıyoruz.</span><span lang="en">We share the development on YouTube and Instagram.</span></p>
+<div class="stores"><a class="btn" data-track="youtube" href="https://www.youtube.com/@Yilmazstudiogames" target="_blank" rel="noopener">YouTube</a><a class="btn" data-track="instagram" href="https://www.instagram.com/yilmazstudiogames/" target="_blank" rel="noopener">Instagram</a><a class="btn discord" data-setting="discord_url" data-track="discord" target="_blank" rel="noopener" hidden>Discord</a></div></section>
 </div>
 
 <div class="page" id="p-games"><h1><span lang="tr">Oyunlarımız</span><span lang="en">Our games</span></h1>
@@ -149,38 +210,72 @@ footer p{margin:6px 0}
 <p><a href="#games">← <span lang="tr">Oyunlarımız</span><span lang="en">Our games</span></a></p>
 <h1>Dust &amp; Relic</h1><p class="lead">Salih Usta'nın Atölyesi</p>
 <p><span class="chip"><span lang="tr">Tek oyunculu</span><span lang="en">Single player</span></span><span class="chip">PC</span><span class="chip warn"><span lang="tr">Demo hazırlık aşamasında</span><span lang="en">Demo in preparation</span></span></p>
-<div class="cover" style="margin:18px 0">Dust &amp; Relic</div>
-<p><span class="btn off" aria-disabled="true"><span lang="tr">Demo yakında</span><span lang="en">Demo coming soon</span></span><span class="btn alt off" aria-disabled="true"><span lang="tr">Steam sayfası yakında</span><span lang="en">Steam page coming soon</span></span></p>
+<div id="trailer-box" class="video" style="margin:18px 0" hidden></div>
+<div class="cover" id="game-cover" style="margin:18px 0">Dust &amp; Relic</div>
+<div class="stores"><a class="btn" href="#demo"><span lang="tr">Demo</span><span lang="en">Demo</span></a><a class="btn alt" href="#play"><span lang="tr">Tarayıcıda dene</span><span lang="en">Try it in your browser</span></a></div>
+<div class="stores" data-stores></div>
 <div lang="tr"><p>Büyükbaban Salih Usta'dan eski bir antika tamir dükkânı miras kaldı, ama onu pek tanımıyordun. Müşterilerin getirdiği eşyaları temizle, kırık parçaları onar, satın aldığın antikaları vitrinde sat. Dükkândaki yadigâr eşyaları temizledikçe içlerinden çıkan notlar ve fotoğraflarla Salih Usta'nın hikâyesini adım adım keşfet.</p></div>
 <div lang="en"><p>You have inherited an old antique repair shop from your grandfather, Salih Usta, a man you barely knew. Clean the items customers bring in, repair broken parts and sell the antiques you buy in your shop window. As you restore his keepsakes, the notes and photos hidden inside slowly reveal Salih Usta's story.</p></div>
 <section class="s"><h2><span lang="tr">Öne çıkanlar</span><span lang="en">Highlights</span></h2>
 <ul lang="tr"><li>Çamur, toz, yapışkan leke ve pas için farklı fırçalar, süngerler ve fısfıslar</li><li>Müşteri siparişleri: eşyayı temizleyip geri ver ya da satın alıp onar ve sat</li><li>Yedek parça sipariş edip kırık eşyaları onarma</li><li>Aletleri hız, etki alanı ve hassasiyet yönünden geliştirme</li><li>Salih Usta'nın Hatıra Defteri: eşyalardan çıkan notlar ve fotoğraflar</li></ul>
 <ul lang="en"><li>Different brushes, sponges and sprays for mud, dust, sticky stains and rust</li><li>Customer orders: clean an item and hand it back, or buy it, repair it and sell it</li><li>Order spare parts and repair broken items</li><li>Upgrade your tools for speed, reach and precision</li><li>Salih Usta's Memory Book: notes and photos found inside the items</li></ul></section>
-<section class="s"><h2>Demo</h2><p class="lead"><span lang="tr">Yaklaşık 45–60 dakikalık bir demo hazırlıyoruz. Demo çıktığında bu sitede ve itch.io'da yer alacak; YouTube ve Instagram'da da duyuracağız.</span><span lang="en">We are preparing a demo of about 45–60 minutes. When it is out, it will be on this site and on itch.io, and we will announce it on YouTube and Instagram.</span></p></section>
-<section class="s"><h2><span lang="tr">Ekran görüntüleri ve fragman</span><span lang="en">Screenshots &amp; trailer</span></h2><div class="grid"><div class="ph"><span lang="tr">Ekran görüntüleri yakında</span><span lang="en">Screenshots coming soon</span></div><div class="ph"><span lang="tr">Fragman yakında</span><span lang="en">Trailer coming soon</span></div></div></section>
+<section class="s" id="ba-game" hidden><h2><span lang="tr">Önce ve sonra</span><span lang="en">Before and after</span></h2><p class="lead"><span lang="tr">Çizgiyi kaydırarak eşyanın kirli ve temiz halini karşılaştır.</span><span lang="en">Drag the line to compare the dirty and clean item.</span></p><div data-ba></div></section>
+<section class="s" id="gallery-section" hidden><h2><span lang="tr">Ekran görüntüleri</span><span lang="en">Screenshots</span></h2><div id="gallery" class="gal"></div></section>
+<section class="s"><h2>Demo</h2><p class="lead"><span lang="tr">Yaklaşık 45–60 dakikalık bir demo hazırlıyoruz. Demo çıktığında bu sitede ve itch.io'da yer alacak; YouTube ve Instagram'da da duyuracağız.</span><span lang="en">We are preparing a demo of about 45–60 minutes. When it is out, it will be on this site and on itch.io, and we will announce it on YouTube and Instagram.</span></p><div data-nl></div></section>
 <section class="s"><h2><span lang="tr">Bilgiler</span><span lang="en">Facts</span></h2><ul>
 <li><span lang="tr">Çıkış tarihi açıklanmadı.</span><span lang="en">Release date not announced.</span></li>
 <li><span lang="tr">Tek oyunculu; çok oyunculu mod yok.</span><span lang="en">Single player; no multiplayer mode.</span></li>
 <li><span lang="tr">Diller: Türkçe ve İngilizce (planlanan).</span><span lang="en">Languages: Turkish and English (planned).</span></li>
 <li><span lang="tr">Gerçek parayla oyun içi satın alım yok.</span><span lang="en">No real-money in-game purchases.</span></li></ul></section>
-<section class="s"><h2><span lang="tr">Sürüm notları ve bilinen sorunlar</span><span lang="en">Patch notes &amp; known issues</span></h2><p class="lead"><span lang="tr">Henüz demo yayımlanmadı; notlar demo ile birlikte burada görünecek.</span><span lang="en">No demo released yet; notes will appear here with it.</span></p></section>
+<section class="s"><h2><span lang="tr">Sürüm notları ve bilinen sorunlar</span><span lang="en">Patch notes &amp; known issues</span></h2><p class="lead"><span lang="tr">Henüz demo yayımlanmadı; notlar demo ile birlikte <a href="#devlogs">geliştirme günlüklerinde</a> yer alacak.</span><span lang="en">No demo released yet; notes will appear in the <a href="#devlogs">devlogs</a> with it.</span></p></section>
 <section class="s"><h2><span lang="tr">Erişilebilirlik</span><span lang="en">Accessibility</span></h2><p class="lead"><span lang="tr">Ayarlar menüsünde ses düzeyleri, fare hassasiyeti ve grafik ayarları yer alacak. Diğer erişilebilirlik seçeneklerini demo yaklaştıkça burada paylaşacağız.</span><span lang="en">The settings menu will include volume levels, mouse sensitivity and graphics options. We will share other accessibility options here as the demo gets closer.</span></p></section>
 <section class="s"><h2><span lang="tr">SSS</span><span lang="en">FAQ</span></h2>
 <details><summary><span lang="tr">Çok oyunculu mu?</span><span lang="en">Is it multiplayer?</span></summary><p><span lang="tr">Hayır, tek oyunculu.</span><span lang="en">No, it is single player.</span></p></details>
 <details><summary><span lang="tr">Oyun içi satın alım var mı?</span><span lang="en">Are there in-game purchases?</span></summary><p><span lang="tr">Hayır, gerçek parayla satın alım yok.</span><span lang="en">No real-money purchases.</span></p></details>
-<details><summary><span lang="tr">Ne zaman çıkıyor?</span><span lang="en">When is it released?</span></summary><p><span lang="tr">Çıkış tarihi henüz açıklanmadı. Önce bir demo yayımlayacağız.</span><span lang="en">The release date has not been announced. A demo comes first.</span></p></details>
-<details><summary><span lang="tr">Demoyu nereden indirebilirim?</span><span lang="en">Where can I get the demo?</span></summary><p><span lang="tr">Demo çıktığında bu sitede ve itch.io'da olacak.</span><span lang="en">When it is out, the demo will be on this site and on itch.io.</span></p></details></section>
+<details><summary><span lang="tr">Ne zaman çıkıyor?</span><span lang="en">When is it released?</span></summary><p><span lang="tr">Çıkış tarihi henüz açıklanmadı. Önce bir demo yayımlayacağız; planı <a href="#roadmap">yol haritasında</a> görebilirsin.</span><span lang="en">The release date has not been announced. A demo comes first; see the <a href="#roadmap">roadmap</a>.</span></p></details>
+<details><summary><span lang="tr">Demoyu nereden indirebilirim?</span><span lang="en">Where can I get the demo?</span></summary><p><span lang="tr">Demo çıktığında <a href="#demo">demo sayfasında</a> ve itch.io'da olacak.</span><span lang="en">When it is out, it will be on the <a href="#demo">demo page</a> and on itch.io.</span></p></details></section>
 </div>
 
+<div class="page" id="p-demo"><h1><span lang="tr">Dust &amp; Relic demosu</span><span lang="en">Dust &amp; Relic demo</span></h1>
+<div id="demo-ready" hidden>
+<p class="lead"><span lang="tr">Demo hazır. Windows için indirip hemen oynayabilirsin.</span><span lang="en">The demo is ready. Download it for Windows and start playing.</span></p>
+<div class="card"><ul class="facts"><li><b><span lang="tr">Sürüm</span><span lang="en">Version</span></b> <span data-text="demo_version">-</span></li><li><b><span lang="tr">Boyut</span><span lang="en">Size</span></b> <span data-text="demo_size">-</span></li><li><b>Platform</b> Windows (PC)</li><li><b><span lang="tr">Süre</span><span lang="en">Length</span></b> <span lang="tr">yaklaşık 45–60 dakika</span><span lang="en">about 45–60 minutes</span></li></ul>
+<div class="stores"><a class="btn" data-setting="demo_url" data-download="demo" target="_blank" rel="noopener"><span lang="tr">Demoyu indir</span><span lang="en">Download the demo</span></a><a class="btn itch" data-setting="itch_url" data-track="itch" target="_blank" rel="noopener" hidden>itch.io</a><a class="btn steam" data-setting="steam_url" data-track="steam" target="_blank" rel="noopener" hidden><span lang="tr">Steam'de istek listesine ekle</span><span lang="en">Wishlist on Steam</span></a></div></div>
+<section class="s"><h2><span lang="tr">Kurulum</span><span lang="en">How to install</span></h2><ol lang="tr"><li>İndirdiğin ZIP dosyasını bir klasöre çıkar.</li><li>Klasördeki oyun dosyasını çalıştır.</li><li>Bir sorunla karşılaşırsan <a href="#feedback">sorun bildir</a> sayfasından bize yaz.</li></ol><ol lang="en"><li>Extract the ZIP file into a folder.</li><li>Run the game file in that folder.</li><li>If something goes wrong, tell us on the <a href="#feedback">bug report</a> page.</li></ol></section>
+</div>
+<div id="demo-soon">
+<p class="lead"><span lang="tr">Yaklaşık 45–60 dakikalık demo hazırlanıyor. Çıktığında buradan ve itch.io'dan ücretsiz indirebileceksin.</span><span lang="en">A demo of about 45–60 minutes is in the works. When it is out you can download it for free here and on itch.io.</span></p>
+<div class="stores" data-stores></div>
+<p><a class="btn alt" href="#play"><span lang="tr">Beklerken tarayıcıda dene</span><span lang="en">Try it in your browser while you wait</span></a></p>
+</div>
+<section class="s"><h2><span lang="tr">Demo çıkınca e-posta al</span><span lang="en">Get an email when the demo is out</span></h2><div data-nl></div></section>
+</div>
+
+<div class="page" id="p-play"><h1><span lang="tr">Mini temizlik denemesi</span><span lang="en">Mini cleaning taste</span></h1>
+<p class="lead"><span lang="tr">Salih Usta'nın cep saati yıllarca çekmecede kalmış. Önce fırçayla çamuru, sonra detay beziyle pası sil.</span><span lang="en">Salih Usta's pocket watch sat in a drawer for years. Brush off the mud first, then wipe the rust with the detail cloth.</span></p>
+<div class="play"><canvas id="mg" width="800" height="520" aria-label="Mini cleaning game"></canvas>
+<div class="card"><p class="small" style="margin:0"><span lang="tr">Temizlik</span><span lang="en">Clean</span></p><p class="big-pct" id="mg-pct">0%</p><div class="meter"><i id="mg-bar"></i></div>
+<p class="small"><span lang="tr">Alet seç:</span><span lang="en">Pick a tool:</span></p>
+<div class="tools"><button class="tool" data-tool="brush" aria-pressed="true"><span lang="tr">Kalın fırça</span><span lang="en">Wide brush</span><small><span lang="tr">Çamur ve toz</span><span lang="en">Mud and dust</span></small></button><button class="tool" data-tool="cloth" aria-pressed="false"><span lang="tr">Detay bezi</span><span lang="en">Detail cloth</span><small><span lang="tr">Pas ve leke</span><span lang="en">Rust and stains</span></small></button></div>
+<p id="mg-msg" class="small" role="status"></p>
+<button class="btn alt sm" id="mg-reset" type="button"><span lang="tr">Baştan başla</span><span lang="en">Start over</span></button>
+</div></div>
+<div id="mg-done" hidden><div class="note"><b><span lang="tr">Tertemiz!</span><span lang="en">Spotless!</span></b> <span lang="tr">Dust &amp; Relic'te dükkânını bunun gibi onlarca eşyayla dolduracaksın. Demo çıkınca haber almak ister misin?</span><span lang="en">In Dust &amp; Relic you will fill your shop with dozens of items like this. Want to hear when the demo is out?</span></div><div data-nl></div></div>
+</div>
+
+<div class="page" id="p-roadmap"><h1><span lang="tr">Yol haritası</span><span lang="en">Roadmap</span></h1>
+<p class="lead"><span lang="tr">Dust &amp; Relic için planladığımız adımlar. Tarihler hedeftir, değişebilir.</span><span lang="en">The steps we have planned for Dust &amp; Relic. Dates are targets and may change.</span></p>
+<ul class="rm" id="roadmap-list"></ul></div>
+
 <div class="page" id="p-news"><h1><span lang="tr">Güncellemeler ve duyurular</span><span lang="en">Updates &amp; announcements</span></h1><div id="news-posts" class="grid"></div></div>
-<div class="page" id="p-devlogs"><h1><span lang="tr">Geliştirme günlükleri</span><span lang="en">Devlogs</span></h1><div id="devlog-posts" class="grid"></div></div>
+<div class="page" id="p-devlogs"><h1><span lang="tr">Geliştirme günlükleri</span><span lang="en">Devlogs</span></h1><p class="lead"><span lang="tr">Dust &amp; Relic'in nasıl geliştiğini adım adım anlatıyoruz.</span><span lang="en">How Dust &amp; Relic is coming together, step by step.</span></p><div id="devlog-posts" class="grid"></div><div data-nl style="margin-top:24px"></div></div>
 
 <div class="page" id="p-press"><h1><span lang="tr">Basın kiti</span><span lang="en">Press kit</span></h1>
 <p class="lead"><span lang="tr">Yılmaz Studio logoları. Lütfen oranını değiştirmeden ve yeniden çizmeden kullanın.</span><span lang="en">Yılmaz Studio logos. Please use them without redrawing or changing proportions.</span></p>
 <div class="grid">
-<div class="card"><div class="logobox"><img src="assets/logo-main.png" alt="Yılmaz Studio logo"></div><a class="dl" href="assets/logo-main.png" download><span lang="tr">Ana logo (PNG) indir</span><span lang="en">Download main logo (PNG)</span></a></div>
-<div class="card"><div class="logobox"><img src="assets/logo-icon.png" alt="YS" style="width:140px"></div><a class="dl" href="assets/logo-icon.png" download><span lang="tr">Simge (PNG) indir</span><span lang="en">Download icon (PNG)</span></a></div>
-<div class="card"><div class="logobox"><img src="assets/logo-wordmark.png" alt="Yılmaz Studio"></div><a class="dl" href="assets/logo-wordmark.png" download><span lang="tr">Yazı logosu (PNG) indir</span><span lang="en">Download wordmark (PNG)</span></a></div>
+<div class="card"><div class="logobox"><img src="assets/logo-main.png" alt="Yılmaz Studio logo"></div><a class="dl" data-download="logo-main" href="assets/logo-main.png" download><span lang="tr">Ana logo (PNG) indir</span><span lang="en">Download main logo (PNG)</span></a></div>
+<div class="card"><div class="logobox"><img src="assets/logo-icon.png" alt="YS" style="width:140px"></div><a class="dl" data-download="logo-icon" href="assets/logo-icon.png" download><span lang="tr">Simge (PNG) indir</span><span lang="en">Download icon (PNG)</span></a></div>
+<div class="card"><div class="logobox"><img src="assets/logo-wordmark.png" alt="Yılmaz Studio"></div><a class="dl" data-download="logo-wordmark" href="assets/logo-wordmark.png" download><span lang="tr">Yazı logosu (PNG) indir</span><span lang="en">Download wordmark (PNG)</span></a></div>
 </div>
 <section class="s"><h2><span lang="tr">Oyun bilgileri</span><span lang="en">Fact sheet</span></h2><div class="card"><ul class="facts">
 <li><b><span lang="tr">Oyun</span><span lang="en">Game</span></b> Dust &amp; Relic: Salih Usta'nın Atölyesi</li>
@@ -190,17 +285,18 @@ footer p{margin:6px 0}
 <li><b><span lang="tr">Oyuncu</span><span lang="en">Players</span></b> <span lang="tr">Tek oyunculu</span><span lang="en">Single player</span></li>
 <li><b><span lang="tr">Diller</span><span lang="en">Languages</span></b> <span lang="tr">Türkçe, İngilizce (planlanan)</span><span lang="en">Turkish, English (planned)</span></li>
 <li><b><span lang="tr">Çıkış</span><span lang="en">Release</span></b> <span lang="tr">Açıklanmadı; önce demo</span><span lang="en">Not announced; demo first</span></li>
-<li><b><span lang="tr">İletişim</span><span lang="en">Contact</span></b> <a href="mailto:destek@yilmazstudio.com">destek@yilmazstudio.com</a></li>
+<li><b><span lang="tr">İletişim</span><span lang="en">Contact</span></b> <a href="mailto:destek@yilmazstudio.com" data-track="email">destek@yilmazstudio.com</a></li>
 </ul></div>
-<p style="color:var(--mut)"><span lang="tr">Oyun görselleri ve ekran görüntüleri demo yaklaştığında burada olacak.</span><span lang="en">Game art and screenshots will be added here as the demo gets closer.</span></p></section></div>
+<p style="color:var(--mut)" id="press-art-note"><span lang="tr">Oyun görselleri ve ekran görüntüleri demo yaklaştığında burada olacak.</span><span lang="en">Game art and screenshots will be added here as the demo gets closer.</span></p><div id="press-gallery" class="gal"></div></section></div>
 
 <div class="page" id="p-support"><h1><span lang="tr">SSS ve destek</span><span lang="en">FAQ &amp; support</span></h1>
 <details open><summary><span lang="tr">Sorun veya öneri nasıl iletilir?</span><span lang="en">How do I report a bug or suggestion?</span></summary><p><span lang="tr"><a href="#feedback">Geri bildirim</a> sayfasındaki formu kullanabilirsin; hesap gerekmez. İstersen <a href="mailto:destek@yilmazstudio.com">destek@yilmazstudio.com</a> adresine de yazabilirsin.</span><span lang="en">Use the form on the <a href="#feedback">Feedback</a> page; no account is needed. You can also email <a href="mailto:destek@yilmazstudio.com">destek@yilmazstudio.com</a>.</span></p></details>
-<details><summary><span lang="tr">Demo ne zaman çıkacak?</span><span lang="en">When will the demo be out?</span></summary><p><span lang="tr">Demo hazırlık aşamasında. Çıktığında bu sitede, itch.io'da ve sosyal medya hesaplarımızda duyuracağız.</span><span lang="en">The demo is in preparation. We will announce it here, on itch.io and on our social accounts.</span></p></details>
+<details><summary><span lang="tr">Demo ne zaman çıkacak?</span><span lang="en">When will the demo be out?</span></summary><p><span lang="tr">Demo hazırlık aşamasında; hedefimizi <a href="#roadmap">yol haritasında</a> görebilirsin. Çıktığında e-posta almak için <a href="#demo">demo sayfasından</a> bültene kaydolabilirsin.</span><span lang="en">The demo is in preparation; see our target on the <a href="#roadmap">roadmap</a>. To get an email when it is out, sign up on the <a href="#demo">demo page</a>.</span></p></details>
+<details><summary><span lang="tr">Bültenden nasıl çıkarım?</span><span lang="en">How do I unsubscribe?</span></summary><p><span lang="tr">Gönderdiğimiz her e-postada abonelikten çıkma bağlantısı olacak. İstersen <a href="mailto:destek@yilmazstudio.com">destek@yilmazstudio.com</a> adresine yazarak da çıkabilirsin.</span><span lang="en">Every email we send will include an unsubscribe link. You can also email <a href="mailto:destek@yilmazstudio.com">destek@yilmazstudio.com</a>.</span></p></details>
 <details><summary><span lang="tr">Basın ve iş birlikleri</span><span lang="en">Press and business</span></summary><p><span lang="tr"><a href="#press">Basın kiti</a> sayfasında logolar ve oyun bilgileri var. Diğer sorular için: <a href="mailto:destek@yilmazstudio.com">destek@yilmazstudio.com</a></span><span lang="en">Logos and the fact sheet are on the <a href="#press">Press kit</a> page. For anything else: <a href="mailto:destek@yilmazstudio.com">destek@yilmazstudio.com</a></span></p></details></div>
 
-<div class="page" id="p-feedback"><h1><span lang="tr">Geri bildirim</span><span lang="en">Feedback</span></h1>
-<p class="lead"><span lang="tr">Mesajın doğrudan stüdyoya iletilir. Hesap açman gerekmez.</span><span lang="en">Send a message to the studio. No account is required.</span></p>
+<div class="page" id="p-feedback"><h1><span lang="tr">Geri bildirim ve sorun bildir</span><span lang="en">Feedback &amp; bug reports</span></h1>
+<p class="lead"><span lang="tr">Bir hata mı buldun, bir fikrin mi var? Mesajın doğrudan stüdyoya iletilir. Hesap açman gerekmez.</span><span lang="en">Found a bug or have an idea? Your message goes straight to the studio. No account is required.</span></p>
 <form id="feedback-form" class="card">
 <label for="fb-category"><span lang="tr">Kategori</span><span lang="en">Category</span></label>
 <select id="fb-category" required><option value="bug">Hata / Bug</option><option value="suggestion">Öneri / Suggestion</option><option value="other">Diğer / Other</option></select>
@@ -208,6 +304,7 @@ footer p{margin:6px 0}
 <textarea id="fb-message" rows="5" minlength="5" maxlength="5000" required></textarea>
 <label for="fb-specs"><span lang="tr">Bilgisayar bilgisi (isteğe bağlı)</span><span lang="en">PC details (optional)</span></label><input id="fb-specs" maxlength="500">
 <label for="fb-email"><span lang="tr">E-posta (isteğe bağlı)</span><span lang="en">Email (optional)</span></label><input id="fb-email" type="email" maxlength="254">
+<div class="hp" aria-hidden="true"><label for="fb-website">Website</label><input id="fb-website" tabindex="-1" autocomplete="off"></div>
 <button class="btn" type="submit"><span lang="tr">Gönder</span><span lang="en">Send</span></button>
 <p id="feedback-status" role="status"></p>
 <p style="color:var(--mut);font-size:.9rem"><span lang="tr">E-posta adresini yalnızca sana dönüş yapmak için kullanırız. Ayrıntılar: <a href="#privacy">Gizlilik politikası</a>.</span><span lang="en">We only use your email to reply to you. Details: <a href="#privacy">Privacy policy</a>.</span></p></form></div>
@@ -216,105 +313,67 @@ footer p{margin:6px 0}
 <div class="logobox" style="max-width:420px"><img src="assets/logo-wordmark.png" alt="Yılmaz Studio"></div>
 <p class="lead" style="margin-top:20px"><span lang="tr">Yılmaz Studio sakin, özenli oyunlar geliştiren bir oyun stüdyosu. İlk oyunumuz <a href="#game-dust-relic">Dust &amp; Relic</a> şu anda geliştiriliyor.</span><span lang="en">Yılmaz Studio is a game studio making calm, careful games. Our first game, <a href="#game-dust-relic">Dust &amp; Relic</a>, is in development.</span></p>
 <h2 style="margin-top:32px"><span lang="tr">İletişim</span><span lang="en">Contact</span></h2>
-<p><a href="mailto:destek@yilmazstudio.com">destek@yilmazstudio.com</a> · <a href="https://www.youtube.com/@Yilmazstudiogames" target="_blank" rel="noopener">YouTube</a> · <a href="https://www.instagram.com/yilmazstudiogames/" target="_blank" rel="noopener">Instagram</a></p></div>
+<p><a href="mailto:destek@yilmazstudio.com" data-track="email">destek@yilmazstudio.com</a> · <a data-track="youtube" href="https://www.youtube.com/@Yilmazstudiogames" target="_blank" rel="noopener">YouTube</a> · <a data-track="instagram" href="https://www.instagram.com/yilmazstudiogames/" target="_blank" rel="noopener">Instagram</a><span data-setting-wrap="discord_url" hidden> · <a data-setting="discord_url" data-track="discord" target="_blank" rel="noopener">Discord</a></span></p></div>
+
+<div class="page" id="p-unsubscribe"><h1><span lang="tr">Bülten aboneliği</span><span lang="en">Newsletter subscription</span></h1><p class="lead" id="unsub-status" role="status"><span lang="tr">İşleniyor…</span><span lang="en">Working…</span></p></div>
 
 <div class="page" id="p-privacy"><h1><span lang="tr">Gizlilik politikası</span><span lang="en">Privacy policy</span></h1>
 <p style="color:var(--mut)"><span lang="tr">Son güncelleme: 19 Aralık 2026</span><span lang="en">Last updated: 19 December 2026</span></p>
 <div lang="tr">
-<p>Bu sayfa, yilmazstudio.com'u kullandığında hangi bilgilerin işlendiğini açıklar. Site Yılmaz Studio tarafından yayımlanır. Sorular için: <a href="mailto:destek@yilmazstudio.com">destek@yilmazstudio.com</a></p>
+<p>Bu sayfa, yilmazstudio.com'u kullandığında hangi kişisel verilerin işlendiğini 6698 sayılı Kişisel Verilerin Korunması Kanunu (KVKK) kapsamında açıklar. Veri sorumlusu Yılmaz Studio'dur. Sorular ve başvurular için: <a href="mailto:destek@yilmazstudio.com">destek@yilmazstudio.com</a></p>
 <h3>Topladığımız bilgiler</h3>
-<ul><li><b>Geri bildirim formu:</b> seçtiğin kategori, mesajın ve isteğe bağlı olarak bilgisayar bilgilerin ile e-posta adresin.</li><li><b>Yönetici girişi:</b> yalnızca stüdyo ekibinin kullandığı hesaplar için e-posta adresi ve giriş bilgileri.</li></ul>
+<ul><li><b>Geri bildirim ve sorun bildirimi formu:</b> seçtiğin kategori, mesajın ve isteğe bağlı olarak bilgisayar bilgilerin ile e-posta adresin.</li><li><b>E-posta bülteni:</b> e-posta adresin, dil tercihin ve onay verdiğin tarih. Yalnızca onay kutusunu işaretleyerek kaydolursan tutulur.</li><li><b>Yönetici girişi:</b> yalnızca stüdyo ekibinin kullandığı hesaplar için e-posta adresi ve giriş bilgileri.</li></ul>
 <h3>Bilgileri nasıl kullanıyoruz</h3>
-<p>Geri bildirimleri hataları düzeltmek ve oyunlarımızı geliştirmek için kullanırız. E-posta adresini verdiysen yalnızca sana dönüş yapmak için kullanırız. Bilgilerini satmayız ve reklam için kullanmayız.</p>
-<h3>Çerezler ve analitik</h3>
-<p>Sitede analitik ya da reklam çerezi yok. Tarayıcında yalnızca seçtiğin dil saklanır; yönetici girişi yapıldığında oturum bilgisi de saklanır.</p>
-<h3>Hizmet sağlayıcılar</h3>
-<p>Site Cloudflare üzerinde barındırılır. Geri bildirimler ve hesaplar Supabase'de (Avrupa Birliği, İrlanda) saklanır. Yazı tipleri Google Fonts'tan, bir kod kütüphanesi esm.sh'den yüklenir; bu sağlayıcılar teknik olarak IP adresini görebilir.</p>
-<h3>Saklama ve haklarınız</h3>
-<p>Geri bildirimleri işimiz bittiğinde sileriz. Hakkında tuttuğumuz bilgileri görmek, düzeltmek ya da silmek için <a href="mailto:destek@yilmazstudio.com">destek@yilmazstudio.com</a> adresine yazabilirsin.</p>
+<p>Geri bildirimleri hataları düzeltmek ve oyunlarımızı geliştirmek için kullanırız. Geri bildirimde e-posta verdiysen yalnızca sana dönüş yapmak için kullanırız. Bülten adresini yalnızca Dust &amp; Relic demosu, çıkışı ve stüdyo haberleri hakkında e-posta göndermek için açık rızana dayanarak kullanırız. Bilgilerini satmayız ve reklam için kullanmayız.</p>
+<h3>Ziyaret sayımı ve çerezler</h3>
+<p>Sitede analitik ya da reklam çerezi yok. Hangi sayfaların kaç kez açıldığını, ziyaretin genel kaynağını (doğrudan, arama motoru, sosyal medya ya da diğer) ve YouTube, Instagram, itch.io, Steam gibi bağlantılara ve indirme düğmelerine kaç kez tıklandığını yalnızca günlük toplam sayılar olarak tutarız. Bu sayımda IP adresi, tarayıcı bilgisi ya da seni tanımlayan herhangi bir bilgi saklanmaz. Tarayıcında yalnızca seçtiğin dil saklanır; yönetici girişi yapıldığında oturum bilgisi de saklanır.</p>
+<h3>Hizmet sağlayıcılar ve aktarım</h3>
+<p>Site Cloudflare üzerinde barındırılır. Geri bildirimler, bülten adresleri ve hesaplar Supabase'de (Avrupa Birliği, İrlanda) saklanır. Yazı tipleri Google Fonts'tan, bir kod kütüphanesi esm.sh'den yüklenir; fragman varsa YouTube'un çerezsiz oynatıcısından gösterilir. Bu sağlayıcılar teknik olarak IP adresini görebilir. Bu nedenle verilerin yurt dışındaki sunucularda işlenmesi söz konusudur.</p>
+<h3>Saklama</h3>
+<p>Geri bildirimleri işimiz bittiğinde sileriz. Bülten adresini sen abonelikten çıkana kadar tutarız; çıktığında artık e-posta göndermeyiz ve isteğin üzerine adresi tamamen sileriz.</p>
+<h3>Bültenden çıkma</h3>
+<p>Gönderdiğimiz her e-postada abonelikten çıkma bağlantısı yer alır. İstediğin zaman <a href="mailto:destek@yilmazstudio.com">destek@yilmazstudio.com</a> adresine yazarak da çıkabilirsin.</p>
+<h3>Hakların</h3>
+<p>KVKK'nın 11. maddesi uyarınca kişisel verilerinin işlenip işlenmediğini öğrenme, bilgi isteme, düzeltilmesini ya da silinmesini isteme ve rızanı geri alma gibi haklara sahipsin. Başvurularını <a href="mailto:destek@yilmazstudio.com">destek@yilmazstudio.com</a> adresine gönderebilirsin.</p>
 </div>
 <div lang="en">
-<p>This page explains what information is processed when you use yilmazstudio.com. The site is published by Yılmaz Studio. Questions: <a href="mailto:destek@yilmazstudio.com">destek@yilmazstudio.com</a></p>
+<p>This page explains what personal data is processed when you use yilmazstudio.com, in line with Turkey's Personal Data Protection Law No. 6698 (KVKK). The data controller is Yılmaz Studio. Questions and requests: <a href="mailto:destek@yilmazstudio.com">destek@yilmazstudio.com</a></p>
 <h3>What we collect</h3>
-<ul><li><b>Feedback form:</b> the category you pick, your message and, if you choose, your PC details and email address.</li><li><b>Admin sign-in:</b> email address and sign-in details for accounts used only by the studio team.</li></ul>
+<ul><li><b>Feedback and bug report form:</b> the category you pick, your message and, if you choose, your PC details and email address.</li><li><b>Email newsletter:</b> your email address, language and the date you gave consent. Kept only if you sign up by ticking the consent box.</li><li><b>Admin sign-in:</b> email address and sign-in details for accounts used only by the studio team.</li></ul>
 <h3>How we use it</h3>
-<p>We use feedback to fix bugs and improve our games. If you give your email, we only use it to reply to you. We do not sell your information or use it for advertising.</p>
-<h3>Cookies and analytics</h3>
-<p>The site has no analytics or advertising cookies. Your browser only stores your chosen language, plus a session when an admin signs in.</p>
-<h3>Service providers</h3>
-<p>The site is hosted on Cloudflare. Feedback and accounts are stored with Supabase (European Union, Ireland). Fonts load from Google Fonts and a code library from esm.sh; these providers can technically see your IP address.</p>
-<h3>Retention and your rights</h3>
-<p>We delete feedback once we no longer need it. To see, correct or delete information we hold about you, email <a href="mailto:destek@yilmazstudio.com">destek@yilmazstudio.com</a>.</p>
+<p>We use feedback to fix bugs and improve our games. If you give your email with feedback, we only use it to reply to you. We use your newsletter address, based on your explicit consent, only to email you about the Dust &amp; Relic demo, its release and studio news. We do not sell your information or use it for advertising.</p>
+<h3>Visit counting and cookies</h3>
+<p>The site has no analytics or advertising cookies. We keep only daily totals of how many times each page was opened, the general source of a visit (direct, search engine, social media or other) and how many times links such as YouTube, Instagram, itch.io and Steam and the download buttons were clicked. No IP address, browser details or anything that identifies you is stored. Your browser only stores your chosen language, plus a session when an admin signs in.</p>
+<h3>Service providers and transfers</h3>
+<p>The site is hosted on Cloudflare. Feedback, newsletter addresses and accounts are stored with Supabase (European Union, Ireland). Fonts load from Google Fonts and a code library from esm.sh; a trailer, if shown, plays from YouTube's privacy-enhanced player. These providers can technically see your IP address, so your data is processed on servers outside Turkey.</p>
+<h3>Retention</h3>
+<p>We delete feedback once we no longer need it. We keep your newsletter address until you unsubscribe; after that we stop emailing you and delete the address on request.</p>
+<h3>Unsubscribing</h3>
+<p>Every email we send includes an unsubscribe link. You can also unsubscribe at any time by emailing <a href="mailto:destek@yilmazstudio.com">destek@yilmazstudio.com</a>.</p>
+<h3>Your rights</h3>
+<p>Under Article 11 of the KVKK you can ask whether your data is processed, request information, ask for it to be corrected or deleted, and withdraw your consent. Send requests to <a href="mailto:destek@yilmazstudio.com">destek@yilmazstudio.com</a>.</p>
 </div></div>
 
-<div class="page" id="p-account"><h1><span lang="tr">Giriş / Hesap oluştur</span><span lang="en">Sign in / Create account</span></h1>
-<div id="auth-state" class="note"><span lang="tr">Giriş durumu kontrol ediliyor…</span><span lang="en">Checking sign-in…</span></div>
+<div class="page" id="p-account"><h1>Yönetici girişi / Admin sign-in</h1>
+<div id="auth-state" class="note">Giriş durumu kontrol ediliyor…</div>
 <form id="auth-form" class="card">
 <label for="auth-email">E-posta / Email</label><input id="auth-email" type="email" autocomplete="email" required>
-<label for="auth-password"><span lang="tr">Şifre</span><span lang="en">Password</span></label><input id="auth-password" type="password" minlength="8" autocomplete="current-password" required>
-<div class="row"><button class="btn" type="submit" id="sign-in"><span lang="tr">Giriş yap</span><span lang="en">Sign in</span></button><button class="btn alt" type="button" id="sign-up"><span lang="tr">Hesap oluştur</span><span lang="en">Create account</span></button><button class="btn alt" type="button" id="forgot-password"><span lang="tr">Şifremi unuttum</span><span lang="en">Forgot password</span></button><button class="btn alt" type="button" id="save-new-password" hidden><span lang="tr">Yeni şifreyi kaydet</span><span lang="en">Save new password</span></button><button class="btn alt" type="button" id="resend-confirmation"><span lang="tr">Doğrulama e-postasını yeniden gönder</span><span lang="en">Resend confirmation email</span></button><button class="btn alt" type="button" id="sign-out" hidden><span lang="tr">Çıkış</span><span lang="en">Sign out</span></button></div>
+<label for="auth-password">Şifre / Password</label><input id="auth-password" type="password" minlength="8" autocomplete="current-password" required>
+<div class="row"><button class="btn" type="submit" id="sign-in">Giriş yap</button><button class="btn alt" type="button" id="forgot-password">Şifremi unuttum</button><button class="btn alt" type="button" id="save-new-password" hidden>Yeni şifreyi kaydet</button><button class="btn alt" type="button" id="sign-out" hidden>Çıkış</button></div>
 <p id="auth-status" role="status"></p></form>
-<div id="admin-entry" hidden><a class="btn" href="#admin">Yönetim paneli / Admin panel</a></div></div>
+<div id="admin-entry" hidden><a class="btn" href="#admin">Yönetim paneline git</a></div></div>
 
-<div class="page" id="p-admin"><h1>Yönetim paneli / Admin</h1><p id="admin-status" class="note"></p>
-<div id="admin-tools" hidden><form id="post-form" class="card"><h2>Duyuru veya günlük ekle</h2>
-<label>Tür</label><select id="post-kind"><option value="announcement">Duyuru</option><option value="devlog">Geliştirme günlüğü</option></select>
-<label>Başlık (TR)</label><input id="post-title-tr" required maxlength="180">
-<label>Başlık (EN)</label><input id="post-title-en" maxlength="180">
-<label>İçerik (TR)</label><textarea id="post-body-tr" required rows="5"></textarea>
-<label>İçerik (EN)</label><textarea id="post-body-en" rows="5"></textarea>
-<label><input id="post-published" type="checkbox" style="width:auto"> Yayımla</label>
-<button class="btn" type="submit">Kaydet</button><p id="post-status" role="status"></p></form>
-<div class="card"><h2>Geri bildirimler</h2><div id="admin-feedback">Yükleniyor…</div></div>
-<div class="card"><h2>Medya yükle</h2><input id="media-file" type="file"><button class="btn" id="upload-media" type="button">Yükle</button><p id="media-status"></p></div>
-</div></div>
+<div class="page" id="p-admin"><h1>Yönetim paneli</h1><p id="admin-status" class="note">Yükleniyor…</p><div id="admin-root"></div></div>
 
 </main>
 <footer>
 <div class="logobox"><img src="assets/logo-wordmark.png" alt="Yılmaz Studio"></div>
-<div class="fnav"><a href="#games"><span lang="tr">Oyunlarımız</span><span lang="en">Games</span></a><a href="#press"><span lang="tr">Basın kiti</span><span lang="en">Press kit</span></a><a href="#support"><span lang="tr">Destek</span><span lang="en">Support</span></a><a href="#about"><span lang="tr">Hakkımızda</span><span lang="en">About</span></a><a href="https://www.youtube.com/@Yilmazstudiogames" target="_blank" rel="noopener">YouTube</a><a href="https://www.instagram.com/yilmazstudiogames/" target="_blank" rel="noopener">Instagram</a></div>
-<p><a href="mailto:destek@yilmazstudio.com">destek@yilmazstudio.com</a> · <a href="#privacy"><span lang="tr">Gizlilik politikası</span><span lang="en">Privacy policy</span></a></p>
+<div class="fnav"><a href="#games"><span lang="tr">Oyunlarımız</span><span lang="en">Games</span></a><a href="#demo">Demo</a><a href="#roadmap"><span lang="tr">Yol haritası</span><span lang="en">Roadmap</span></a><a href="#devlogs"><span lang="tr">Günlükler</span><span lang="en">Devlogs</span></a><a href="#press"><span lang="tr">Basın kiti</span><span lang="en">Press kit</span></a><a href="#feedback"><span lang="tr">Sorun bildir</span><span lang="en">Report a bug</span></a><a href="#about"><span lang="tr">Hakkımızda</span><span lang="en">About</span></a><a data-track="youtube" href="https://www.youtube.com/@Yilmazstudiogames" target="_blank" rel="noopener">YouTube</a><a data-track="instagram" href="https://www.instagram.com/yilmazstudiogames/" target="_blank" rel="noopener">Instagram</a><a data-setting="discord_url" data-track="discord" target="_blank" rel="noopener" hidden>Discord</a></div>
+<p><a href="mailto:destek@yilmazstudio.com" data-track="email">destek@yilmazstudio.com</a> · <a href="#privacy"><span lang="tr">Gizlilik politikası</span><span lang="en">Privacy policy</span></a></p>
 <p>© 2026 Yılmaz Studio</p>
 </footer>
-<script>
-(function(){
-var pages=["home","games","game-dust-relic","news","devlogs","press","support","feedback","about","account","admin","privacy"];
-var nv=document.getElementById("nv"),sc=document.getElementById("sc"),bg=document.getElementById("bg");
-function lang(l){document.documentElement.lang=l;document.querySelectorAll(".lang button").forEach(function(b){b.setAttribute("aria-pressed",String(b.dataset.l===l))});try{localStorage.setItem("lang",l)}catch(e){}}
-var s=null;try{s=localStorage.getItem("lang")}catch(e){}
-lang(s==="tr"||s==="en"?s:((navigator.language||"").toLowerCase().indexOf("en")===0?"en":"tr"));
-document.querySelectorAll(".lang button").forEach(function(b){b.onclick=function(){lang(b.dataset.l)}});
-function menu(o){nv.classList.toggle("open",o);sc.classList.toggle("show",o);bg.setAttribute("aria-expanded",String(o))}
-bg.onclick=function(){menu(!nv.classList.contains("open"))};sc.onclick=function(){menu(false)};
-function route(){var raw=(location.hash||"#home").slice(1);var h=raw.indexOf("access_token=")>=0||raw.indexOf("type=signup")>=0||raw.indexOf("type=recovery")>=0?"account":raw.split("&")[0];if(pages.indexOf(h)<0)h="home";
-document.querySelectorAll(".page").forEach(function(p){p.classList.toggle("on",p.id==="p-"+h)});
-document.querySelectorAll("nav a,.topnav a").forEach(function(a){a.classList.toggle("on",a.getAttribute("href")==="#"+h)});menu(false);window.scrollTo(0,0)}
-addEventListener("hashchange",route);route();
-})();
-</script>
-<script type="module">
-import { createClient } from "https://esm.sh/@supabase/supabase-js@2";
-const db=createClient("https://rfvlbfiufpsupmwiwprp.supabase.co","sb_publishable_-9qaEhJuCiDotvczaGrTjQ_iGYKf-3m");
-const byId=(id)=>document.getElementById(id);
-const status=(id,msg)=>{const e=byId(id);if(e)e.textContent=msg};
-const t=(tr,en)=>document.documentElement.lang==="en"?en:tr;
-async function role(){const {data:{user}}=await db.auth.getUser();if(!user)return null;const {data}=await db.from("profiles").select("role").eq("id",user.id).maybeSingle();return data?.role||"member"}
-async function loadPosts(kind,target){const box=byId(target);if(!box)return;const {data,error}=await db.from("posts").select("id,title_tr,title_en,body_tr,body_en,created_at").eq("kind",kind).eq("published",true).order("created_at",{ascending:false});const sec=target==="latest-announcements"?byId("latest-section"):null;if(error||!data?.length){if(sec){sec.hidden=true;return}box.textContent=error?t("İçerik şu an yüklenemedi. Lütfen daha sonra tekrar dene.","Content could not be loaded. Please try again later."):t("Henüz yayımlanmış içerik yok. Haberler için YouTube ve Instagram hesaplarımızı takip edebilirsin.","Nothing published yet. Follow us on YouTube and Instagram for news.");return}if(sec)sec.hidden=false;box.replaceChildren(...data.map(p=>{const a=document.createElement("article");a.className="card";const h=document.createElement("h3");h.textContent=document.documentElement.lang==="en"?(p.title_en||p.title_tr):p.title_tr;const body=document.createElement("p");body.textContent=document.documentElement.lang==="en"?(p.body_en||p.body_tr):p.body_tr;a.append(h,body);return a}))}
-byId("feedback-form")?.addEventListener("submit",async e=>{e.preventDefault();const b=e.submitter;b.disabled=true;const {error}=await db.from("feedback").insert({category:byId("fb-category").value,message:byId("fb-message").value.trim(),pc_specs:byId("fb-specs").value.trim()||null,contact_email:byId("fb-email").value.trim()||null});status("feedback-status",error?t("Gönderilemedi; lütfen tekrar dene.","Could not send; please try again."):t("Geri bildirimin gönderildi. Teşekkürler.","Your feedback was sent. Thank you."));if(!error)e.target.reset();b.disabled=false});
-byId("auth-form")?.addEventListener("submit",async e=>{e.preventDefault();const {error}=await db.auth.signInWithPassword({email:byId("auth-email").value,password:byId("auth-password").value});status("auth-status",error?error.message:"Giriş yapıldı.")});
-byId("sign-up")?.addEventListener("click",async()=>{const {error}=await db.auth.signUp({email:byId("auth-email").value,password:byId("auth-password").value,options:{emailRedirectTo:"https://yilmazstudio.com/"}});status("auth-status",error?error.message:"Kayıt isteği alındı. E-postanı doğrula.")});
-byId("forgot-password")?.addEventListener("click",async()=>{const email=byId("auth-email").value.trim();if(!email)return status("auth-status","Önce e-posta adresini yaz.");const {error}=await db.auth.resetPasswordForEmail(email,{redirectTo:"https://yilmazstudio.com/"});status("auth-status",error?error.message:"Şifre yenileme bağlantısı gönderildi; gelen kutunu ve spam klasörünü kontrol et.")});
-byId("save-new-password")?.addEventListener("click",async()=>{const password=byId("auth-password").value;if(password.length<8)return status("auth-status","Şifre en az 8 karakter olmalı.");const {error}=await db.auth.updateUser({password});status("auth-status",error?error.message:"Şifren güncellendi. Artık giriş yapabilirsin.");if(!error)byId("save-new-password").hidden=true});
-byId("resend-confirmation")?.addEventListener("click",async()=>{const email=byId("auth-email").value.trim();if(!email)return status("auth-status","Önce e-posta adresini yaz.");const {error}=await db.auth.resend({type:"signup",email,options:{emailRedirectTo:"https://yilmazstudio.com/"}});status("auth-status",error?error.message:"Doğrulama e-postası yeniden gönderildi; gelen kutunu ve spam klasörünü kontrol et.")});
-byId("sign-out")?.addEventListener("click",async()=>{await db.auth.signOut();location.reload()});
-async function refreshAuth(){const {data:{user}}=await db.auth.getUser();const out=byId("sign-out"),entry=byId("admin-entry");if(out)out.hidden=!user;if(entry)entry.hidden=!user;const state=byId("auth-state");const recovery=location.hash.indexOf("type=recovery")>=0;const savePass=byId("save-new-password");if(savePass)savePass.hidden=!recovery;if(state)state.textContent=recovery?"Şifre yenileme bağlantısı doğrulandı. Yeni şifreni yazıp kaydet.":user?"Oturum açık: "+user.email:"Giriş yapmadın.";const r=await role();const adminNav=document.querySelector('nav a[href="#admin"]');if(adminNav)adminNav.hidden=!(r==="admin"||r==="editor");const tools=byId("admin-tools");if(tools)tools.hidden=!(r==="admin"||r==="editor");const ast=byId("admin-status");if(ast)ast.textContent=!user?"Yönetim için giriş yap.":(r==="admin"||r==="editor"?"Yetkili oturum.":"Bu hesapta yönetim yetkisi yok.");if(r==="admin"||r==="editor")await loadFeedback()}
-async function loadFeedback(){const box=byId("admin-feedback");if(!box)return;const {data,error}=await db.from("feedback").select("category,message,contact_email,status,created_at").order("created_at",{ascending:false}).limit(50);if(error){box.textContent="Geri bildirimler yüklenemedi.";return}box.replaceChildren(...(data||[]).map(f=>{const d=document.createElement("p");d.textContent=f.category+" · "+f.status+" · "+f.message+(f.contact_email?" · "+f.contact_email:"");return d}))}
-byId("post-form")?.addEventListener("submit",async e=>{e.preventDefault();const {data:{user}}=await db.auth.getUser();const {error}=await db.from("posts").insert({kind:byId("post-kind").value,title_tr:byId("post-title-tr").value,title_en:byId("post-title-en").value||null,body_tr:byId("post-body-tr").value,body_en:byId("post-body-en").value||null,published:byId("post-published").checked,created_by:user?.id});status("post-status",error?"Kaydedilemedi: "+error.message:"İçerik kaydedildi.");if(!error)e.target.reset()});
-byId("upload-media")?.addEventListener("click",async()=>{const f=byId("media-file").files[0];if(!f)return status("media-status","Önce dosya seç.");const {data:{user}}=await db.auth.getUser();const path=Date.now()+"-"+f.name.replace(/[^a-zA-Z0-9._-]/g,"_");const up=await db.storage.from("studio-media").upload(path,f,{upsert:false});if(up.error)return status("media-status",up.error.message);const {error}=await db.from("media_assets").insert({title:f.name,file_path:path,file_type:"other",uploaded_by:user.id});status("media-status",error?"Dosya yüklendi, kayıt eklenemedi.":"Dosya yüklendi.")});
-db.auth.onAuthStateChange(()=>{setTimeout(refreshAuth,0)});
-refreshAuth();loadPosts("announcement","latest-announcements");
-function loadForHash(){const h=(location.hash||"").slice(1);if(h==="news")loadPosts("announcement","news-posts");else if(h==="devlogs")loadPosts("devlog","devlog-posts")}
-addEventListener("hashchange",loadForHash);loadForHash();
-</script>
+<template id="nl-tpl"><div class="nl"><p style="margin:0 0 10px"><span lang="tr">Demo çıktığında ve önemli bir gelişme olduğunda e-posta gönderelim. Ayda en fazla birkaç e-posta.</span><span lang="en">We'll email you when the demo is out and when there is big news. A few emails a month at most.</span></p><form class="nl-form" novalidate><input type="email" name="email" required maxlength="254" autocomplete="email" placeholder="e-posta@ornek.com" aria-label="E-posta / Email"><button class="btn" type="submit" style="margin:0"><span lang="tr">Kaydol</span><span lang="en">Sign up</span></button><label class="consent"><input type="checkbox" name="consent" required><span><span lang="tr">Dust &amp; Relic demosu ve Yılmaz Studio haberleri için bana e-posta gönderilmesine açık rıza veriyorum. İstediğim zaman abonelikten çıkabilirim. Ayrıntılar: <a href="#privacy">Gizlilik politikası</a>.</span><span lang="en">I agree to receive emails about the Dust &amp; Relic demo and Yılmaz Studio news. I can unsubscribe at any time. Details: <a href="#privacy">Privacy policy</a>.</span></span></label><p class="small" role="status" style="flex-basis:100%;margin:0"></p></form></div></template>
+<script src="assets/site.js?v=2"></script>
+<script type="module" src="assets/app.js?v=2"></script>
 </body>
 </html>

@@ -1,0 +1,139 @@
+/* Yılmaz Studio: dil, menü, sayfa geçişi, mini oyun. Veritabanı olmadan da çalışır. */
+(function(){
+"use strict";
+var PAGES=["home","games","game-dust-relic","demo","play","roadmap","news","devlogs","press","support","feedback","about","privacy","unsubscribe","account","admin"];
+var nv=document.getElementById("nv"),sc=document.getElementById("sc"),bg=document.getElementById("bg");
+var YS=window.YS={page:"home"};
+
+function lang(l){document.documentElement.lang=l;document.querySelectorAll(".lang button").forEach(function(b){b.setAttribute("aria-pressed",String(b.dataset.l===l))});try{localStorage.setItem("lang",l)}catch(e){}document.dispatchEvent(new CustomEvent("ys:lang",{detail:l}))}
+var saved=null;try{saved=localStorage.getItem("lang")}catch(e){}
+lang(saved==="tr"||saved==="en"?saved:((navigator.language||"").toLowerCase().indexOf("en")===0?"en":"tr"));
+document.querySelectorAll(".lang button").forEach(function(b){b.onclick=function(){lang(b.dataset.l)}});
+YS.t=function(tr,en){return document.documentElement.lang==="en"?en:tr};
+
+function menu(o){nv.classList.toggle("open",o);sc.classList.toggle("show",o);bg.setAttribute("aria-expanded",String(o))}
+bg.onclick=function(){menu(!nv.classList.contains("open"))};sc.onclick=function(){menu(false)};
+
+YS.params=function(){var raw=(location.hash||"").slice(1),o={};raw.split("&").slice(1).forEach(function(p){var i=p.indexOf("=");if(i>0)o[decodeURIComponent(p.slice(0,i))]=decodeURIComponent(p.slice(i+1))});return o};
+function route(){var raw=(location.hash||"#home").slice(1);
+var h=raw.indexOf("access_token=")>=0||raw.indexOf("type=signup")>=0||raw.indexOf("type=recovery")>=0?"account":raw.split("&")[0];
+if(PAGES.indexOf(h)<0)h="home";
+var changed=h!==YS.page||!YS.routed;YS.page=h;YS.routed=true;
+document.querySelectorAll(".page").forEach(function(p){p.classList.toggle("on",p.id==="p-"+h)});
+document.querySelectorAll("nav a,.topnav a").forEach(function(a){a.classList.toggle("on",a.getAttribute("href")==="#"+h)});
+menu(false);if(changed)window.scrollTo(0,0);
+document.dispatchEvent(new CustomEvent("ys:route",{detail:h}));
+if(h==="play")MG.init()}
+addEventListener("hashchange",route);
+
+YS.toast=function(msg){var d=document.createElement("div");d.className="toast";d.setAttribute("role","status");d.textContent=msg;document.body.appendChild(d);setTimeout(function(){d.remove()},3500)};
+
+/* Bülten formlarını şablondan kopyala */
+var tpl=document.getElementById("nl-tpl");
+document.querySelectorAll("[data-nl]").forEach(function(box){box.appendChild(tpl.content.cloneNode(true))});
+
+/* Önce/sonra kaydırıcısı: görsel adresleri gelince kurulur */
+YS.beforeAfter=function(beforeUrl,afterUrl){
+document.querySelectorAll("[data-ba]").forEach(function(box){box.textContent="";
+var w=document.createElement("div");w.className="ba";
+var a=new Image();a.src=beforeUrl;a.alt=YS.t("Temizlemeden önce","Before cleaning");a.loading="lazy";
+var b=new Image();b.src=afterUrl;b.alt=YS.t("Temizledikten sonra","After cleaning");b.className="after";b.loading="lazy";
+var line=document.createElement("div");line.className="line";
+var t1=document.createElement("span");t1.className="tag l";t1.textContent=YS.t("Önce","Before");
+var t2=document.createElement("span");t2.className="tag r";t2.textContent=YS.t("Sonra","After");
+var r=document.createElement("input");r.type="range";r.min="0";r.max="100";r.value="50";r.setAttribute("aria-label",YS.t("Önce ve sonra karşılaştırması","Before and after comparison"));
+r.oninput=function(){w.style.setProperty("--cut",r.value+"%")};
+w.append(a,b,line,t1,t2,r);box.appendChild(w)});
+document.querySelectorAll("#ba-home,#ba-game").forEach(function(s){s.hidden=false})};
+
+/* Görsel büyütme */
+YS.lightbox=function(src,alt){var d=document.createElement("div");d.className="lb";d.tabIndex=-1;var i=new Image();i.src=src;i.alt=alt||"";d.appendChild(i);d.onclick=function(){d.remove()};d.onkeydown=function(e){if(e.key==="Escape")d.remove()};document.body.appendChild(d);d.focus()};
+
+/* ---------- Mini temizlik oyunu ---------- */
+var MG={ready:false,init:function(){if(this.ready)return;this.ready=true;setup()}};
+YS.mg=MG;
+function setup(){
+var cv=document.getElementById("mg");if(!cv||!cv.getContext)return;
+var W=cv.width,H=cv.height,ctx=cv.getContext("2d");
+var base=document.createElement("canvas"),mud=document.createElement("canvas"),rust=document.createElement("canvas");
+[base,mud,rust].forEach(function(c){c.width=W;c.height=H});
+var bx=base.getContext("2d"),mx=mud.getContext("2d"),rx=rust.getContext("2d");
+var CX=W/2,CY=H/2+28,R=165;
+var tool="brush",down=false,last=null,started=false,done=false,mask=[],t0=0,dirty=true;
+
+function rnd(seed){return function(){seed=(seed*16807)%2147483647;return(seed-1)/2147483646}}
+function drawBase(){
+var g=bx.createLinearGradient(0,0,0,H);g.addColorStop(0,"#7a5434");g.addColorStop(1,"#4e3420");bx.fillStyle=g;bx.fillRect(0,0,W,H);
+var r=rnd(7);bx.strokeStyle="rgba(40,24,12,.25)";bx.lineWidth=1.5;
+for(var i=0;i<26;i++){var y=r()*H;bx.beginPath();bx.moveTo(0,y);for(var x=0;x<=W;x+=40)bx.lineTo(x,y+Math.sin(x/90+i)*6);bx.stroke()}
+// zincir
+bx.strokeStyle="#b48a3a";bx.lineWidth=5;for(var k=0;k<9;k++){bx.beginPath();bx.ellipse(CX+70+k*26,CY-R-62+k*4,11,7,0.3,0,Math.PI*2);bx.stroke()}
+// kurma tacı
+var cg=bx.createLinearGradient(CX-22,0,CX+22,0);cg.addColorStop(0,"#8a6a26");cg.addColorStop(.5,"#f4d58d");cg.addColorStop(1,"#8a6a26");
+bx.fillStyle=cg;bx.fillRect(CX-20,CY-R-36,40,30);bx.fillRect(CX-10,CY-R-52,20,18);
+bx.beginPath();bx.arc(CX,CY-R-58,14,0,Math.PI*2);bx.lineWidth=6;bx.strokeStyle="#c9a14a";bx.stroke();
+// kasa
+var rg=bx.createRadialGradient(CX-50,CY-60,20,CX,CY,R);rg.addColorStop(0,"#fbe6a8");rg.addColorStop(.55,"#d6ad55");rg.addColorStop(1,"#8a6a26");
+bx.fillStyle=rg;bx.beginPath();bx.arc(CX,CY,R,0,Math.PI*2);bx.fill();
+bx.lineWidth=4;bx.strokeStyle="#6e521c";bx.stroke();
+// kadran
+bx.fillStyle="#f8f1de";bx.beginPath();bx.arc(CX,CY,R-26,0,Math.PI*2);bx.fill();bx.lineWidth=2;bx.strokeStyle="#9c7a34";bx.stroke();
+bx.fillStyle="#2a2118";bx.textAlign="center";bx.textBaseline="middle";
+var nums=["XII","I","II","III","IV","V","VI","VII","VIII","IX","X","XI"];
+for(var n=0;n<12;n++){var a=n/12*Math.PI*2-Math.PI/2;
+bx.font=(n%3===0?"700 26px":"600 18px")+" Fraunces, Georgia, serif";bx.fillText(nums[n],CX+Math.cos(a)*(R-56),CY+Math.sin(a)*(R-56));
+for(var m=0;m<5;m++){var b=a+m/60*Math.PI*2;bx.beginPath();bx.moveTo(CX+Math.cos(b)*(R-30),CY+Math.sin(b)*(R-30));bx.lineTo(CX+Math.cos(b)*(R-(m?36:42)),CY+Math.sin(b)*(R-(m?36:42)));bx.lineWidth=m?1:2.5;bx.strokeStyle="#2a2118";bx.stroke()}}
+bx.font="italic 600 15px Fraunces, Georgia, serif";bx.fillStyle="#6e521c";bx.fillText("Salih Usta",CX,CY+52);bx.font="600 11px Manrope, sans-serif";bx.fillText("1958",CX,CY+70);
+// akrep, yelkovan
+function hand(ang,len,w){bx.save();bx.translate(CX,CY);bx.rotate(ang);bx.beginPath();bx.moveTo(-w,10);bx.lineTo(0,-len);bx.lineTo(w,10);bx.closePath();bx.fillStyle="#1d1712";bx.fill();bx.restore()}
+hand(-0.55,R-90,5);hand(1.7,R-58,3.5);bx.beginPath();bx.arc(CX,CY,7,0,Math.PI*2);bx.fillStyle="#b48a3a";bx.fill();
+// cam parlaması
+bx.save();bx.beginPath();bx.arc(CX,CY,R-26,0,Math.PI*2);bx.clip();var hg=bx.createLinearGradient(CX-R,CY-R,CX,CY);hg.addColorStop(0,"rgba(255,255,255,.55)");hg.addColorStop(1,"rgba(255,255,255,0)");bx.fillStyle=hg;bx.beginPath();bx.ellipse(CX-40,CY-60,120,60,-0.6,0,Math.PI*2);bx.fill();bx.restore()}
+
+function itemPath(c){c.beginPath();c.arc(CX,CY,R+4,0,Math.PI*2);c.rect(CX-24,CY-R-40,48,40);c.moveTo(CX+16,CY-R-58);c.arc(CX,CY-R-58,18,0,Math.PI*2)}
+function drawDirt(){
+mx.clearRect(0,0,W,H);rx.clearRect(0,0,W,H);var r=rnd(42);
+mx.save();itemPath(mx);mx.clip();
+mx.fillStyle="rgba(88,62,36,.93)";mx.fillRect(0,0,W,H);
+for(var i=0;i<260;i++){mx.fillStyle="rgba("+(60+r()*50|0)+","+(40+r()*30|0)+","+(20+r()*20|0)+","+(.25+r()*.5)+")";mx.beginPath();mx.arc(r()*W,r()*H,4+r()*26,0,Math.PI*2);mx.fill()}
+for(var j=0;j<900;j++){mx.fillStyle="rgba(200,180,150,"+(r()*.35)+")";mx.fillRect(r()*W,r()*H,2,2)}
+mx.restore();
+rx.save();itemPath(rx);rx.clip();
+for(var k=0;k<11;k++){var a=r()*Math.PI*2,d=r()*(R-10),x=CX+Math.cos(a)*d,y=CY+Math.sin(a)*d,s=16+r()*30;
+var g=rx.createRadialGradient(x,y,2,x,y,s);g.addColorStop(0,"rgba(122,56,20,.97)");g.addColorStop(.7,"rgba(150,76,28,.85)");g.addColorStop(1,"rgba(150,76,28,0)");rx.fillStyle=g;rx.beginPath();rx.arc(x,y,s,0,Math.PI*2);rx.fill()}
+rx.restore();
+var md=mx.getImageData(0,0,W,H).data,rd=rx.getImageData(0,0,W,H).data;mask=[];
+for(var yy=0;yy<H;yy+=5)for(var xx=0;xx<W;xx+=5){var idx=(yy*W+xx)*4+3;if(md[idx]>40||rd[idx]>40)mask.push(idx)}}
+
+function render(){ctx.drawImage(base,0,0);ctx.drawImage(rust,0,0);ctx.drawImage(mud,0,0)}
+function scrub(c,x,y,rad,str){c.save();c.globalCompositeOperation="destination-out";var g=c.createRadialGradient(x,y,0,x,y,rad);g.addColorStop(0,"rgba(0,0,0,"+str+")");g.addColorStop(1,"rgba(0,0,0,0)");c.fillStyle=g;c.beginPath();c.arc(x,y,rad,0,Math.PI*2);c.fill();c.restore()}
+function stroke(x,y){var rad=tool==="brush"?46:22;
+var pts=[[x,y]];if(last){var dx=x-last[0],dy=y-last[1],dist=Math.hypot(dx,dy),steps=Math.max(1,Math.ceil(dist/(rad/3)));pts=[];for(var i=1;i<=steps;i++)pts.push([last[0]+dx*i/steps,last[1]+dy*i/steps])}
+pts.forEach(function(p){if(tool==="brush"){scrub(mx,p[0],p[1],rad,.32)}else{scrub(rx,p[0],p[1],rad,.4);scrub(mx,p[0],p[1],rad,.5)}});
+last=[x,y];dirty=true}
+var pctEl=document.getElementById("mg-pct"),bar=document.getElementById("mg-bar"),msg=document.getElementById("mg-msg");
+function measure(){if(!mask.length)return 0;var md=mx.getImageData(0,0,W,H).data,rd=rx.getImageData(0,0,W,H).data,c=0,mudLeft=0;
+for(var i=0;i<mask.length;i++){var k=mask[i];if(md[k]<30&&rd[k]<30)c++;if(md[k]>=30)mudLeft++}
+return {p:c/mask.length,mud:mudLeft/mask.length}}
+var lastMeasure=0;
+function update(force){var now=Date.now();if(!force&&now-lastMeasure<220)return;lastMeasure=now;var m=measure(),pc=Math.min(100,Math.floor(m.p*100));
+pctEl.textContent=pc+"%";bar.style.width=pc+"%";
+if(!done&&tool==="brush"&&m.mud<0.12&&m.p<0.9)msg.textContent=YS.t("Çamur gitti. Kalan pas lekeleri için detay bezine geç.","The mud is gone. Switch to the detail cloth for the rust spots.");
+if(!done&&m.p>=0.96)finish()}
+function finish(){done=true;mx.clearRect(0,0,W,H);rx.clearRect(0,0,W,H);dirty=true;pctEl.textContent="100%";bar.style.width="100%";
+var secs=Math.round((Date.now()-t0)/1000);msg.textContent=YS.t("Saat "+secs+" saniyede parladı.","The watch shone in "+secs+" seconds.");
+document.getElementById("mg-done").hidden=false;document.dispatchEvent(new CustomEvent("ys:track",{detail:["event","minigame_done"]}))}
+function pos(e){var r=cv.getBoundingClientRect();return[(e.clientX-r.left)*W/r.width,(e.clientY-r.top)*H/r.height]}
+cv.addEventListener("pointerdown",function(e){if(done)return;down=true;last=null;cv.setPointerCapture(e.pointerId);if(!started){started=true;t0=Date.now();document.dispatchEvent(new CustomEvent("ys:track",{detail:["event","minigame_start"]}))}var p=pos(e);stroke(p[0],p[1])});
+cv.addEventListener("pointermove",function(e){if(!down||done)return;var p=pos(e);stroke(p[0],p[1]);update(false)});
+function up(){if(!down)return;down=false;last=null;update(true)}
+cv.addEventListener("pointerup",up);cv.addEventListener("pointercancel",up);
+document.querySelectorAll(".tool").forEach(function(b){b.onclick=function(){tool=b.dataset.tool;document.querySelectorAll(".tool").forEach(function(o){o.setAttribute("aria-pressed",String(o===b))})}});
+document.getElementById("mg-reset").onclick=function(){done=false;started=false;drawDirt();dirty=true;document.getElementById("mg-done").hidden=true;msg.textContent="";update(true)};
+(function loop(){if(dirty){render();dirty=false}requestAnimationFrame(loop)})();
+var go=function(){drawBase();drawDirt();dirty=true;update(true)};
+if(document.fonts&&document.fonts.ready)document.fonts.ready.then(go);else go();
+}
+
+route();
+})();

@@ -1,0 +1,242 @@
+// Yılmaz Studio: Supabase'e bağlanan parçalar (sayaç, bülten, içerik, geri bildirim, giriş).
+import { createClient } from "https://esm.sh/@supabase/supabase-js@2";
+const db = createClient("https://rfvlbfiufpsupmwiwprp.supabase.co", "sb_publishable_-9qaEhJuCiDotvczaGrTjQ_iGYKf-3m");
+const YS = window.YS; YS.db = db;
+const $ = (id) => document.getElementById(id);
+const t = (tr, en) => YS.t(tr, en);
+const el = (tag, cls, text) => { const e = document.createElement(tag); if (cls) e.className = cls; if (text != null) e.textContent = text; return e; };
+const mediaUrl = (path) => db.storage.from("studio-media").getPublicUrl(path).data.publicUrl;
+YS.mediaUrl = mediaUrl;
+const isHttps = (u) => typeof u === "string" && /^https:\/\/[^\s"<>]+$/.test(u);
+
+// ---------- Çerezsiz sayaç: yalnızca günlük toplamlar, kimlik ya da IP yok ----------
+const noTrack = () => { try { return localStorage.getItem("ys_notrack") === "1"; } catch (e) { return false; } };
+function track(kind, key) { if (noTrack()) return; db.rpc("track_hit", { p_kind: kind, p_key: key }).then(() => {}, () => {}); }
+YS.track = track;
+document.addEventListener("ys:track", (e) => track(e.detail[0], e.detail[1]));
+(function visit() {
+  let src = "direct";
+  try {
+    if (document.referrer) {
+      const h = new URL(document.referrer).hostname.replace(/^www\./, "");
+      if (h === location.hostname.replace(/^www\./, "")) return;
+      if (/(^|\.)(google|bing|yandex|duckduckgo|yahoo|ecosia|baidu|brave)\./.test(h)) src = "search";
+      else if (/(^|\.)(youtube|youtu|instagram|facebook|fb|twitter|x|t|tiktok|reddit|discord|discordapp|linkedin|threads|whatsapp|telegram)\.|^t\.co$|^x\.com$/.test(h)) src = "social";
+      else src = "other";
+    }
+  } catch (e) { src = "other"; }
+  track("visit", src);
+})();
+const SKIP_VIEW = ["account", "admin"];
+function onRoute(page) { if (!SKIP_VIEW.includes(page)) track("view", page); loadForPage(page); }
+document.addEventListener("ys:route", (e) => onRoute(e.detail));
+
+document.addEventListener("click", (e) => {
+  const a = e.target.closest && e.target.closest("a[data-track],a[data-download]");
+  if (!a) return;
+  if (a.dataset.download) track("download", a.dataset.download); else track("click", a.dataset.track);
+}, true);
+
+// ---------- Site ayarları: mağaza bağlantıları, demo, fragman, önce/sonra ----------
+let settings = {};
+async function loadSettings() {
+  const { data } = await db.from("site_settings").select("key,value");
+  settings = Object.fromEntries((data || []).map((r) => [r.key, r.value]));
+  document.querySelectorAll("a[data-setting]").forEach((a) => {
+    const v = settings[a.dataset.setting];
+    if (isHttps(v)) { a.href = v; a.hidden = false; } else { a.removeAttribute("href"); a.hidden = true; }
+  });
+  document.querySelectorAll("[data-setting-wrap]").forEach((w) => { w.hidden = !isHttps(settings[w.dataset.settingWrap]); });
+  document.querySelectorAll("[data-text]").forEach((s) => { s.textContent = settings[s.dataset.text] || "-"; });
+  // Mağaza düğmeleri
+  document.querySelectorAll("[data-stores]").forEach((box) => {
+    box.textContent = "";
+    if (isHttps(settings.steam_url)) { const a = el("a", "btn steam", t("Steam'de istek listesine ekle", "Wishlist on Steam")); a.href = settings.steam_url; a.target = "_blank"; a.rel = "noopener"; a.dataset.track = "steam"; box.append(a); }
+    if (isHttps(settings.itch_url)) { const a = el("a", "btn itch", t("itch.io'da gör", "View on itch.io")); a.href = settings.itch_url; a.target = "_blank"; a.rel = "noopener"; a.dataset.track = "itch"; box.append(a); }
+  });
+  const demoReady = isHttps(settings.demo_url);
+  $("demo-ready").hidden = !demoReady; $("demo-soon").hidden = demoReady;
+  // Fragman (YouTube çerezsiz oynatıcı)
+  const tb = $("trailer-box");
+  if (settings.trailer_youtube && /^[A-Za-z0-9_-]{11}$/.test(settings.trailer_youtube)) {
+    if (!tb.firstChild) { const f = document.createElement("iframe"); f.src = "https://www.youtube-nocookie.com/embed/" + settings.trailer_youtube; f.title = "Dust & Relic"; f.allow = "accelerometer; encrypted-media; gyroscope; picture-in-picture; fullscreen"; f.loading = "lazy"; f.referrerPolicy = "strict-origin-when-cross-origin"; tb.append(f); }
+    tb.hidden = false; $("game-cover").hidden = true;
+  } else { tb.hidden = true; $("game-cover").hidden = false; }
+  if (settings.before_image && settings.after_image) YS.beforeAfter(mediaUrl(settings.before_image), mediaUrl(settings.after_image));
+}
+document.addEventListener("ys:lang", () => { if (Object.keys(settings).length) loadSettings(); });
+
+// ---------- Galeri ----------
+async function loadGallery() {
+  const { data } = await db.from("media_assets").select("file_path,title,caption_tr,caption_en,sort,created_at").eq("in_gallery", true).eq("is_public", true).order("sort").order("created_at", { ascending: false });
+  const list = (data || []).filter((m) => /\.(png|jpe?g|webp|gif)$/i.test(m.file_path));
+  [["gallery", "gallery-section"], ["press-gallery", null]].forEach(([id, sec]) => {
+    const box = $(id); if (!box) return; box.textContent = "";
+    list.forEach((m) => {
+      const fig = el("figure"); const img = new Image(); img.src = mediaUrl(m.file_path); img.loading = "lazy";
+      const cap = t(m.caption_tr || "", m.caption_en || m.caption_tr || ""); img.alt = cap || m.title || "Dust & Relic";
+      img.onclick = () => YS.lightbox(img.src, img.alt); fig.append(img);
+      if (cap) fig.append(el("figcaption", null, cap));
+      if (id === "press-gallery") { const a = el("a", "dl", t("Tam boy indir", "Download full size")); a.href = img.src; a.target = "_blank"; a.rel = "noopener"; fig.append(a); }
+      box.append(fig);
+    });
+    if (sec) $(sec).hidden = !list.length;
+  });
+  if (list.length) $("press-art-note").hidden = true;
+}
+
+// ---------- Duyurular ve günlükler ----------
+const fmtDate = (d) => new Date(d).toLocaleDateString(document.documentElement.lang === "en" ? "en-GB" : "tr-TR", { day: "numeric", month: "long", year: "numeric" });
+function renderPost(p) {
+  const a = el("article", "card post");
+  if (p.cover_path) { const img = new Image(); img.className = "cov"; img.src = mediaUrl(p.cover_path); img.alt = ""; img.loading = "lazy"; a.append(img); }
+  a.append(el("p", "meta", fmtDate(p.published_at || p.created_at)));
+  a.append(el("h3", null, t(p.title_tr, p.title_en || p.title_tr)));
+  const summary = t(p.summary_tr || "", p.summary_en || p.summary_tr || "");
+  if (summary) a.append(el("p", "small", summary));
+  const body = el("div", "body"); const text = t(p.body_tr, p.body_en || p.body_tr) || "";
+  text.split(/\n\s*\n/).forEach((para) => { if (para.trim()) body.append(el("p", null, para.trim())); });
+  if (text.length > 420) {
+    body.hidden = true; const b = el("button", "more", t("Devamını oku", "Read more")); b.type = "button";
+    b.onclick = () => { body.hidden = !body.hidden; b.textContent = body.hidden ? t("Devamını oku", "Read more") : t("Kapat", "Close"); };
+    a.append(body, b);
+  } else a.append(body);
+  return a;
+}
+async function loadPosts(kind, target) {
+  const box = $(target); if (!box) return;
+  const { data, error } = await db.from("posts").select("id,title_tr,title_en,summary_tr,summary_en,body_tr,body_en,cover_path,published_at,created_at").eq("kind", kind).eq("published", true).order("published_at", { ascending: false, nullsFirst: false }).order("created_at", { ascending: false }).limit(target === "latest-announcements" ? 3 : 50);
+  const sec = target === "latest-announcements" ? $("latest-section") : null;
+  if (error || !data?.length) {
+    if (sec) { sec.hidden = true; return; }
+    box.textContent = error ? t("İçerik şu an yüklenemedi. Lütfen daha sonra tekrar dene.", "Content could not be loaded. Please try again later.") : (kind === "devlog" ? t("İlk geliştirme günlüğü yakında burada. Bültene kaydolursan yeni günlükleri kaçırmazsın.", "The first devlog is coming soon. Sign up below so you don't miss new ones.") : t("Henüz yayımlanmış duyuru yok. Haberler için YouTube ve Instagram hesaplarımızı takip edebilirsin.", "No announcements yet. Follow us on YouTube and Instagram for news."));
+    return;
+  }
+  if (sec) sec.hidden = false;
+  box.replaceChildren(...data.map(renderPost));
+}
+
+// ---------- Yol haritası ----------
+async function loadRoadmap() {
+  const box = $("roadmap-list"); if (!box) return;
+  const { data, error } = await db.from("roadmap_items").select("title_tr,title_en,body_tr,body_en,when_tr,when_en,status,sort").eq("published", true).order("sort").order("created_at");
+  box.textContent = "";
+  if (error || !data?.length) { box.append(el("li", null, t("Yol haritası yakında burada olacak.", "The roadmap will be here soon."))); return; }
+  const label = { planned: t("Planlandı", "Planned"), in_progress: t("Üzerinde çalışıyoruz", "In progress"), done: t("Tamamlandı", "Done") };
+  data.forEach((r) => {
+    const li = el("li", r.status);
+    const when = t(r.when_tr || "", r.when_en || r.when_tr || "");
+    if (when) li.append(el("span", "when", when));
+    li.append(el("h3", null, t(r.title_tr, r.title_en || r.title_tr)));
+    const body = t(r.body_tr || "", r.body_en || r.body_tr || ""); if (body) li.append(el("p", null, body));
+    li.append(el("span", "chip" + (r.status === "done" ? " done" : r.status === "in_progress" ? " warn" : ""), label[r.status]));
+    box.append(li);
+  });
+}
+
+const loaded = {};
+function loadForPage(page) {
+  if (page === "news") loadPosts("announcement", "news-posts");
+  if (page === "devlogs") loadPosts("devlog", "devlog-posts");
+  if (page === "roadmap") loadRoadmap();
+  if ((page === "game-dust-relic" || page === "press") && !loaded.gallery) { loaded.gallery = true; loadGallery(); }
+  if (page === "unsubscribe") unsubscribe();
+  if (page === "admin") openAdmin();
+}
+document.addEventListener("ys:lang", () => loadForPage(YS.page));
+
+// ---------- Bülten ----------
+const CONSENT_VERSION = "v1-2026-12-19";
+document.querySelectorAll("form.nl-form").forEach((f) => f.addEventListener("submit", async (e) => {
+  e.preventDefault();
+  const st = f.querySelector("[role=status]"), btn = f.querySelector("button");
+  const email = f.email.value.trim();
+  if (!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(email)) { st.textContent = t("Geçerli bir e-posta adresi yaz.", "Please enter a valid email address."); return; }
+  if (!f.consent.checked) { st.textContent = t("Kaydolmak için onay kutusunu işaretlemelisin.", "Please tick the consent box to sign up."); return; }
+  btn.disabled = true;
+  const { data, error } = await db.rpc("subscribe_newsletter", { p_email: email, p_lang: document.documentElement.lang === "en" ? "en" : "tr", p_consent: true, p_consent_version: CONSENT_VERSION });
+  btn.disabled = false;
+  if (error || data !== "ok") { st.textContent = t("Kaydedilemedi; lütfen tekrar dene.", "Could not sign you up; please try again."); return; }
+  st.textContent = t("Teşekkürler! Demo çıktığında sana haber vereceğiz.", "Thanks! We'll let you know when the demo is out.");
+  f.reset(); track("event", "newsletter_signup");
+}));
+
+async function unsubscribe() {
+  const tok = YS.params().t, st = $("unsub-status");
+  if (!tok || !/^[0-9a-f-]{36}$/i.test(tok)) { st.textContent = t("Bağlantı geçersiz. Çıkmak için destek@yilmazstudio.com adresine yazabilirsin.", "This link is not valid. To unsubscribe, email destek@yilmazstudio.com."); return; }
+  const { data, error } = await db.rpc("unsubscribe_newsletter", { p_token: tok });
+  st.textContent = error ? t("Şu an işlem yapılamadı; lütfen daha sonra tekrar dene.", "Something went wrong; please try again later.") : data ? t("Bülten aboneliğin iptal edildi. Artık e-posta göndermeyeceğiz.", "You have been unsubscribed. We won't email you again.") : t("Bu adres zaten abonelikten çıkmış.", "This address is already unsubscribed.");
+}
+
+// ---------- Geri bildirim ----------
+$("feedback-form")?.addEventListener("submit", async (e) => {
+  e.preventDefault();
+  const b = e.submitter || e.target.querySelector("button"); const st = $("feedback-status");
+  if ($("fb-website").value) { st.textContent = t("Geri bildirimin gönderildi. Teşekkürler.", "Your feedback was sent. Thank you."); return; }
+  b.disabled = true;
+  const { error } = await db.from("feedback").insert({ category: $("fb-category").value, message: $("fb-message").value.trim(), pc_specs: $("fb-specs").value.trim() || null, contact_email: $("fb-email").value.trim() || null });
+  st.textContent = error ? t("Gönderilemedi; lütfen tekrar dene.", "Could not send; please try again.") : t("Geri bildirimin gönderildi. Teşekkürler.", "Your feedback was sent. Thank you.");
+  if (!error) { e.target.reset(); track("event", "feedback_sent"); }
+  b.disabled = false;
+});
+
+// ---------- Yönetici girişi ----------
+const say = (id, m) => { const x = $(id); if (x) x.textContent = m; };
+$("auth-form")?.addEventListener("submit", async (e) => {
+  e.preventDefault();
+  const { error } = await db.auth.signInWithPassword({ email: $("auth-email").value, password: $("auth-password").value });
+  say("auth-status", error ? "Giriş yapılamadı: " + error.message : "Giriş yapıldı.");
+  if (!error && await role() === "admin") location.hash = "#admin";
+});
+$("forgot-password")?.addEventListener("click", async () => {
+  const email = $("auth-email").value.trim(); if (!email) return say("auth-status", "Önce e-posta adresini yaz.");
+  const { error } = await db.auth.resetPasswordForEmail(email, { redirectTo: "https://yilmazstudio.com/" });
+  say("auth-status", error ? error.message : "Şifre yenileme bağlantısı gönderildi; gelen kutunu ve spam klasörünü kontrol et.");
+});
+$("save-new-password")?.addEventListener("click", async () => {
+  const password = $("auth-password").value; if (password.length < 8) return say("auth-status", "Şifre en az 8 karakter olmalı.");
+  const { error } = await db.auth.updateUser({ password });
+  say("auth-status", error ? error.message : "Şifren güncellendi.");
+  if (!error) $("save-new-password").hidden = true;
+});
+$("sign-out")?.addEventListener("click", async () => { await db.auth.signOut(); location.hash = "#home"; location.reload(); });
+
+async function role() {
+  const { data: { user } } = await db.auth.getUser(); if (!user) return null;
+  const { data } = await db.from("profiles").select("role").eq("id", user.id).maybeSingle();
+  return data?.role || "member";
+}
+YS.role = role;
+async function refreshAuth() {
+  const { data: { user } } = await db.auth.getUser();
+  const recovery = location.hash.indexOf("type=recovery") >= 0;
+  $("sign-out").hidden = !user; $("save-new-password").hidden = !recovery;
+  say("auth-state", recovery ? "Şifre yenileme bağlantısı doğrulandı. Yeni şifreni yazıp kaydet." : user ? "Oturum açık: " + user.email : "Giriş yapmadın.");
+  const r = user ? await role() : null;
+  const isAdmin = r === "admin";
+  $("admin-entry").hidden = !isAdmin; $("admin-nav").hidden = !isAdmin;
+  YS.isAdmin = isAdmin;
+  if (isAdmin) badge();
+  if (YS.page === "admin") openAdmin();
+}
+async function badge() {
+  const { count } = await db.from("feedback").select("id", { count: "exact", head: true }).eq("status", "new");
+  const b = $("admin-nav-badge"); if (b) { b.textContent = count || ""; b.hidden = !count; }
+}
+YS.badge = badge;
+
+let adminMod = null;
+async function openAdmin() {
+  const stEl = $("admin-status");
+  const { data: { user } } = await db.auth.getUser();
+  if (!user) { stEl.textContent = "Yönetim paneli için giriş yapmalısın."; $("admin-root").textContent = ""; const a = el("a", "btn", "Giriş yap"); a.href = "#account"; $("admin-root").append(a); return; }
+  if (await role() !== "admin") { stEl.textContent = "Bu hesabın yönetim paneline erişim yetkisi yok."; $("admin-root").textContent = ""; return; }
+  stEl.textContent = "Oturum: " + user.email;
+  if (!adminMod) adminMod = await import("./admin.js?v=2");
+  adminMod.mount($("admin-root"), { db, YS, mediaUrl, user, refreshSite: () => { loadSettings(); loaded.gallery = false; } });
+}
+
+db.auth.onAuthStateChange(() => setTimeout(refreshAuth, 0));
+loadSettings();
+loadPosts("announcement", "latest-announcements");
+onRoute(YS.page);

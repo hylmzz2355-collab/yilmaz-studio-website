@@ -16,7 +16,9 @@
 
 19 Aralık 2026 güncellemesi: iç notlar ziyaretçi metniyle değiştirildi, gizlilik sayfası (#privacy), iletişim e-postası, basın kiti indirmeleri, paylaşım önizlemesi (og-image), robots.txt eklendi. Veritabanı düzeltmesi: `supabase/2026-12-19-fix-public-read.sql`.
 
-Henüz eksik:
+19 Aralık 2026 (2) güncellemesi: bülten kaydı (açık onaylı), demo sayfası, tarayıcıda mini temizlik oyunu (#play), yol haritası (#roadmap), galeri, önce/sonra kaydırıcısı, fragman, Steam/itch.io/Discord yerleri (adres girilince görünür) ve yönetim paneli (#admin). Kod: `assets/site.js` (dil, menü, mini oyun), `assets/app.js` (Supabase), `assets/admin.js` (panel). Veritabanı: `supabase/2026-12-19-features-admin.sql`. Ziyaret sayımı çerezsizdir, yalnızca günlük toplam tutar.
+
+Eski notlar (bir kısmı artık tamam):
 - Giriş, hesap, admin/editör rolleri, 2 aşamalı doğrulama
 - Admin paneli, duyuru/günlük, sürüm geçmişi, medya yükleme
 - Geri bildirim formu (gönderim kapalı, kaydedecek veri tabanı yok)
