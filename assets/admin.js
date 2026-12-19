@@ -292,7 +292,7 @@ async function media(body) {
 
 // ---------------- Site ayarları ----------------
 const SETTINGS = [
-  ["game_name", "Oyunun adı", "Örn. Antique Restoration Simulator", "Sitedeki bütün oyun adı geçişleri buradan değişir. Boş bırakılırsa sitedeki varsayılan ad kalır."],
+  ["game_name", "Oyunun adı", "Örn. Dust & Relic", "Sitedeki bütün oyun adı geçişleri buradan değişir. Boş bırakılırsa sitedeki varsayılan ad kalır."],
   ["steam_url", "Steam mağaza sayfası", "https://store.steampowered.com/app/…", "Girilince “Steam'de istek listesine ekle” düğmeleri görünür."],
   ["itch_url", "itch.io sayfası", "https://yilmazstudio.itch.io/…", "Girilince itch.io düğmeleri görünür."],
   ["discord_url", "Discord davet bağlantısı", "https://discord.gg/…", "Girilince Discord bağlantıları görünür."],
