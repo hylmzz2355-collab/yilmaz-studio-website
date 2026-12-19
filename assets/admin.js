@@ -52,7 +52,7 @@ function render() {
 }
 
 // ---------------- Genel bakış ----------------
-const PAGE_LABELS = { home: "Ana sayfa", games: "Oyunlarımız", "game-antique-restoration": "Antique Restoration Simulator", demo: "Demo", play: "Mini oyun", roadmap: "Yol haritası", news: "Duyurular", devlogs: "Günlükler", press: "Basın kiti", support: "Destek", feedback: "Geri bildirim", about: "Hakkımızda", privacy: "Gizlilik", unsubscribe: "Bülten çıkışı", newsletter: "Bülten" };
+const PAGE_LABELS = { home: "Ana sayfa", games: "Oyunlarımız", game: "Oyun sayfası", demo: "Demo", play: "Mini oyun", roadmap: "Yol haritası", news: "Duyurular", devlogs: "Günlükler", press: "Basın kiti", support: "Destek", feedback: "Geri bildirim", about: "Hakkımızda", privacy: "Gizlilik", unsubscribe: "Bülten çıkışı", newsletter: "Bülten" };
 const SRC_LABELS = { direct: "Doğrudan", search: "Arama motoru", social: "Sosyal medya", other: "Diğer siteler" };
 const CLICK_LABELS = { youtube: "YouTube", instagram: "Instagram", discord: "Discord", steam: "Steam", itch: "itch.io", email: "E-posta bağlantısı" };
 const DL_LABELS = { demo: "Demo", "logo-main": "Ana logo", "logo-icon": "Simge", "logo-wordmark": "Yazı logosu" };
@@ -292,6 +292,7 @@ async function media(body) {
 
 // ---------------- Site ayarları ----------------
 const SETTINGS = [
+  ["game_name", "Oyunun adı", "Örn. Antique Restoration Simulator", "Sitedeki bütün oyun adı geçişleri buradan değişir. Boş bırakılırsa sitedeki varsayılan ad kalır."],
   ["steam_url", "Steam mağaza sayfası", "https://store.steampowered.com/app/…", "Girilince “Steam'de istek listesine ekle” düğmeleri görünür."],
   ["itch_url", "itch.io sayfası", "https://yilmazstudio.itch.io/…", "Girilince itch.io düğmeleri görünür."],
   ["discord_url", "Discord davet bağlantısı", "https://discord.gg/…", "Girilince Discord bağlantıları görünür."],
@@ -310,6 +311,7 @@ async function settings(body) {
     try {
       for (const [key] of SETTINGS) {
         let v = inputs[key].value.trim();
+        if (v && key === "game_name" && v.length > 80) throw new Error("Oyun adı en fazla 80 karakter olabilir.");
         if (v && key.endsWith("_url") && !/^https:\/\/[^\s"<>]+$/.test(v)) throw new Error(`“${v}” https:// ile başlayan geçerli bir adres olmalı.`);
         if (v && key === "trailer_youtube") { const id = ytId(v); if (!id) throw new Error("Fragman için geçerli bir YouTube bağlantısı gir."); v = id; }
         if ((s[key] || "") !== v) await setSetting(key, v || null);

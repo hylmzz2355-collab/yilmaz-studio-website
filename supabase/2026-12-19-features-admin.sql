@@ -34,7 +34,7 @@ returns void language plpgsql security definer set search_path = ''
 as $$
 begin
   if p_kind = 'visit' and p_key in ('direct','search','social','other') then null;
-  elsif p_kind = 'view' and p_key in ('home','games','game-antique-restoration','news','devlogs','post','roadmap','demo','play','press','support','feedback','about','privacy','unsubscribe') then null;
+  elsif p_kind = 'view' and p_key in ('home','games','game','news','devlogs','roadmap','demo','play','press','support','feedback','about','privacy','unsubscribe') then null;
   elsif p_kind = 'click' and p_key in ('youtube','instagram','discord','steam','itch','email') then null;
   elsif p_kind = 'download' and p_key in ('demo','logo-main','logo-icon','logo-wordmark') then null;
   elsif p_kind = 'event' and p_key in ('newsletter_signup','feedback_sent','minigame_start','minigame_done','trailer_play') then null;
@@ -99,10 +99,11 @@ grant execute on function public.unsubscribe_newsletter(uuid) to anon, authentic
 
 -- 3) Site ayarları (mağaza bağlantıları, demo, fragman, önce/sonra görselleri)
 create table if not exists public.site_settings (
-  key text primary key check (key in ('steam_url','itch_url','discord_url','demo_url','demo_version','demo_size','trailer_youtube','before_image','after_image')),
+  key text primary key check (key in ('game_name','steam_url','itch_url','discord_url','demo_url','demo_version','demo_size','trailer_youtube','before_image','after_image')),
   value text check (char_length(value) <= 500),
   updated_at timestamptz not null default now(),
   check (value is null or key not like '%\_url' or value ~ '^https://[^\s"<>]+$'),
+  check (value is null or key <> 'game_name' or (char_length(value) between 1 and 80 and value !~ '[<>]')),
   check (value is null or key <> 'trailer_youtube' or value ~ '^[A-Za-z0-9_-]{11}$'),
   check (value is null or key not in ('before_image','after_image') or value ~ '^[A-Za-z0-9._/-]{1,200}$')
 );

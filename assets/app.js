@@ -59,9 +59,10 @@ async function loadSettings() {
   // Fragman (YouTube çerezsiz oynatıcı)
   const tb = $("trailer-box");
   if (settings.trailer_youtube && /^[A-Za-z0-9_-]{11}$/.test(settings.trailer_youtube)) {
-    if (!tb.firstChild) { const f = document.createElement("iframe"); f.src = "https://www.youtube-nocookie.com/embed/" + settings.trailer_youtube; f.title = "Antique Restoration Simulator"; f.allow = "accelerometer; encrypted-media; gyroscope; picture-in-picture; fullscreen"; f.loading = "lazy"; f.referrerPolicy = "strict-origin-when-cross-origin"; tb.append(f); }
+    if (!tb.firstChild) { const f = document.createElement("iframe"); f.src = "https://www.youtube-nocookie.com/embed/" + settings.trailer_youtube; f.title = YS.gameName(); f.allow = "accelerometer; encrypted-media; gyroscope; picture-in-picture; fullscreen"; f.loading = "lazy"; f.referrerPolicy = "strict-origin-when-cross-origin"; tb.append(f); }
     tb.hidden = false; $("game-cover").hidden = true;
   } else { tb.hidden = true; $("game-cover").hidden = false; }
+  applyName();
   if (settings.before_image && settings.after_image) YS.beforeAfter(mediaUrl(settings.before_image), mediaUrl(settings.after_image));
 }
 document.addEventListener("ys:lang", () => { if (Object.keys(settings).length) loadSettings(); });
@@ -74,7 +75,7 @@ async function loadGallery() {
     const box = $(id); if (!box) return; box.textContent = "";
     list.forEach((m) => {
       const fig = el("figure"); const img = new Image(); img.src = mediaUrl(m.file_path); img.loading = "lazy";
-      const cap = t(m.caption_tr || "", m.caption_en || m.caption_tr || ""); img.alt = cap || m.title || "Antique Restoration Simulator";
+      const cap = t(m.caption_tr || "", m.caption_en || m.caption_tr || ""); img.alt = cap || m.title || YS.gameName();
       img.onclick = () => YS.lightbox(img.src, img.alt); fig.append(img);
       if (cap) fig.append(el("figcaption", null, cap));
       if (id === "press-gallery") { const a = el("a", "dl", t("Tam boy indir", "Download full size")); a.href = img.src; a.target = "_blank"; a.rel = "noopener"; fig.append(a); }
@@ -135,11 +136,12 @@ async function loadRoadmap() {
 }
 
 const loaded = {};
+function applyName() { const n = (settings.game_name || "").trim(); if (n) YS.setGameName(n); }
 function loadForPage(page) {
   if (page === "news") loadPosts("announcement", "news-posts");
   if (page === "devlogs") loadPosts("devlog", "devlog-posts");
   if (page === "roadmap") loadRoadmap();
-  if ((page === "game-antique-restoration" || page === "press") && !loaded.gallery) { loaded.gallery = true; loadGallery(); }
+  if ((page === "game" || page === "press") && !loaded.gallery) { loaded.gallery = true; loadGallery(); }
   if (page === "unsubscribe") unsubscribe();
   if (page === "admin") openAdmin();
 }
@@ -232,7 +234,7 @@ async function openAdmin() {
   if (!user) { stEl.textContent = "Yönetim paneli için giriş yapmalısın."; $("admin-root").textContent = ""; const a = el("a", "btn", "Giriş yap"); a.href = "#account"; $("admin-root").append(a); return; }
   if (await role() !== "admin") { stEl.textContent = "Bu hesabın yönetim paneline erişim yetkisi yok."; $("admin-root").textContent = ""; return; }
   stEl.textContent = "Oturum: " + user.email;
-  if (!adminMod) adminMod = await import("./admin.js?v=4");
+  if (!adminMod) adminMod = await import("./admin.js?v=5");
   adminMod.mount($("admin-root"), { db, YS, mediaUrl, user, refreshSite: () => { loadSettings(); loaded.gallery = false; } });
 }
 
