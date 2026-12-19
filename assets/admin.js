@@ -296,7 +296,7 @@ const SETTINGS = [
   ["steam_url", "Steam mağaza sayfası", "https://store.steampowered.com/app/…", "Girilince “Steam'de istek listesine ekle” düğmeleri görünür."],
   ["itch_url", "itch.io sayfası", "https://yilmazstudio.itch.io/…", "Girilince itch.io düğmeleri görünür."],
   ["discord_url", "Discord davet bağlantısı", "https://discord.gg/…", "Girilince Discord bağlantıları görünür."],
-  ["demo_url", "Demo indirme bağlantısı", "https://…/AntiqueRestorationSimulator_Demo.zip", "Girilince demo sayfası “Demoyu indir” düğmesiyle açılır ve indirmeler sayılır."],
+  ["demo_url", "Demo indirme bağlantısı", "https://…/Demo.zip", "Girilince demo sayfası “Demoyu indir” düğmesiyle açılır ve indirmeler sayılır."],
   ["demo_version", "Demo sürümü", "0.1.0", ""],
   ["demo_size", "Demo boyutu", "850 MB", ""],
   ["trailer_youtube", "Fragman (YouTube bağlantısı ya da video kimliği)", "https://www.youtube.com/watch?v=…", "Girilince oyun sayfasında fragman görünür."],
