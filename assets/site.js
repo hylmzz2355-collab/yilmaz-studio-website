@@ -1,7 +1,7 @@
 /* Yılmaz Studio: dil, menü, sayfa geçişi, mini oyun. Veritabanı olmadan da çalışır. */
 (function(){
 "use strict";
-var PAGES=["home","games","game-relic-restorer","demo","play","roadmap","news","devlogs","press","support","feedback","about","privacy","unsubscribe","account","admin"];
+var PAGES=["home","games","game-antique-restoration","demo","play","roadmap","news","devlogs","press","support","feedback","about","privacy","unsubscribe","account","admin"];
 var nv=document.getElementById("nv"),sc=document.getElementById("sc"),bg=document.getElementById("bg");
 var YS=window.YS={page:"home"};
 
@@ -17,7 +17,7 @@ bg.onclick=function(){menu(!nv.classList.contains("open"))};sc.onclick=function(
 YS.params=function(){var raw=(location.hash||"").slice(1),o={};raw.split("&").slice(1).forEach(function(p){var i=p.indexOf("=");if(i>0)o[decodeURIComponent(p.slice(0,i))]=decodeURIComponent(p.slice(i+1))});return o};
 function route(){var raw=(location.hash||"#home").slice(1);
 var h=raw.indexOf("access_token=")>=0||raw.indexOf("type=signup")>=0||raw.indexOf("type=recovery")>=0?"account":raw.split("&")[0];
-if(h==="game-dust-relic"){location.replace("#game-relic-restorer");return}
+if(h==="game-dust-relic"||h==="game-relic-restorer"){location.replace("#game-antique-restoration");return}
 if(PAGES.indexOf(h)<0)h="home";
 var changed=h!==YS.page||!YS.routed;YS.page=h;YS.routed=true;
 document.querySelectorAll(".page").forEach(function(p){p.classList.toggle("on",p.id==="p-"+h)});
