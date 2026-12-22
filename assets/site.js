@@ -5,10 +5,10 @@ var PAGES=["home","games","mendery","demo","roadmap","news","devlogs","press","s
 var nv=document.getElementById("nv"),sc=document.getElementById("sc"),bg=document.getElementById("bg");
 var YS=window.YS={page:"home"};
 
-function lang(l){document.documentElement.lang=l;document.querySelectorAll(".lang button").forEach(function(b){b.setAttribute("aria-pressed",String(b.dataset.l===l))});try{localStorage.setItem("lang",l)}catch(e){}document.dispatchEvent(new CustomEvent("ys:lang",{detail:l}))}
+function lang(l){document.documentElement.lang=l;document.querySelectorAll(".lang [data-l]").forEach(function(b){b.setAttribute("aria-pressed",String(b.dataset.l===l))});var ln=document.getElementById("lang-name");if(ln)ln.textContent=l==="tr"?"Türkçe":"English";try{localStorage.setItem("lang",l)}catch(e){}document.dispatchEvent(new CustomEvent("ys:lang",{detail:l}))}
 var saved=null;try{saved=localStorage.getItem("lang")}catch(e){}
-lang(saved==="tr"||saved==="en"?saved:((navigator.language||"").toLowerCase().indexOf("en")===0?"en":"tr"));
-document.querySelectorAll(".lang button").forEach(function(b){b.onclick=function(){lang(b.dataset.l)}});
+lang(saved==="tr"||saved==="en"?saved:"en");
+(function(){var btn=document.getElementById("lang-btn"),menu=document.getElementById("lang-menu");if(!btn||!menu)return;function show(o){menu.hidden=!o;btn.setAttribute("aria-expanded",String(o))}btn.onclick=function(e){e.stopPropagation();show(menu.hidden)};document.addEventListener("click",function(e){if(!menu.hidden&&!menu.contains(e.target))show(false)});document.addEventListener("keydown",function(e){if(e.key==="Escape")show(false)});menu.querySelectorAll("[data-l]").forEach(function(b){b.onclick=function(){lang(b.dataset.l);show(false);btn.focus()}})})();
 YS.t=function(tr,en){return document.documentElement.lang==="en"?en:tr};
 
 function menu(o){nv.classList.toggle("open",o);sc.classList.toggle("show",o);bg.setAttribute("aria-expanded",String(o))}

@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="tr">
+<html lang="en">
 <head>
 <meta charset="utf-8">
 <title>Mendery | Yılmaz Studio</title>
@@ -20,15 +20,14 @@
 <meta name="twitter:title" content="Mendery | Yılmaz Studio">
 <meta name="twitter:description" content="Rahat bir antika temizleme, onarım ve dükkân simülasyonu. Demo yakında.">
 <meta name="twitter:image" content="https://yilmazstudio.com/assets/og-mendery.png">
-<meta name="theme-color" content="#f6f2ea">
+<meta name="theme-color" content="#1b1c1e">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <link rel="icon" href="assets/logo-icon.png">
 <link rel="apple-touch-icon" href="assets/logo-icon.png">
 <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,700&family=Manrope:wght@400;600;800&display=swap" rel="stylesheet">
 <style>
-:root{--bg:#f6f2ea;--sf:#fff;--ink:#1d1d1f;--mut:#5f5a52;--ln:#ddd5c6;--ac:#b4532a;--ac2:#8a3d1c;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
-@media(prefers-color-scheme:dark){:root:not([data-theme=light]){--bg:#17150f;--sf:#221f17;--ink:#f1ece0;--mut:#b2aa9a;--ln:#38332a;--ac:#e07a4a;--ac2:#f0a07a;color-scheme:dark}}
-:root[data-theme=dark]{--bg:#17150f;--sf:#221f17;--ink:#f1ece0;--mut:#b2aa9a;--ln:#38332a;--ac:#e07a4a;--ac2:#f0a07a;color-scheme:dark}
+:root{--bg:#1b1c1e;--sf:#242629;--sf2:#2c2e32;--ink:#eee8dc;--mut:#a8a195;--ln:#35373b;--ac:#d9963f;--ac2:#f0b260;--on-ac:#1b1c1e;color-scheme:dark;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+:root[data-theme=light]{--bg:#f6f2ea;--sf:#fff;--sf2:#f0ebe1;--ink:#1d1d1f;--mut:#5f5a52;--ln:#ddd5c6;--ac:#b06a1c;--ac2:#8a4f10;--on-ac:#fff;color-scheme:light}
 html{scroll-padding-top:env(safe-area-inset-top,0px);height:100%}
 *{box-sizing:border-box}
 [hidden]{display:none!important}
@@ -37,15 +36,18 @@ html[lang=tr] [lang=en],html[lang=en] [lang=tr]{display:none!important}
 h1,h2,h3{font-family:Fraunces,Georgia,serif;line-height:1.15;margin:0 0 .5em}
 h1{font-size:clamp(2.2rem,6vw,4rem)}h2{font-size:clamp(1.5rem,3.5vw,2.2rem)}h3{font-size:1.2rem}
 a{color:var(--ac2)}
-header{position:sticky;top:env(safe-area-inset-top,0px);z-index:20;display:flex;align-items:center;gap:14px;padding:10px 20px;background:var(--bg);border-bottom:1px solid var(--ln)}
+header{position:sticky;top:env(safe-area-inset-top,0px);z-index:20;display:flex;align-items:center;gap:14px;padding:10px 20px;background:color-mix(in srgb,var(--bg) 88%,transparent);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);border-bottom:1px solid var(--ln)}
 body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);background:var(--bg);z-index:30}
 .burger{width:44px;height:44px;border:1px solid var(--ln);background:var(--sf);border-radius:10px;cursor:pointer;display:grid;place-content:center;gap:5px}
 .burger i{display:block;width:20px;height:2px;background:var(--ink)}
-.brand{background:#fff;border-radius:8px;padding:4px 8px;display:flex}.brand img{height:30px;width:auto;display:block}
+.brand{background:#f3eee4;border-radius:8px;padding:4px 10px;display:flex}.brand img{height:30px;width:auto;display:block}
 .sp{flex:1}
-.lang{display:flex;border:1px solid var(--ln);border-radius:999px;overflow:hidden;background:var(--sf)}
-.lang button{border:0;background:none;color:var(--ink);font:800 .8rem Manrope,sans-serif;padding:9px 14px;cursor:pointer}
-.lang button[aria-pressed=true]{background:var(--ink);color:var(--bg)}
+.lang{position:relative}
+.lang-btn{display:flex;align-items:center;gap:6px;border:1px solid var(--ln);border-radius:999px;background:var(--sf);color:var(--ink);font:700 .85rem Manrope,sans-serif;padding:8px 14px;cursor:pointer}
+.lang-btn:hover{border-color:var(--ac)}.lang-btn .car{font-size:.7rem;opacity:.7}
+.lang-menu{position:absolute;right:0;top:calc(100% + 6px);min-width:150px;background:var(--sf);border:1px solid var(--ln);border-radius:12px;padding:6px;box-shadow:0 14px 34px #0007;z-index:50}
+.lang-menu button{display:block;width:100%;text-align:left;border:0;background:none;color:var(--ink);font:600 .9rem Manrope,sans-serif;padding:9px 12px;border-radius:8px;cursor:pointer}
+.lang-menu button:hover{background:var(--sf2)}.lang-menu button[aria-pressed=true]{color:var(--ac2)}.lang-menu button[aria-pressed=true]::after{content:" \2713"}
 nav{position:fixed;top:0;left:0;bottom:0;width:min(320px,86vw);background:var(--sf);border-right:1px solid var(--ln);z-index:40;padding:calc(20px + env(safe-area-inset-top,0px)) 16px 20px;transform:translateX(-102%);transition:transform .25s;overflow:auto}
 nav.open{transform:none}
 nav a{display:block;padding:12px 14px;border-radius:10px;text-decoration:none;color:var(--ink);font-weight:600}
@@ -59,30 +61,31 @@ main{max-width:1040px;margin:0 auto;padding:40px 20px 72px}
 .grid{display:grid;gap:18px;grid-template-columns:repeat(auto-fit,minmax(260px,1fr))}
 .card{background:var(--sf);border:1px solid var(--ln);border-radius:16px;padding:22px}
 .ph{aspect-ratio:16/9;border-radius:12px;background:repeating-linear-gradient(135deg,var(--bg) 0 14px,var(--ln) 14px 15px);display:grid;place-items:center;color:var(--mut);font-size:.85rem;text-align:center;padding:10px}
-.cover{background:linear-gradient(160deg,#3a2a1c,#b4532a);color:#f6e9d8;font-family:Fraunces,serif;font-size:1.6rem;border-radius:12px;aspect-ratio:16/9;display:grid;place-items:center;text-align:center;padding:12px}
+.cover{background:radial-gradient(120% 90% at 70% 20%,#d9963f55,transparent 60%),linear-gradient(160deg,#2a2b2e,#4a3622);border:1px solid var(--ln);color:#f3eadb;font-family:Fraunces,serif;font-size:1.6rem;border-radius:12px;aspect-ratio:16/9;display:grid;place-items:center;text-align:center;padding:12px}
 .chip{display:inline-block;font:800 .72rem Manrope,sans-serif;letter-spacing:.04em;text-transform:uppercase;padding:4px 10px;border-radius:999px;border:1px solid var(--ln);color:var(--mut);margin:0 6px 6px 0}
 .chip.warn{border-color:var(--ac);color:var(--ac2)}
-.btn{display:inline-block;padding:12px 20px;border-radius:999px;border:0;background:var(--ink);color:var(--bg);font:800 .9rem Manrope,sans-serif;text-decoration:none;cursor:pointer;margin:0 8px 8px 0}
-.btn.alt{background:none;border:1px solid var(--ink);color:var(--ink)}
+.btn{display:inline-block;padding:12px 20px;border-radius:999px;border:0;background:var(--ac);color:var(--on-ac);transition:background .15s,transform .15s;font:800 .9rem Manrope,sans-serif;text-decoration:none;cursor:pointer;margin:0 8px 8px 0}
+.btn:hover{background:var(--ac2)}.btn:active{transform:translateY(1px)}
+.btn.alt{background:none;border:1px solid var(--ln);color:var(--ink)}.btn.alt:hover{border-color:var(--ac);color:var(--ac2);background:none}
 .btn[disabled],.btn.off{opacity:.5;cursor:not-allowed}
 .note{border-left:4px solid var(--ac);background:var(--sf);padding:14px 18px;border-radius:0 12px 12px 0;margin:20px 0;color:var(--mut)}
 .hero{display:grid;gap:30px;grid-template-columns:1.2fr 1fr;align-items:center;margin-bottom:56px}
 @media(max-width:760px){.hero{grid-template-columns:1fr}}
-.logobox{background:#fff;border-radius:16px;padding:16px;display:grid;place-items:center}.logobox img{max-width:100%;height:auto;display:block}
+.logobox{background:#f3eee4;border-radius:16px;padding:16px;display:grid;place-items:center}.logobox img{max-width:100%;height:auto;display:block}
 .row{display:flex;gap:10px;flex-wrap:wrap}
 label{display:block;font-weight:600;margin:14px 0 6px}
 input,select,textarea{width:100%;padding:12px;border:1px solid var(--ln);border-radius:10px;background:var(--bg);color:var(--ink);font:inherit}
 section.s{margin-top:44px}
 details{border-bottom:1px solid var(--ln);padding:12px 0}summary{cursor:pointer;font-weight:600}
 footer{border-top:1px solid var(--ln);padding:28px 20px;text-align:center;color:var(--mut);font-size:.9rem}
-footer .logobox{display:inline-grid;padding:8px 14px;margin-bottom:12px}footer img{height:26px}
+footer .logobox{display:inline-grid;padding:8px 14px;margin-bottom:12px;border-radius:10px}footer .logobox img{height:26px;width:auto}
 footer p{margin:6px 0}
 .brand img.wm{height:26px;width:auto}
 .topnav{display:none;gap:4px;align-items:center;margin-left:10px}
-.topnav a{padding:8px 12px;border-radius:999px;text-decoration:none;color:var(--ink);font-weight:600;font-size:.92rem}
+.topnav a{padding:8px 12px;border-radius:999px;text-decoration:none;color:var(--ink);font-weight:600;font-size:.92rem;white-space:nowrap}
 .topnav a:hover,.topnav a.on{background:var(--sf);color:var(--ac2)}
 @media(min-width:1000px){.topnav{display:flex}.burger{display:none}}
-.cover.big{aspect-ratio:4/3;font-size:clamp(2rem,4vw,2.8rem);box-shadow:0 18px 40px #3a2a1c33}
+.cover.big{aspect-ratio:4/3;font-size:clamp(2rem,4vw,2.8rem);box-shadow:0 24px 60px #0008}
 .cover small{display:block;font:600 1rem Manrope,sans-serif;opacity:.9;margin-top:6px}
 .eyebrow{font:800 .75rem Manrope,sans-serif;letter-spacing:.12em;text-transform:uppercase;color:var(--ac2);margin:0 0 10px}
 .feat h3{margin-top:4px}.feat p{color:var(--mut);margin:0}
@@ -94,7 +97,7 @@ footer p{margin:6px 0}
 @media(min-width:1000px){.burger{display:grid}}
 .topnav a.cta{background:var(--ac);color:#fff}.topnav a.cta:hover{background:var(--ac2);color:#fff}
 .stores{display:flex;flex-wrap:wrap;gap:8px;margin:14px 0}
-.btn.steam{background:#1b2838;color:#fff}.btn.itch{background:#fa5c5c;color:#fff}.btn.discord{background:#5865f2;color:#fff}
+.btn.steam{background:#1b2838;color:#fff;border:1px solid #3d5a78}.btn.steam:hover{background:#2a475e}.btn.steam.off{opacity:.75;cursor:default}.btn.itch{background:#fa5c5c;color:#fff}.btn.discord{background:#5865f2;color:#fff}
 .nl{background:var(--sf);border:1px solid var(--ln);border-radius:16px;padding:22px;margin-top:20px}
 .nl form{display:flex;flex-wrap:wrap;gap:10px;align-items:flex-start}.nl input[type=email]{flex:1 1 240px;width:auto}
 .nl .consent{display:flex;gap:10px;align-items:flex-start;font-weight:400;font-size:.92rem;color:var(--mut);flex-basis:100%;margin:4px 0 0}
@@ -148,6 +151,13 @@ footer p{margin:6px 0}
 .acct{padding:8px 14px;border-radius:999px;border:1px solid var(--ln);background:var(--sf);color:var(--ink);text-decoration:none;font:700 .85rem Manrope,sans-serif;white-space:nowrap}.acct:hover{color:var(--ac2)}
 .btn.google{background:#fff;color:#1f1f1f;border:1px solid #dadce0}
 @media(max-width:480px){.acct{padding:7px 10px}}
+.media{display:grid;gap:12px;grid-template-columns:2fr 1fr;margin-top:22px}.media .side{display:grid;gap:12px}
+@media(max-width:760px){.media{grid-template-columns:1fr}.media .side{grid-template-columns:1fr 1fr}}
+.slot{margin:0;aspect-ratio:16/9;border-radius:14px;border:1px dashed var(--ln);background:linear-gradient(160deg,var(--sf),var(--bg));display:grid;place-items:center;color:var(--mut);font-size:.85rem;text-align:center;overflow:hidden;position:relative}
+.slot img,.slot video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.slot .ic{display:block;font-size:1.4rem;opacity:.6;margin-bottom:4px}
+.game-block{background:var(--sf);border:1px solid var(--ln);border-radius:20px;padding:clamp(20px,4vw,36px)}
+.chip.date{border-color:var(--ac);color:var(--ac2);background:color-mix(in srgb,var(--ac) 10%,transparent)}
 .cd{background:var(--sf);border:1px solid var(--ln);border-radius:16px;padding:20px;margin:16px 0}.cd-row{display:flex;gap:12px;flex-wrap:wrap}.cd-row div{background:var(--bg);border-radius:12px;padding:10px 16px;text-align:center;min-width:90px}.cd-row b{display:block;font:700 2.2rem Fraunces,serif;color:var(--ac2)}
 </style>
 </head>
@@ -165,7 +175,7 @@ footer p{margin:6px 0}
 </div>
 <div class="sp"></div>
 <a class="acct" id="acct-link" href="#account"><span lang="tr">Giriş yap</span><span lang="en">Sign in</span></a>
-<div class="lang" role="group" aria-label="Language"><button data-l="tr">TR</button><button data-l="en">EN</button></div>
+<div class="lang"><button class="lang-btn" id="lang-btn" type="button" aria-haspopup="true" aria-expanded="false" aria-label="Language / Dil"><span aria-hidden="true">🌐</span> <span id="lang-name">English</span> <span class="car" aria-hidden="true">▾</span></button><div class="lang-menu" id="lang-menu" role="menu" hidden><button type="button" role="menuitemradio" data-l="en">English</button><button type="button" role="menuitemradio" data-l="tr">Türkçe</button></div></div>
 </header>
 <div class="scrim" id="sc"></div>
 <nav id="nv">
@@ -191,18 +201,25 @@ footer p{margin:6px 0}
 <p class="lead"><span lang="tr">Yılmaz Studio oyunlar geliştiriyor. İlk oyunumuz <span data-game>Mendery</span> hazırlık aşamasında.</span><span lang="en">Yılmaz Studio makes games. Our first game, <span data-game>Mendery</span>, is in development.</span></p>
 <a class="btn" href="#mendery"><span lang="tr">Oyunu keşfet</span><span lang="en">Explore the game</span></a>
 <a class="btn alt" href="#games"><span lang="tr">Tüm oyunlar</span><span lang="en">All games</span></a>
-<div class="stores" data-stores></div>
 <p class="small" data-countdown-line hidden></p>
 </div><a href="#mendery" style="text-decoration:none" aria-label="Mendery"><div class="cover big"><div><span data-game>Mendery</span><small>Salih Usta'nın Atölyesi</small></div></div></a></div>
-<section class="s"><p class="eyebrow"><span lang="tr">İlk oyunumuz</span><span lang="en">Our first game</span></p><h2><span data-game>Mendery</span></h2>
+<section class="s game-block"><p class="eyebrow"><span lang="tr">İlk oyunumuz</span><span lang="en">Our first game</span></p><h2><span data-game>Mendery</span></h2>
 <p class="lead"><span lang="tr">Büyükbabandan kalan antika dükkânında eşyaları temizle, onar ve sat; yadigârlardan çıkan notlarla Salih Usta'nın hikâyesini keşfet.</span><span lang="en">Clean, repair and sell antiques in the shop your grandfather left you, and uncover Salih Usta's story through notes hidden in his keepsakes.</span></p>
 <div class="grid" style="margin-top:20px">
 <div class="card feat"><div class="n">01</div><h3><span lang="tr">Temizle</span><span lang="en">Clean</span></h3><p><span lang="tr">Fırçalar, süngerler ve fısfıslarla çamuru, tozu, lekeyi ve pası katman katman sök.</span><span lang="en">Strip away mud, dust, stains and rust layer by layer with brushes, sponges and sprays.</span></p></div>
 <div class="card feat"><div class="n">02</div><h3><span lang="tr">Onar ve sat</span><span lang="en">Repair and sell</span></h3><p><span lang="tr">Yedek parça sipariş et, kırık eşyaları onar ve dükkânının vitrininde sat.</span><span lang="en">Order spare parts, fix broken items and sell them in your shop window.</span></p></div>
 <div class="card feat"><div class="n">03</div><h3><span lang="tr">Hikâyeyi keşfet</span><span lang="en">Uncover the story</span></h3><p><span lang="tr">Salih Usta'nın yadigârlarından çıkan notları ve fotoğrafları Hatıra Defteri'nde topla.</span><span lang="en">Collect the notes and photos from Salih Usta's keepsakes in his Memory Book.</span></p></div>
 </div>
-<p style="margin-top:20px"><span class="chip warn"><span lang="tr">Demo hazırlık aşamasında</span><span lang="en">Demo in preparation</span></span><span class="chip">PC</span><span class="chip"><span lang="tr">Tek oyunculu</span><span lang="en">Single player</span></span></p>
-<a class="btn" href="#mendery"><span lang="tr">Oyun sayfasına git</span><span lang="en">Go to the game page</span></a></section>
+<p style="margin-top:20px"><span class="chip warn"><span lang="tr">Demo hazırlık aşamasında</span><span lang="en">Demo in preparation</span></span><span class="chip">PC</span><span class="chip"><span lang="tr">Tek oyunculu</span><span lang="en">Single player</span></span><span class="chip date"><span lang="tr">Demo: 15 Ocak 2027 (tahmini)</span><span lang="en">Demo: 15 January 2027 (estimated)</span></span></p>
+<!-- GÖRSEL YERLERİ: Hüseyin'in kendi ekran görüntüleri/videoları buraya gelecek. Örnek: <figure class="slot"><img src="assets/mendery-1.jpg" alt="..."></figure> -->
+<div class="media">
+<figure class="slot" data-slot="1"><div><span class="ic" aria-hidden="true">▶</span><span lang="tr">Oynanış videosu yakında</span><span lang="en">Gameplay video coming soon</span></div></figure>
+<div class="side">
+<figure class="slot" data-slot="2"><div><span class="ic" aria-hidden="true">◻</span><span lang="tr">Ekran görüntüsü yakında</span><span lang="en">Screenshot coming soon</span></div></figure>
+<figure class="slot" data-slot="3"><div><span class="ic" aria-hidden="true">◻</span><span lang="tr">Ekran görüntüsü yakında</span><span lang="en">Screenshot coming soon</span></div></figure>
+</div></div>
+<div class="stores" data-stores style="margin-top:22px"></div>
+<a class="btn alt" href="#mendery"><span lang="tr">Oyun sayfasına git</span><span lang="en">Go to the game page</span></a></section>
 <section class="s" id="ba-home" hidden><h2><span lang="tr">Önce ve sonra</span><span lang="en">Before and after</span></h2><div data-ba></div></section>
 <section class="s" id="latest-section" hidden><h2><span lang="tr">Son duyurular</span><span lang="en">Latest announcements</span></h2><div id="latest-announcements" class="grid"></div></section>
 <section class="s"><h2><span lang="tr">Demo çıkınca haber al</span><span lang="en">Get notified when the demo is out</span></h2><div data-nl></div></section>

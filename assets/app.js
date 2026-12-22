@@ -51,7 +51,7 @@ async function loadSettings() {
   // Mağaza düğmeleri
   document.querySelectorAll("[data-stores]").forEach((box) => {
     box.textContent = "";
-    if (isHttps(settings.steam_url)) { const a = el("a", "btn steam", t("Steam'de istek listesine ekle", "Wishlist on Steam")); a.href = settings.steam_url; a.target = "_blank"; a.rel = "noopener"; a.dataset.track = "steam"; box.append(a); }
+    if (isHttps(settings.steam_url)) { const a = el("a", "btn steam", t("Steam'de istek listesine ekle", "Wishlist on Steam")); a.href = settings.steam_url; a.target = "_blank"; a.rel = "noopener"; a.dataset.track = "steam"; box.append(a); } else { const s = el("span", "btn steam off", t("Steam sayfası yakında", "Steam wishlist coming soon")); s.setAttribute("aria-disabled", "true"); box.append(s); }
     if (isHttps(settings.itch_url)) { const a = el("a", "btn itch", t("itch.io'da gör", "View on itch.io")); a.href = settings.itch_url; a.target = "_blank"; a.rel = "noopener"; a.dataset.track = "itch"; box.append(a); }
   });
   const demoReady = isHttps(settings.demo_url);
