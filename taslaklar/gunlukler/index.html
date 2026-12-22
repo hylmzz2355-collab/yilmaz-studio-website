@@ -1,0 +1,38 @@
+<!doctype html>
+<html lang="tr">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex,nofollow">
+<title>Taslak: Geliştirme günlükleri</title>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:wght@600&family=Manrope:wght@400;700&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#1b1c1e;--sf:#242629;--ink:#eee8dc;--mut:#a8a195;--ln:#35373b;--ac:#d9963f;--ac2:#f0b260;color-scheme:dark}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:400 1rem/1.65 Manrope,system-ui,sans-serif}
+main{max-width:1080px;margin:0 auto;padding:28px 16px 64px}h1,h2{font-family:Fraunces,Georgia,serif;line-height:1.15;margin:0 0 .4em}
+.bar{display:flex;flex-wrap:wrap;gap:12px;align-items:center;justify-content:space-between;border:1px solid var(--ac);border-radius:12px;padding:12px 16px;margin-bottom:28px}
+.bar p{margin:0}button{min-height:44px;padding:0 18px;border-radius:10px;border:1px solid var(--ln);background:var(--sf);color:var(--ink);font:700 .95rem Manrope,sans-serif;cursor:pointer}
+button:hover{border-color:var(--ac)}button:focus-visible{outline:2px solid var(--ac2);outline-offset:2px}
+article{background:var(--sf);border:1px solid var(--ln);border-radius:16px;padding:22px;margin-bottom:22px}
+article img{width:100%;aspect-ratio:16/9;object-fit:cover;border-radius:12px;display:block;margin-bottom:16px}
+.sum{color:var(--mut);margin:0 0 1em}article div{max-width:68ch}article div p{margin:.7em 0}
+</style>
+</head>
+<body><main>
+<div class="bar"><p><b>Taslak.</b> Bu yazılar sitede görünmüyor, onay bekliyor.</p><button id="dil" type="button">English</button></div>
+<h1 id="baslik">Geliştirme günlükleri</h1><section id="liste"></section>
+</main>
+<script src="gunlukler.js"></script>
+<script>
+let dil = "tr";
+const yap = (e, m, c) => { const x = document.createElement(e); if (m) x.textContent = m; if (c) x.className = c; return x; };
+function ciz() {
+  document.documentElement.lang = dil;
+  document.getElementById("dil").textContent = dil === "tr" ? "English" : "Türkçe";
+  document.getElementById("baslik").textContent = dil === "tr" ? "Geliştirme günlükleri" : "Devlogs";
+  document.getElementById("liste").replaceChildren(...window.GUNLUKLER.map((g) => {
+    const a = yap("article"), i = new Image(); i.src = g.cover; i.alt = ""; a.append(i, yap("h2", g["title_" + dil]), yap("p", g["summary_" + dil], "sum"));
+    const d = yap("div"); g["body_" + dil].split(/\n\s*\n/).forEach((p) => d.append(yap("p", p.trim()))); a.append(d); return a;
+  }));
+}
+document.getElementById("dil").onclick = () => { dil = dil === "tr" ? "en" : "tr"; ciz(); };
+ciz();
+</script></body></html>
