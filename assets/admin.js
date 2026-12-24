@@ -1,6 +1,6 @@
 // Yılmaz Studio yönetim paneli. Veriler Supabase RLS ile yalnızca admin rolüne açıktır;
 // bu dosya herkese açık olsa da yetkisiz biri hiçbir veriyi okuyamaz ya da değiştiremez.
-let ctx, root, tab = "overview", pollTimer = null, lastNew = null, rangeDays = 30;
+let ctx, root, tab = "overview", pollTimer = null, lastNew = null, cmNew = 0, rangeDays = 30;
 
 const h = (tag, attrs, ...kids) => {
   const e = document.createElement(tag);
@@ -26,7 +26,7 @@ function csv(name, rows) {
 }
 const field = (label, input) => h("div", null, h("label", { text: label }), input);
 
-const TABS = [["overview", "Genel bakış"], ["feedback", "Geri bildirimler"], ["newsletter", "Bülten"], ["posts", "Duyuru ve günlükler"], ["roadmap", "Yol haritası"], ["faq", "SSS"], ["media", "Galeri ve medya"], ["accounts", "Hesaplar"], ["settings", "Site ayarları"]];
+const TABS = [["overview", "Genel bakış"], ["feedback", "Geri bildirimler"], ["comments", "Yorumlar"], ["newsletter", "Bülten"], ["posts", "Duyuru ve günlükler"], ["roadmap", "Yol haritası"], ["faq", "SSS"], ["media", "Galeri ve medya"], ["accounts", "Hesaplar"], ["settings", "Site ayarları"]];
 
 export function mount(el, c) {
   ctx = c; root = el;
@@ -41,22 +41,25 @@ async function poll(first) {
   if (!first && lastNew != null && count > lastNew) { toast("Yeni bir sorun bildirimi ya da geri bildirim geldi."); if (tab === "feedback" || tab === "overview") render(); }
   lastNew = count; ctx.YS.badge();
   const b = root.querySelector("[data-fb-badge]"); if (b) { b.textContent = count || ""; b.hidden = !count; }
+  const { data: cc } = await ctx.db.rpc("admin_comment_counts"), n = cc?.[0] ? cc[0].pending + cc[0].fresh : 0;
+  if (!first && n > cmNew) { toast("Yeni yorum geldi."); if (tab === "comments") render(); }
+  cmNew = n; const cb = root.querySelector("[data-cm-badge]"); if (cb) { cb.textContent = n || ""; cb.hidden = !n; }
 }
 
 function render() {
   root.textContent = "";
-  const tabs = h("div", { class: "adm-tabs", role: "tablist" }, TABS.map(([k, label]) => h("button", { type: "button", role: "tab", "aria-selected": String(k === tab), onclick: () => { tab = k; render(); } }, label, k === "feedback" ? h("span", { class: "badge", "data-fb-badge": "", hidden: !lastNew }, lastNew || "") : null)));
+  const tabs = h("div", { class: "adm-tabs", role: "tablist" }, TABS.map(([k, label]) => h("button", { type: "button", role: "tab", "aria-selected": String(k === tab), onclick: () => { tab = k; render(); } }, label, k === "feedback" ? h("span", { class: "badge", "data-fb-badge": "", hidden: !lastNew }, lastNew || "") : k === "comments" ? h("span", { class: "badge", "data-cm-badge": "", hidden: !cmNew }, cmNew || "") : null)));
   const body = h("div", null, h("p", { class: "small", text: "Yükleniyor…" }));
   root.append(tabs, body);
-  ({ overview, feedback, newsletter, posts, roadmap, faq, media, accounts, settings })[tab](body).catch((e) => { body.textContent = "Bir hata oluştu: " + (e?.message || e); });
+  ({ overview, feedback, comments, newsletter, posts, roadmap, faq, media, accounts, settings })[tab](body).catch((e) => { body.textContent = "Bir hata oluştu: " + (e?.message || e); });
 }
 
 // ---------------- Genel bakış ----------------
-const PAGE_LABELS = { home: "Ana sayfa", games: "Oyunlarımız", mendery: "Oyun sayfası", demo: "Demo", roadmap: "Yol haritası", news: "Duyurular", devlogs: "Günlükler", press: "Basın kiti", support: "Destek", feedback: "Geri bildirim", about: "Hakkımızda", privacy: "Gizlilik", unsubscribe: "Bülten çıkışı", newsletter: "Bülten" };
+const PAGE_LABELS = { home: "Ana sayfa", games: "Oyunlarımız", mendery: "Oyun sayfası", demo: "Demo", roadmap: "Yol haritası", news: "Duyurular", devlogs: "Günlükler", press: "Basın kiti", support: "Destek", feedback: "Geri bildirim", about: "Hakkımızda", privacy: "Gizlilik", comments: "Yorumlar", terms: "Demo koşulları", unsubscribe: "Bülten çıkışı", newsletter: "Bülten" };
 const SRC_LABELS = { direct: "Doğrudan", search: "Arama motoru", social: "Sosyal medya", other: "Diğer siteler" };
 const CLICK_LABELS = { youtube: "YouTube", instagram: "Instagram", discord: "Discord", steam: "Steam", itch: "itch.io", email: "E-posta bağlantısı" };
-const DL_LABELS = { demo: "Demo", "logo-main": "Ana logo", "logo-icon": "Simge", "logo-wordmark": "Yazı logosu" };
-const EV_LABELS = { newsletter_signup: "Bülten kaydı", feedback_sent: "Geri bildirim gönderildi", trailer_play: "Fragman oynatma", signup: "Yeni hesap (kayıt formu)", beta_join: "Beta testçisi olan" };
+const DL_LABELS = { demo: "Demo", "logo-main": "Ana logo", "logo-icon": "Simge", "logo-wordmark": "Yazı logosu", "press-zip": "Basın kiti (ZIP)", "art-key": "Ana görsel", "art-gif": "Kısa GIF" };
+const EV_LABELS = { newsletter_signup: "Bülten kaydı", feedback_sent: "Geri bildirim gönderildi", trailer_play: "Fragman oynatma", signup: "Yeni hesap (kayıt formu)", beta_join: "Beta testçisi olan", comment_sent: "Yorum gönderildi" };
 
 async function overview(body) {
   const from = istDay(rangeDays - 1);
@@ -143,6 +146,42 @@ async function feedback(body) {
       h("button", { class: "btn alt sm", type: "button", onclick: () => csv("geri-bildirimler.csv", [["Tarih", "Kategori", "Durum", "Mesaj", "Bilgisayar", "E-posta", "Not"], ...data.map((f) => [fmt(f.created_at), FB_CAT[f.category], FB_STATUS[f.status], f.message, f.pc_specs, f.contact_email, f.admin_note])]) }, "CSV indir")),
     h("p", { class: "small", text: "Yeni bildirimler panel açıkken her dakika kontrol edilir; gelince bildirim çıkar ve menüde sayı görünür." }),
     data.length ? h("div", null, items) : h("p", { class: "small", text: "Bu filtrede bildirim yok." }));
+}
+
+// ---------------- Yorumlar ----------------
+const CM_CAT = { bug: "Hata", suggestion: "Öneri", question: "Soru" }, CM_ST = { new: "Yeni", read: "Okundu", planned: "Planlandı", resolved: "Çözüldü" };
+const CM_VIS = { published: "Yayında", pending: "Onay bekliyor", hidden: "Gizli", rejected: "Reddedildi" };
+const CM_WHY = { link: "bağlantı var", email: "e-posta adresi var", phone: "telefon numarası olabilir", spam: "tekrarlanan harfler", caps: "hepsi büyük harf", word: "engelli sözcük", name: "yazanın adı süzgece takıldı" };
+let cmFilter = "all";
+async function comments(body) {
+  const { data, error } = await ctx.db.rpc("admin_list_comments");
+  if (error) { body.replaceChildren(h("p", { class: "note", text: "Yorum tablosu henüz kurulmadı. supabase/2026-12-25-comments.sql uygulanınca bu sekme çalışır." })); return; }
+  const { data: words } = await ctx.db.rpc("admin_get_blocked_words");
+  const save = async (id, patch, msg) => { const { data: r, error: er } = await ctx.db.rpc("admin_update_comment", { p_id: id, ...patch }); if (er || r !== "ok") toast("Kaydedilemedi: " + (er?.message || r)); else { toast(msg); await poll(true); render(); } };
+  const FILTERS = { all: ["Tümü", () => true], pending: ["Onay bekleyen", (c) => c.visibility === "pending"], new: ["Yeni", (c) => c.status === "new"], noreply: ["Yanıtlanmamış", (c) => !c.reply && c.visibility === "published"], bug: ["Hatalar", (c) => c.category === "bug"], suggestion: ["Öneriler", (c) => c.category === "suggestion"], question: ["Sorular", (c) => c.category === "question"], hidden: ["Gizli ya da reddedilen", (c) => c.visibility === "hidden" || c.visibility === "rejected"] };
+  const list = data.filter(FILTERS[cmFilter][1]);
+  const filter = h("select", { style: "width:auto", onchange: (e) => { cmFilter = e.target.value; render(); } }, Object.entries(FILTERS).map(([v, [l, fn]]) => h("option", { value: v, selected: v === cmFilter ? "" : null }, `${l} (${data.filter(fn).length})`)));
+  const btn = (cls, text, fn) => h("button", { class: "btn sm " + cls, type: "button", onclick: fn }, text);
+  const items = list.map((c) => {
+    const reply = h("textarea", { rows: 2, maxlength: 2000, placeholder: "Herkesin göreceği yanıt", value: c.reply || "" });
+    return h("div", { class: "fb-item" + (c.visibility === "pending" ? " new" : "") },
+      h("div", null, h("b", { text: c.author_name + " " }), h("span", { class: "small", text: `${c.email} · ${fmt(c.created_at)} · ${c.lang.toUpperCase()}` })),
+      h("div", null, h("span", { class: "chip" + (c.category === "bug" ? " warn" : ""), text: CM_CAT[c.category] }), h("span", { class: "chip", text: CM_VIS[c.visibility] + (c.visibility === "pending" && c.flag_reason ? ": " + (CM_WHY[c.flag_reason] || c.flag_reason) : "") }), h("span", { class: "chip", text: (c.rating ? c.rating + "/5 puan · " : "") + c.like_count + " beğeni" })),
+      h("div", { class: "msg", text: c.body }),
+      c.visibility === "pending" ? h("div", null, btn("", "Onayla ve yayımla", () => save(c.id, { p_visibility: "published" }, "Yorum yayında.")), btn("danger", "Reddet", () => save(c.id, { p_visibility: "rejected" }, "Yorum reddedildi."))) : null,
+      h("div", { class: "seg", role: "group", "aria-label": "Durum" }, Object.entries(CM_ST).map(([v, l]) => h("button", { type: "button", "aria-pressed": String(v === c.status), onclick: () => v !== c.status && save(c.id, { p_status: v }, "Durum: " + l) }, l))),
+      reply,
+      h("div", null, btn("", c.reply ? "Yanıtı güncelle" : "Yanıtla", () => { const v = reply.value.trim(); if (!v && !c.reply) return toast("Önce yanıtı yaz."); save(c.id, { p_reply: v }, v ? "Yanıt yayında; yazana bildirim gitti." : "Yanıt kaldırıldı."); }),
+        c.visibility === "published" ? btn("alt", "Gizle", () => save(c.id, { p_visibility: "hidden" }, "Yorum gizlendi.")) : c.visibility !== "pending" ? btn("alt", "Yeniden yayımla", () => save(c.id, { p_visibility: "published" }, "Yorum yayında.")) : null,
+        btn("danger", "Sil", async () => { if (!confirm("Bu yorum kalıcı olarak silinsin mi? Gizlemek çoğu zaman yeterlidir.")) return; const { error: er } = await ctx.db.rpc("admin_delete_comment", { p_id: c.id }); if (er) toast(er.message); else { toast("Silindi."); poll(true); render(); } })));
+  });
+  const wbox = h("textarea", { rows: 8, value: words || "" });
+  body.replaceChildren(
+    h("div", { class: "inline", style: "flex-wrap:wrap;margin-bottom:12px" }, filter, h("button", { class: "btn alt sm", type: "button", onclick: () => csv("yorumlar.csv", [["Tarih", "Ad", "Kategori", "Puan", "Beğeni", "Durum", "Görünürlük", "Yorum", "Yanıt"], ...list.map((c) => [fmt(c.created_at), c.author_name, CM_CAT[c.category], c.rating, c.like_count, CM_ST[c.status], CM_VIS[c.visibility], c.body, c.reply])]) }, "CSV indir")),
+    h("p", { class: "small", text: "Temiz yorumlar hemen yayımlanır. Küfür, bağlantı ya da istenmeyen ileti içerebilecekler burada onay bekler." }),
+    items.length ? h("div", null, items) : h("p", { class: "small", text: "Bu filtrede yorum yok." }),
+    h("details", { style: "margin-top:20px" }, h("summary", { text: "Engelli sözcükler" }), h("p", { class: "small", text: "Her satıra bir sözcük. Sonuna * koyarsan o harflerle başlayan bütün sözcükler süzülür." }), wbox,
+      h("button", { class: "btn sm", type: "button", onclick: async () => { const { data: n, error: er } = await ctx.db.rpc("admin_set_blocked_words", { p_words: wbox.value }); if (er) toast(er.message); else { toast(n + " sözcük kaydedildi."); render(); } } }, "Kaydet")));
 }
 
 // ---------------- Bülten ----------------
@@ -299,7 +338,6 @@ const SETTINGS = [
   ["game_name", "Oyunun adı", "Örn. Mendery", "Sitedeki bütün oyun adı geçişleri buradan değişir. Boş bırakılırsa sitedeki varsayılan ad kalır."],
   ["steam_url", "Steam mağaza sayfası", "https://store.steampowered.com/app/…", "Steam sayfan açılınca adresini yaz; “Steam'de istek listesine ekle” düğmeleri o zaman sitede görünür. Boşken gizli."],
   ["itch_url", "itch.io sayfası", "https://yilmazstudio.itch.io/…", "Girilince itch.io düğmeleri görünür."],
-  ["discord_url", "Discord davet bağlantısı", "https://discord.gg/…", "Girilince Discord bağlantıları görünür."],
   ["demo_url", "Demo indirme bağlantısı", "https://…/Demo.zip", "Girilince demo sayfası “Demoyu indir” düğmesiyle açılır ve indirmeler sayılır."],
   ["demo_version", "Demo sürümü", "0.1.0", ""],
   ["demo_size", "Demo boyutu", "850 MB", ""],

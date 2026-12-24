@@ -1,13 +1,18 @@
 /* Yılmaz Studio: dil, menü, sayfa geçişi, mini oyun. Veritabanı olmadan da çalışır. */
 (function(){
 "use strict";
-var PAGES=["home","games","mendery","demo","roadmap","news","devlogs","press","support","feedback","about","privacy","unsubscribe","account","admin"];
+var PAGES=["home","games","mendery","demo","roadmap","news","devlogs","press","support","feedback","comments","terms","about","privacy","unsubscribe","account","admin"];
 var nv=document.getElementById("nv"),sc=document.getElementById("sc"),bg=document.getElementById("bg");
 var YS=window.YS={page:"home"};
 
-function lang(l,secti){document.documentElement.lang=l;document.querySelectorAll("img[data-alt-tr]").forEach(function(i){i.alt=l==="tr"?i.dataset.altTr:i.dataset.altEn});document.querySelectorAll(".lang [data-l]").forEach(function(b){b.setAttribute("aria-pressed",String(b.dataset.l===l))});var ln=document.getElementById("lang-name");if(ln)ln.textContent=l==="tr"?"Türkçe":"English";if(secti)try{localStorage.setItem("ys_lang",l)}catch(e){}document.dispatchEvent(new CustomEvent("ys:lang",{detail:l}))}
+var TITLES={games:["Oyunlarımız","Games"],mendery:["Mendery","Mendery"],demo:["Demo","Demo"],roadmap:["Yol haritası","Roadmap"],news:["Duyurular","Announcements"],devlogs:["Geliştirme günlükleri","Devlogs"],press:["Basın kiti","Press kit"],support:["SSS ve destek","FAQ & support"],feedback:["Sorun bildir","Report a bug"],comments:["Yorumlar","Comments"],terms:["Demo koşulları","Demo terms"],about:["Hakkımızda","About"],privacy:["Gizlilik politikası","Privacy policy"],account:["Hesabım","My account"]};
+var DESC=["Yılmaz Studio sakin, özenli oyunlar geliştiriyor. İlk oyunumuz Mendery: rahat bir antika temizleme, onarım ve dükkân simülasyonu. Demo: Ocak 2027.","Yılmaz Studio makes calm, careful games. Our first game is Mendery: a cozy antique cleaning, repair and shop sim. Demo: January 2027."];
+function title(){var en=document.documentElement.lang==="en",x=TITLES[YS.page];document.title=(x&&YS.page!=="mendery"?x[en?1:0]:"Mendery")+" | Yılmaz Studio";var m=document.querySelector("meta[name=description]");if(m)m.content=DESC[en?1:0]}
+/* data-aria-*, data-ph-*, data-tr/en: içine etiket konamayan yazılar tek dilde */
+function attrs(l,kok){(kok||document).querySelectorAll("[data-aria-tr]").forEach(function(e){e.setAttribute("aria-label",e.getAttribute("data-aria-"+l))});(kok||document).querySelectorAll("[data-ph-tr]").forEach(function(e){e.placeholder=e.getAttribute("data-ph-"+l)});(kok||document).querySelectorAll("option[data-tr]").forEach(function(e){e.textContent=e.getAttribute("data-"+l)})}
+function lang(l,secti){document.documentElement.lang=l;attrs(l);title();document.querySelectorAll("img[data-alt-tr]").forEach(function(i){i.alt=l==="tr"?i.dataset.altTr:i.dataset.altEn});document.querySelectorAll(".lang [data-l]").forEach(function(b){b.setAttribute("aria-pressed",String(b.dataset.l===l))});var ln=document.getElementById("lang-name");if(ln)ln.textContent=l==="tr"?"Türkçe":"English";if(secti)try{localStorage.setItem("ys_lang",l)}catch(e){}document.dispatchEvent(new CustomEvent("ys:lang",{detail:l}))}
 /* Oyundan kareler: oyun sayfası ve basın kiti aynı listeyi kullanır */
-var SHOTS=[["dukkan-disaridan","Akşam sokağında dükkân","The shop on an evening street"],["dukkan-ici","Atölyenin içi","Inside the workshop"],["tezgah","Tezgâhta bir müşteri","A customer at the counter"],["kalan-kir","Kalan kiri gösteren temizlik","Cleaning, with the remaining dirt marked"],["once-sonra","Önce ve sonra fotoğrafı","The before and after photo"],["yukseltmeler","Dükkân defterinde yükseltmeler","Upgrades in the shop ledger"]];
+var SHOTS=[["dukkan-disaridan","Akşam sokağında dükkân","The shop on an evening street"],["dukkan-ici","Dükkânın içi","Inside the shop"],["tezgah","Tezgâhta bir müşteri","A customer at the counter"],["kalan-kir","Kalan kiri gösteren temizlik","Cleaning, with the remaining dirt marked"],["once-sonra","Önce ve sonra fotoğrafı","The before and after photo"],["yukseltmeler","Dükkân defterinde yükseltmeler","Upgrades in the shop ledger"]];
 document.querySelectorAll("[data-shots]").forEach(function(box){SHOTS.forEach(function(s){var src="assets/mendery-"+s[0]+".webp",f=document.createElement("figure"),b=document.createElement("button"),i=new Image(),c=document.createElement("figcaption");
 b.type="button";b.dataset.zoom="";i.src=src;i.width=1600;i.height=900;i.loading="lazy";i.dataset.altTr=s[1];i.dataset.altEn=s[2];b.appendChild(i);
 [["tr",s[1]],["en",s[2]]].forEach(function(x){var e=document.createElement("span");e.lang=x[0];e.textContent=x[1];c.appendChild(e)});f.append(b,c);
@@ -25,12 +30,14 @@ YS.params=function(){var raw=(location.hash||"").slice(1),o={};raw.split("&").sl
 function route(){var raw=(location.hash||"#home").slice(1);
 var h=raw.indexOf("access_token=")>=0||raw.indexOf("type=signup")>=0||raw.indexOf("type=recovery")>=0?"account":raw.split("&")[0];
 if(h==="play"){location.replace("#home");return}
-if(["game","game-dust-relic","game-relic-restorer","game-antique-restoration"].indexOf(h)>=0){location.replace("#mendery");return}
+/* oyunun eski sayfa adresleri */
+if(/^game(-|$)/.test(h)){location.replace("#mendery");return}
+if(h==="cookies")h="privacy";
 if(PAGES.indexOf(h)<0)h="home";
 var changed=h!==YS.page||!YS.routed;YS.page=h;YS.routed=true;
 document.querySelectorAll(".page").forEach(function(p){p.classList.toggle("on",p.id==="p-"+h)});
 document.querySelectorAll("nav a,.topnav a").forEach(function(a){a.classList.toggle("on",a.getAttribute("href")==="#"+h)});
-menu(false);if(changed)window.scrollTo(0,0);
+menu(false);title();if(changed)window.scrollTo(0,0);
 document.dispatchEvent(new CustomEvent("ys:route",{detail:h}));}
 addEventListener("hashchange",route);
 
@@ -41,6 +48,20 @@ YS.toast=function(msg){var d=document.createElement("div");d.className="toast";d
 /* Bülten formlarını şablondan kopyala */
 var tpl=document.getElementById("nl-tpl");
 document.querySelectorAll("[data-nl]").forEach(function(box){box.appendChild(tpl.content.cloneNode(true))});
+attrs(document.documentElement.lang);
+document.addEventListener("click",function(e){var a=e.target.closest&&e.target.closest("[data-to-nl]");if(!a)return;e.preventDefault();var n=document.getElementById("demo-nl");n.scrollIntoView({block:"center"});var i=n.querySelector("input[type=email]");if(i)i.focus({preventScroll:true})});
+
+/* Yükleme ekranı: app.js hazır olunca YS.ready() çağırır; veritabanı gecikirse en geç 2,5 saniyede kalkar */
+YS.ready=function(){var y=document.getElementById("yl");if(!y||y.dataset.git)return;y.dataset.git="1";y.classList.add("git");setTimeout(function(){y.remove()},500)};
+setTimeout(YS.ready,2500);
+
+/* Çerez bilgisi: onay gerektiren çerez yok, yalnız bilgi verilir */
+(function(){var c=document.getElementById("cerez"),ok=false;try{ok=localStorage.getItem("ys_cerez")==="1"}catch(e){}if(!c||ok)return;c.hidden=false;document.getElementById("cerez-ok").onclick=function(){c.hidden=true;try{localStorage.setItem("ys_cerez","1")}catch(e){}}})();
+
+/* Giriş yapınca geri dönülecek sayfa (bir saat geçerli) */
+YS.next=function(p){try{localStorage.setItem("ys_next",p+"|"+Date.now())}catch(e){}location.hash="#account"};
+YS.takeNext=function(){try{var v=(localStorage.getItem("ys_next")||"").split("|");localStorage.removeItem("ys_next");if(PAGES.indexOf(v[0])>=0&&Date.now()-v[1]<36e5)return v[0]}catch(e){}return null};
+document.addEventListener("click",function(e){var a=e.target.closest&&e.target.closest("[data-return]");if(a){e.preventDefault();YS.next(a.dataset.return)}});
 
 /* Önce/sonra kaydırıcısı: görsel adresleri gelince kurulur */
 YS.beforeAfter=function(beforeUrl,afterUrl){

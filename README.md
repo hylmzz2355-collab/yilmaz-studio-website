@@ -18,6 +18,7 @@
 
 19 Aralık 2026 (2) güncellemesi: bülten kaydı (açık onaylı), demo sayfası, tarayıcıda mini temizlik oyunu (#play), yol haritası (#roadmap), galeri, önce/sonra kaydırıcısı, fragman, Steam/itch.io/Discord yerleri (adres girilince görünür) ve yönetim paneli (#admin). Kod: `assets/site.js` (dil, menü, mini oyun), `assets/app.js` (Supabase), `assets/admin.js` (panel). Veritabanı: `supabase/2026-12-19-features-admin.sql`. Ziyaret sayımı çerezsizdir, yalnızca günlük toplam tutar.
 
+25 Aralık 2026 güncellemesi: yeni tasarım (Atölye renkleri), yükleme ekranı, tek dil gösterimi (`?lang=tr` / `?lang=en`), yorumlar sayfası (#comments, `assets/yorum.js`), taslak yol haritası (`assets/app.js` içinde `RM_DEFAULT`), basın kiti (`assets/basin/`), demo koşulları (#terms), çerez notu. Yorumların veritabanı: `supabase/2026-12-25-comments.sql` (elle uygulanır; uygulanana kadar sayfa "çok yakında" yazar). Önizlemede `?ornek=1` örnek yorumları gösterir, asıl sitede çalışmaz.
 Eski notlar (bir kısmı artık tamam):
 - Giriş, hesap, admin/editör rolleri, 2 aşamalı doğrulama
 - Admin paneli, duyuru/günlük, sürüm geçmişi, medya yükleme

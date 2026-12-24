@@ -1,6 +1,7 @@
 // Yılmaz Studio: Supabase'e bağlanan parçalar (sayaç, bülten, içerik, geri bildirim, giriş).
 import { createClient } from "https://esm.sh/@supabase/supabase-js@2";
 const db = createClient("https://rfvlbfiufpsupmwiwprp.supabase.co", "sb_publishable_-9qaEhJuCiDotvczaGrTjQ_iGYKf-3m");
+import * as yorum from "./yorum.js?v=12";
 const YS = window.YS; YS.db = db;
 const $ = (id) => document.getElementById(id);
 const t = (tr, en) => YS.t(tr, en);
@@ -42,20 +43,25 @@ let settings = {};
 async function loadSettings() {
   const { data } = await db.from("site_settings").select("key,value");
   settings = Object.fromEntries((data || []).map((r) => [r.key, r.value]));
+  // Demo sayfasında tek durum: bağlantı girildiyse indirme, yoksa "haber al"
+  const demoReady = isHttps(settings.demo_url);
+  if (demoReady && !$("demo-ready")) $("demo-soon").after($("demo-ready-tpl").content.cloneNode(true));
+  if (!demoReady) $("demo-ready")?.remove();
+  $("demo-soon").hidden = demoReady;
+  document.querySelectorAll("[data-demo-chip]").forEach((c) => { if (demoReady) c.textContent = t("Demo çıktı", "Demo out now"); });
+  document.querySelectorAll("[data-demo-btn]").forEach((c) => { if (demoReady) c.textContent = t("Demoyu indir", "Download the demo"); });
   document.querySelectorAll("a[data-setting]").forEach((a) => {
     const v = settings[a.dataset.setting];
     if (isHttps(v)) { a.href = v; a.hidden = false; } else { a.removeAttribute("href"); a.hidden = true; }
   });
-  document.querySelectorAll("[data-setting-wrap]").forEach((w) => { w.hidden = !isHttps(settings[w.dataset.settingWrap]); });
-  document.querySelectorAll("[data-text]").forEach((s) => { s.textContent = settings[s.dataset.text] || "-"; });
+  document.querySelectorAll("[data-text]").forEach((s) => { s.textContent = settings[s.dataset.text] || ""; });
+  document.querySelectorAll("[data-if]").forEach((s) => { s.hidden = !settings[s.dataset.if]; });
   // Mağaza düğmeleri
   document.querySelectorAll("[data-stores]").forEach((box) => {
     box.textContent = "";
     if (isHttps(settings.steam_url)) { const a = el("a", "btn steam", t("Steam'de istek listesine ekle", "Wishlist on Steam")); a.href = settings.steam_url; a.target = "_blank"; a.rel = "noopener"; a.dataset.track = "steam"; box.append(a); } else { const s = el("span", "btn steam off", t("Steam sayfası yakında", "Steam wishlist coming soon")); s.setAttribute("aria-disabled", "true"); box.append(s); }
     if (isHttps(settings.itch_url)) { const a = el("a", "btn itch", t("itch.io'da gör", "View on itch.io")); a.href = settings.itch_url; a.target = "_blank"; a.rel = "noopener"; a.dataset.track = "itch"; box.append(a); }
   });
-  const demoReady = isHttps(settings.demo_url);
-  $("demo-ready").hidden = !demoReady; $("demo-soon").hidden = demoReady;
   // Fragman (YouTube çerezsiz oynatıcı)
   const tb = $("trailer-box");
   if (settings.trailer_youtube && /^[A-Za-z0-9_-]{11}$/.test(settings.trailer_youtube)) {
@@ -119,11 +125,20 @@ async function loadPosts(kind, target) {
 }
 
 // ---------- Yol haritası ----------
+// Panelde yayımlanmış madde yoksa bu taslak görünür. Tarihler hedeftir.
+const RM_DEFAULT = [
+  { status: "done", when_tr: "2026", when_en: "2026", title_tr: "Dükkânın temelleri", title_en: "The foundations of the shop", body_tr: "Temizlik, onarım, müşteriler, sokak, Türkçe ve İngilizce seslendirme.", body_en: "Cleaning, repairs, customers, the street, and voices in Turkish and English." },
+  { status: "in_progress", when_tr: "Ocak 2027", when_en: "January 2027", title_tr: "Demo", title_en: "Demo", body_tr: "İlk 10 seviye, yaklaşık 2 saat. Bu sitede ve itch.io'da ücretsiz.", body_en: "The first 10 levels, about 2 hours. Free on this site and on itch.io." },
+  { status: "planned", when_tr: "Şubat 2027", when_en: "February 2027", title_tr: "Demo güncellemesi", title_en: "Demo update", body_tr: "Yorumlarda yazılan sorunların düzeltmeleri ve seçilen öneriler.", body_en: "Fixes for problems reported in the comments, and selected suggestions." },
+  { status: "planned", when_tr: "İlkbahar 2027", when_en: "Spring 2027", title_tr: "Yeni seviyeler ve Steam sayfası", title_en: "New levels and the Steam page", body_tr: "11–20. seviyeler: yeni eşyalar, yeni müşteriler ve hikâyenin devamı. Steam'de istek listesi açılır.", body_en: "Levels 11–20: new items, new customers and more of the story. Wishlisting opens on Steam." },
+  { status: "planned", when_tr: "Yaz 2027", when_en: "Summer 2027", title_tr: "Hikâyenin sonu ve beta", title_en: "The end of the story and beta", body_tr: "21–30. seviyeler ve beta testçileriyle deneme.", body_en: "Levels 21–30 and testing with beta testers." },
+  { status: "planned", when_tr: "Sonbahar 2027", when_en: "Autumn 2027", title_tr: "Tam sürüm", title_en: "Full version", body_tr: "30 seviyenin tamamı Steam'de.", body_en: "All 30 levels on Steam." },
+];
 async function loadRoadmap() {
   const box = $("roadmap-list"); if (!box) return;
-  const { data, error } = await db.from("roadmap_items").select("title_tr,title_en,body_tr,body_en,when_tr,when_en,status,sort").eq("published", true).order("sort").order("created_at");
+  let { data, error } = await db.from("roadmap_items").select("title_tr,title_en,body_tr,body_en,when_tr,when_en,status,sort").eq("published", true).order("sort").order("created_at");
   box.textContent = "";
-  if (error || !data?.length) { box.append(el("li", null, t("Yol haritası yakında burada olacak.", "The roadmap will be here soon."))); return; }
+  if (error || !data?.length) data = RM_DEFAULT;
   const label = { planned: t("Planlandı", "Planned"), in_progress: t("Üzerinde çalışıyoruz", "In progress"), done: t("Tamamlandı", "Done") };
   data.forEach((r) => {
     const li = el("li", r.status);
@@ -142,6 +157,7 @@ function setupCountdown() {
   clearInterval(cdTimer);
   const on = settings.countdown_on === "1" && /^\d{4}-\d{2}-\d{2}$/.test(settings.demo_date || "") && !isHttps(settings.demo_url);
   const target = on ? new Date(settings.demo_date + "T00:00:00+03:00").getTime() : 0;
+  if (on && !document.querySelector("[data-countdown]")) $("cd-place").append($("cd-tpl").content.cloneNode(true));
   const boxes = document.querySelectorAll("[data-countdown]"), line = document.querySelector("[data-countdown-line]");
   const tick = () => {
     const left = target - Date.now();
@@ -182,6 +198,8 @@ function loadForPage(page) {
   if ((page === "mendery" || page === "press") && !loaded.gallery) { loaded.gallery = true; loadGallery(); }
   if (page === "unsubscribe") unsubscribe();
   if (page === "admin") openAdmin();
+  if (page === "comments") yorum.show();
+  if (page === "account") yorum.account();
 }
 document.addEventListener("ys:lang", () => loadForPage(YS.page));
 
@@ -208,15 +226,18 @@ async function unsubscribe() {
   st.textContent = error ? t("Şu an işlem yapılamadı; lütfen daha sonra tekrar dene.", "Something went wrong; please try again later.") : data ? t("Bülten aboneliğin iptal edildi. Artık e-posta göndermeyeceğiz.", "You have been unsubscribed. We won't email you again.") : t("Bu adres zaten abonelikten çıkmış.", "This address is already unsubscribed.");
 }
 
-// ---------- Geri bildirim ----------
+// ---------- Geri bildirim (giriş gerekir) ----------
+let signedIn = false, fbSent = false;
+function feedbackView() { $("fb-need").hidden = signedIn; $("fb-done").hidden = !signedIn || !fbSent; $("feedback-form").hidden = !signedIn || fbSent; }
+$("fb-again")?.addEventListener("click", () => { fbSent = false; feedbackView(); $("fb-message").focus(); });
 $("feedback-form")?.addEventListener("submit", async (e) => {
   e.preventDefault();
   const b = e.submitter || e.target.querySelector("button"); const st = $("feedback-status");
   if ($("fb-website").value) { st.textContent = t("Geri bildirimin gönderildi. Teşekkürler.", "Your feedback was sent. Thank you."); return; }
   b.disabled = true;
   const { error } = await db.from("feedback").insert({ category: $("fb-category").value, message: $("fb-message").value.trim(), pc_specs: $("fb-specs").value.trim() || null, contact_email: $("fb-email").value.trim() || null });
-  st.textContent = error ? t("Gönderilemedi; lütfen tekrar dene.", "Could not send; please try again.") : t("Geri bildirimin gönderildi. Teşekkürler.", "Your feedback was sent. Thank you.");
-  if (!error) { e.target.reset(); track("event", "feedback_sent"); }
+  st.textContent = error ? t("Gönderilemedi. Yazdıkların duruyor; lütfen tekrar dene ya da destek@yilmazstudio.com adresine yaz.", "Could not send. Your text is still here; please try again or email destek@yilmazstudio.com.") : "";
+  if (!error) { e.target.reset(); track("event", "feedback_sent"); fbSent = true; feedbackView(); $("fb-done").scrollIntoView({ block: "center" }); }
   b.disabled = false;
 });
 
@@ -264,7 +285,7 @@ $("auth-form")?.addEventListener("submit", async (e) => {
     btn.disabled = false;
     if (error) return say("auth-status", authErr(error));
     say("auth-status", "");
-    if (await role() === "admin" && YS.page === "account") location.hash = "#admin";
+    if (await role() === "admin" && YS.page === "account" && !localStorage.getItem("ys_next")) location.hash = "#admin";
   }
 });
 $("google-btn")?.addEventListener("click", async () => {
@@ -335,8 +356,8 @@ $("nl-toggle")?.addEventListener("change", async (e) => {
   say("nl-status", on ? t("Bülten aboneliğin açık.", "You're subscribed.") : t("Bülten aboneliğin kapatıldı.", "You're unsubscribed."));
 });
 $("delete-account")?.addEventListener("click", async () => {
-  const v = $("delete-confirm").value.trim().toUpperCase();
-  if (v !== "SİL" && v !== "SIL" && v !== "DELETE") return say("delete-status", t("Onaylamak için kutuya SİL yaz.", "Type DELETE in the box to confirm."));
+  const v = $("delete-confirm").value.trim(), en = document.documentElement.lang === "en";
+  if (en ? v.toUpperCase() !== "DELETE" : !["SİL", "SIL"].includes(v.toLocaleUpperCase("tr"))) return say("delete-status", t("Onaylamak için kutuya SİL yaz.", "Type DELETE in the box to confirm."));
   $("delete-account").disabled = true;
   const { data, error } = await db.rpc("delete_my_account");
   if (error || data !== "ok") { $("delete-account").disabled = false; return say("delete-status", data === "staff" ? t("Yönetici hesabı buradan silinemez.", "Staff accounts can't be deleted here.") : t("Hesap silinemedi; lütfen tekrar dene ya da destek@yilmazstudio.com adresine yaz.", "Could not delete the account; try again or email destek@yilmazstudio.com.")); }
@@ -353,17 +374,28 @@ async function refreshAuth() {
   $("fb-account-hint").hidden = !user;
   const r = user ? await role() : null;
   const isAdmin = r === "admin";
-  $("admin-entry").hidden = !isAdmin; $("admin-nav").hidden = !isAdmin;
+  // Yönetim bağlantıları sayfanın kendisinde yok; yalnız yönetici girince eklenir
+  $("admin-nav")?.remove(); $("admin-entry").textContent = "";
+  if (isAdmin) {
+    const n = el("a", null, "Yönetim paneli "); n.id = "admin-nav"; n.href = "#admin"; const bd = el("span", "badge"); bd.id = "admin-nav-badge"; bd.hidden = true; n.append(bd); $("nv").append(n);
+    const g = el("a", "btn", "Yönetim paneline git"); g.href = "#admin"; $("admin-entry").append(g);
+  }
+  signedIn = !!user; feedbackView();
+  await yorum.setUser(user); yorum.account();
   YS.isAdmin = isAdmin;
   if (user && !recoveryMode) loadAccount(user);
   if (isAdmin) badge();
+  const next = user && !recoveryMode ? YS.takeNext() : null;
+  if (next) { YS.authRedirected = true; location.hash = "#" + next; }
   if (user && cameFromAuth && !YS.authRedirected) { YS.authRedirected = true; if (YS.page !== "account") location.hash = "#account"; }
   if (YS.page === "admin") openAdmin();
 }
 db.auth.onAuthStateChange((event) => { if (event === "PASSWORD_RECOVERY") { recoveryMode = true; location.hash = "#account"; } setTimeout(refreshAuth, 0); });
 async function badge() {
   const { count } = await db.from("feedback").select("id", { count: "exact", head: true }).eq("status", "new");
-  const b = $("admin-nav-badge"); if (b) { b.textContent = count || ""; b.hidden = !count; }
+  const { data: cc } = await db.rpc("admin_comment_counts");   // yorum tablosu kurulmadıysa boş döner
+  const n = (count || 0) + (cc?.[0] ? cc[0].pending + cc[0].fresh : 0);
+  const b = $("admin-nav-badge"); if (b) { b.textContent = n || ""; b.hidden = !n; }
 }
 YS.badge = badge;
 
@@ -374,11 +406,13 @@ async function openAdmin() {
   if (!user) { stEl.textContent = "Yönetim paneli için giriş yapmalısın."; $("admin-root").textContent = ""; const a = el("a", "btn", "Giriş yap"); a.href = "#account"; $("admin-root").append(a); return; }
   if (await role() !== "admin") { stEl.textContent = "Bu hesabın yönetim paneline erişim yetkisi yok."; $("admin-root").textContent = ""; return; }
   stEl.textContent = "Oturum: " + user.email;
-  if (!adminMod) adminMod = await import("./admin.js?v=10");
+  if (!adminMod) adminMod = await import("./admin.js?v=12");
   adminMod.mount($("admin-root"), { db, YS, mediaUrl, user, refreshSite: () => { loadSettings(); loadFaq(); loaded.gallery = false; } });
 }
 
-loadSettings();
-loadFaq();
-loadPosts("announcement", "latest-announcements");
+// Yayımlanmış günlük varsa menüdeki "çok yakında" kalkar
+db.from("posts").select("id", { count: "exact", head: true }).eq("kind", "devlog").eq("published", true).then(({ count }) => { document.querySelectorAll("[data-soon=devlog]").forEach((e) => { e.hidden = !!count; }); });
+
+yorum.init({ db, YS, t, el });
+Promise.allSettled([loadSettings(), loadFaq(), loadPosts("announcement", "latest-announcements"), document.fonts?.ready]).then(YS.ready);
 onRoute(YS.page);
