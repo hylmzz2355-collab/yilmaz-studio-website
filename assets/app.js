@@ -82,9 +82,9 @@ async function loadGallery() {
       if (id === "press-gallery") { const a = el("a", "dl", t("Tam boy indir", "Download full size")); a.href = img.src; a.target = "_blank"; a.rel = "noopener"; fig.append(a); }
       box.append(fig);
     });
-    if (sec) $(sec).hidden = !list.length;
+    box.hidden = !list.length;
   });
-  if (list.length) $("press-art-note").hidden = true;
+  $("press-art-note").hidden = true;
 }
 
 // ---------- Duyurular ve günlükler ----------

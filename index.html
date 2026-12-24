@@ -20,151 +20,28 @@
 <meta name="twitter:title" content="Mendery | Yılmaz Studio">
 <meta name="twitter:description" content="Rahat bir antika temizleme, onarım ve dükkân simülasyonu. Demo yakında.">
 <meta name="twitter:image" content="https://yilmazstudio.com/assets/og-mendery.png">
-<meta name="theme-color" content="#1b1c1e">
+<meta name="theme-color" content="#F4ECDD">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <link rel="icon" href="assets/logo-icon.png">
 <link rel="apple-touch-icon" href="assets/logo-icon.png">
-<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,700&family=Manrope:wght@400;600;800&display=swap" rel="stylesheet">
-<style>
-:root{--bg:#1b1c1e;--sf:#242629;--sf2:#2c2e32;--ink:#eee8dc;--mut:#a8a195;--ln:#35373b;--ac:#d9963f;--ac2:#f0b260;--on-ac:#1b1c1e;color-scheme:dark;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
-:root[data-theme=light]{--bg:#f6f2ea;--sf:#fff;--sf2:#f0ebe1;--ink:#1d1d1f;--mut:#5f5a52;--ln:#ddd5c6;--ac:#b06a1c;--ac2:#8a4f10;--on-ac:#fff;color-scheme:light}
-html{scroll-padding-top:env(safe-area-inset-top,0px);height:100%}
-*{box-sizing:border-box}
-[hidden]{display:none!important}
-body{margin:0;background:var(--bg);color:var(--ink);font:400 16px/1.65 Manrope,system-ui,sans-serif;min-height:100%}
-html[lang=tr] [lang=en],html[lang=en] [lang=tr]{display:none!important}
-h1,h2,h3{font-family:Fraunces,Georgia,serif;line-height:1.15;margin:0 0 .5em}
-h1{font-size:clamp(2.2rem,6vw,4rem)}h2{font-size:clamp(1.5rem,3.5vw,2.2rem)}h3{font-size:1.2rem}
-a{color:var(--ac2)}
-header{position:sticky;top:env(safe-area-inset-top,0px);z-index:20;display:flex;align-items:center;gap:14px;padding:10px 20px;background:color-mix(in srgb,var(--bg) 88%,transparent);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);border-bottom:1px solid var(--ln)}
-body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);background:var(--bg);z-index:30}
-.burger{width:44px;height:44px;border:1px solid var(--ln);background:var(--sf);border-radius:10px;cursor:pointer;display:grid;place-content:center;gap:5px}
-.burger i{display:block;width:20px;height:2px;background:var(--ink)}
-.brand{background:#f3eee4;border-radius:8px;padding:4px 10px;display:flex}.brand img{height:30px;width:auto;display:block}
-.sp{flex:1}
-.lang{position:relative}
-.lang-btn{display:flex;align-items:center;gap:6px;border:1px solid var(--ln);border-radius:999px;background:var(--sf);color:var(--ink);font:700 .85rem Manrope,sans-serif;padding:8px 14px;cursor:pointer}
-.lang-btn:hover{border-color:var(--ac)}.lang-btn .car{font-size:.7rem;opacity:.7}
-.lang-menu{position:absolute;right:0;top:calc(100% + 6px);min-width:150px;background:var(--sf);border:1px solid var(--ln);border-radius:12px;padding:6px;box-shadow:0 14px 34px #0007;z-index:50}
-.lang-menu button{display:block;width:100%;text-align:left;border:0;background:none;color:var(--ink);font:600 .9rem Manrope,sans-serif;padding:9px 12px;border-radius:8px;cursor:pointer}
-.lang-menu button:hover{background:var(--sf2)}.lang-menu button[aria-pressed=true]{color:var(--ac2)}.lang-menu button[aria-pressed=true]::after{content:" \2713"}
-nav{position:fixed;top:0;left:0;bottom:0;width:min(320px,86vw);background:var(--sf);border-right:1px solid var(--ln);z-index:40;padding:calc(20px + env(safe-area-inset-top,0px)) 16px 20px;transform:translateX(-102%);transition:transform .25s;overflow:auto}
-nav.open{transform:none}
-nav a{display:block;padding:12px 14px;border-radius:10px;text-decoration:none;color:var(--ink);font-weight:600}
-nav a:hover,nav a.on{background:var(--bg);color:var(--ac2)}
-.scrim{position:fixed;inset:0;background:#0006;z-index:35;display:none}.scrim.show{display:block}
-main{max-width:1040px;margin:0 auto;padding:40px 20px 72px}
-.page{display:none;animation:in .35s ease}.page.on{display:block}
-@keyframes in{from{opacity:0;transform:translateY(8px)}}
-@media(prefers-reduced-motion:reduce){.page,nav{animation:none;transition:none}}
-.lead{color:var(--mut);font-size:1.15rem;max-width:60ch}
-.grid{display:grid;gap:18px;grid-template-columns:repeat(auto-fit,minmax(260px,1fr))}
-.card{background:var(--sf);border:1px solid var(--ln);border-radius:16px;padding:22px}
-.ph{aspect-ratio:16/9;border-radius:12px;background:repeating-linear-gradient(135deg,var(--bg) 0 14px,var(--ln) 14px 15px);display:grid;place-items:center;color:var(--mut);font-size:.85rem;text-align:center;padding:10px}
-.cover{background:radial-gradient(120% 90% at 70% 20%,#d9963f55,transparent 60%),linear-gradient(160deg,#2a2b2e,#4a3622);border:1px solid var(--ln);color:#f3eadb;font-family:Fraunces,serif;font-size:1.6rem;border-radius:12px;aspect-ratio:16/9;display:grid;place-items:center;text-align:center;padding:12px}
-.chip{display:inline-block;font:800 .72rem Manrope,sans-serif;letter-spacing:.04em;text-transform:uppercase;padding:4px 10px;border-radius:999px;border:1px solid var(--ln);color:var(--mut);margin:0 6px 6px 0}
-.chip.warn{border-color:var(--ac);color:var(--ac2)}
-.btn{display:inline-block;padding:12px 20px;border-radius:999px;border:0;background:var(--ac);color:var(--on-ac);transition:background .15s,transform .15s;font:800 .9rem Manrope,sans-serif;text-decoration:none;cursor:pointer;margin:0 8px 8px 0}
-.btn:hover{background:var(--ac2)}.btn:active{transform:translateY(1px)}
-.btn.alt{background:none;border:1px solid var(--ln);color:var(--ink)}.btn.alt:hover{border-color:var(--ac);color:var(--ac2);background:none}
-.btn[disabled],.btn.off{opacity:.5;cursor:not-allowed}
-.note{border-left:4px solid var(--ac);background:var(--sf);padding:14px 18px;border-radius:0 12px 12px 0;margin:20px 0;color:var(--mut)}
-.hero{display:grid;gap:30px;grid-template-columns:1.2fr 1fr;align-items:center;margin-bottom:56px}
-@media(max-width:760px){.hero{grid-template-columns:1fr}}
-.logobox{background:#f3eee4;border-radius:16px;padding:16px;display:grid;place-items:center}.logobox img{max-width:100%;height:auto;display:block}
-.row{display:flex;gap:10px;flex-wrap:wrap}
-label{display:block;font-weight:600;margin:14px 0 6px}
-input,select,textarea{width:100%;padding:12px;border:1px solid var(--ln);border-radius:10px;background:var(--bg);color:var(--ink);font:inherit}
-section.s{margin-top:44px}
-details{border-bottom:1px solid var(--ln);padding:12px 0}summary{cursor:pointer;font-weight:600}
-footer{border-top:1px solid var(--ln);padding:28px 20px;text-align:center;color:var(--mut);font-size:.9rem}
-footer .logobox{display:inline-grid;padding:8px 14px;margin-bottom:12px;border-radius:10px}footer .logobox img{height:26px;width:auto}
-footer p{margin:6px 0}
-.brand img.wm{height:26px;width:auto}
-.topnav{display:none;gap:4px;align-items:center;margin-left:10px}
-.topnav a{padding:8px 12px;border-radius:999px;text-decoration:none;color:var(--ink);font-weight:600;font-size:.92rem;white-space:nowrap}
-.topnav a:hover,.topnav a.on{background:var(--sf);color:var(--ac2)}
-@media(min-width:1000px){.topnav{display:flex}.burger{display:none}}
-.cover.big{aspect-ratio:4/3;font-size:clamp(2rem,4vw,2.8rem);box-shadow:0 24px 60px #0008}
-.cover small{display:block;font:600 1rem Manrope,sans-serif;opacity:.9;margin-top:6px}
-.eyebrow{font:800 .75rem Manrope,sans-serif;letter-spacing:.12em;text-transform:uppercase;color:var(--ac2);margin:0 0 10px}
-.feat h3{margin-top:4px}.feat p{color:var(--mut);margin:0}
-.feat .n{font:700 1.6rem Fraunces,serif;color:var(--ac)}
-.fnav{display:flex;flex-wrap:wrap;justify-content:center;gap:4px 16px;margin:10px 0}
-.fnav a{color:var(--mut);text-decoration:none}.fnav a:hover{color:var(--ac2)}
-.facts{list-style:none;padding:0;margin:0}.facts li{padding:8px 0;border-bottom:1px solid var(--ln)}.facts b{display:inline-block;min-width:9em}
-.dl{display:block;margin-top:10px;font-weight:600}
-@media(min-width:1000px){.burger{display:grid}}
-.topnav a.cta{background:var(--ac);color:#fff}.topnav a.cta:hover{background:var(--ac2);color:#fff}
-.stores{display:flex;flex-wrap:wrap;gap:8px;margin:14px 0}
-.btn.steam{background:#1b2838;color:#fff;border:1px solid #3d5a78}.btn.steam:hover{background:#2a475e}.btn.steam.off{opacity:.75;cursor:default}.btn.itch{background:#fa5c5c;color:#fff}.btn.discord{background:#5865f2;color:#fff}
-.nl{background:var(--sf);border:1px solid var(--ln);border-radius:16px;padding:22px;margin-top:20px}
-.nl form{display:flex;flex-wrap:wrap;gap:10px;align-items:flex-start}.nl input[type=email]{flex:1 1 240px;width:auto}
-.nl .consent{display:flex;gap:10px;align-items:flex-start;font-weight:400;font-size:.92rem;color:var(--mut);flex-basis:100%;margin:4px 0 0}
-.nl .consent input{width:auto;margin-top:4px}
-.hp{position:absolute!important;left:-9999px!important;width:1px;height:1px;overflow:hidden}
-.ba{position:relative;border-radius:14px;overflow:hidden;aspect-ratio:16/9;background:#000;user-select:none}
-.ba img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block}
-.ba .after{clip-path:inset(0 0 0 var(--cut,50%))}
-.ba .line{position:absolute;top:0;bottom:0;left:var(--cut,50%);width:3px;background:#fff;box-shadow:0 0 0 1px #0004;transform:translateX(-1px);pointer-events:none}
-.ba .line::after{content:"⇆";position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);width:38px;height:38px;border-radius:50%;background:#fff;color:#3a2a1c;display:grid;place-items:center;font-weight:800}
-.ba .tag{position:absolute;top:10px;padding:4px 10px;border-radius:999px;background:#000a;color:#fff;font:800 .75rem Manrope,sans-serif}
-.ba .tag.l{left:10px}.ba .tag.r{right:10px}
-.ba input[type=range]{position:absolute;inset:0;width:100%;height:100%;opacity:0;cursor:ew-resize;margin:0;padding:0}
-.gal{display:grid;gap:12px;grid-template-columns:repeat(auto-fill,minmax(220px,1fr))}
-.gal figure{margin:0}.gal img{width:100%;aspect-ratio:16/9;object-fit:cover;border-radius:12px;display:block;cursor:zoom-in}
-.gal figcaption{font-size:.85rem;color:var(--mut);margin-top:4px}
-.video{position:relative;aspect-ratio:16/9;border-radius:14px;overflow:hidden;background:#000}.video iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
-.lb{position:fixed;inset:0;background:#000d;z-index:60;display:grid;place-items:center;padding:20px}.lb img{max-width:100%;max-height:90vh;border-radius:10px}
-.post .meta{color:var(--mut);font-size:.85rem;margin:0 0 6px}.post img.cov{width:100%;aspect-ratio:16/9;object-fit:cover;border-radius:12px;margin-bottom:12px}
-.post .body p{margin:.6em 0}.post button.more{background:none;border:0;color:var(--ac2);font:700 .9rem Manrope,sans-serif;cursor:pointer;padding:0}
-.rm{list-style:none;padding:0;margin:20px 0 0;border-left:3px solid var(--ln)}
-.rm li{position:relative;padding:0 0 26px 26px}.rm li::before{content:"";position:absolute;left:-9px;top:4px;width:15px;height:15px;border-radius:50%;background:var(--sf);border:3px solid var(--ln)}
-.rm li.in_progress::before{border-color:var(--ac);background:var(--ac)}.rm li.done::before{border-color:#3d8b5a;background:#3d8b5a}
-.rm .when{font:800 .78rem Manrope,sans-serif;letter-spacing:.04em;text-transform:uppercase;color:var(--ac2)}
-.rm h3{margin:4px 0}.rm p{margin:4px 0;color:var(--mut)}
-.chip.done{border-color:#3d8b5a;color:#3d8b5a}
-.play{display:grid;gap:18px;grid-template-columns:1fr 260px;align-items:start}
-@media(max-width:820px){.play{grid-template-columns:1fr}}
-.play canvas{width:100%;height:auto;display:block;border-radius:16px;touch-action:none;cursor:crosshair;background:#4a321f;box-shadow:0 18px 40px #3a2a1c33}
-.tools{display:flex;flex-wrap:wrap;gap:8px}.tool{border:2px solid var(--ln);background:var(--sf);color:var(--ink);border-radius:12px;padding:10px 12px;font:700 .9rem Manrope,sans-serif;cursor:pointer;text-align:left;flex:1 1 110px}
-.tool[aria-pressed=true]{border-color:var(--ac);color:var(--ac2)}.tool small{display:block;font-weight:400;color:var(--mut)}
-.meter{height:12px;border-radius:999px;background:var(--ln);overflow:hidden;margin:6px 0}.meter i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--ac),#3d8b5a);transition:width .2s}
-.big-pct{font:700 2.4rem Fraunces,serif;margin:0}
-.toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%);background:var(--ink);color:var(--bg);padding:12px 18px;border-radius:12px;z-index:70;font-weight:600;box-shadow:0 10px 30px #0004}
-.teaser{display:grid;gap:20px;grid-template-columns:1fr 1fr;align-items:center}@media(max-width:760px){.teaser{grid-template-columns:1fr}}
-.teaser .art{aspect-ratio:16/10;border-radius:14px;background:radial-gradient(circle at 50% 55%,#f4d58d 0 22%,#c9a14a 23% 27%,#6b4a2e 28%),#6b4a2e;position:relative;overflow:hidden}
-.teaser .art::after{content:"";position:absolute;inset:0;background:radial-gradient(circle at 35% 45%,#5c4024e6 0 14%,transparent 15%),radial-gradient(circle at 62% 62%,#5c4024d9 0 12%,transparent 13%),radial-gradient(circle at 55% 38%,#7a3e1acc 0 6%,transparent 7%)}
-.adm-tabs{display:flex;flex-wrap:wrap;gap:6px;margin:10px 0 18px}.adm-tabs button{border:1px solid var(--ln);background:var(--sf);color:var(--ink);border-radius:999px;padding:8px 14px;font:700 .85rem Manrope,sans-serif;cursor:pointer}
-.adm-tabs button[aria-selected=true]{background:var(--ink);color:var(--bg)}
-.badge{display:inline-block;min-width:20px;padding:0 6px;border-radius:999px;background:var(--ac);color:#fff;font:800 .72rem/20px Manrope,sans-serif;text-align:center;margin-left:4px}
-.kpis{display:grid;gap:12px;grid-template-columns:repeat(auto-fit,minmax(150px,1fr))}.kpi{background:var(--sf);border:1px solid var(--ln);border-radius:14px;padding:14px}.kpi b{display:block;font:700 1.8rem Fraunces,serif}.kpi span{color:var(--mut);font-size:.85rem}
-.bars{display:flex;align-items:flex-end;gap:3px;height:140px;margin-top:10px;border-bottom:1px solid var(--ln)}.bars div{flex:1;background:var(--ac);border-radius:3px 3px 0 0;min-height:2px;position:relative}
-.bars div:hover::after{content:attr(data-t);position:absolute;bottom:100%;left:50%;transform:translateX(-50%);background:var(--ink);color:var(--bg);font-size:.75rem;padding:3px 6px;border-radius:6px;white-space:nowrap}
-.tbl{width:100%;border-collapse:collapse;font-size:.92rem}.tbl th,.tbl td{text-align:left;padding:8px 6px;border-bottom:1px solid var(--ln);vertical-align:top}.tbl td.n{text-align:right;font-weight:700}
-.fb-item{border:1px solid var(--ln);border-radius:12px;padding:14px;margin-bottom:10px;background:var(--bg)}.fb-item.new{border-color:var(--ac)}
-.fb-item .msg{white-space:pre-wrap;margin:8px 0}.small{font-size:.85rem;color:var(--mut)}
-.adm-grid{display:grid;gap:16px;grid-template-columns:repeat(auto-fit,minmax(300px,1fr))}
-.thumb{width:100%;aspect-ratio:16/9;object-fit:cover;border-radius:10px;background:var(--ln)}
-.btn.sm{padding:7px 12px;font-size:.8rem;margin:4px 6px 0 0}.btn.danger{background:#a33}
-.inline{display:flex;gap:8px;align-items:center}.inline input[type=checkbox]{width:auto}
-.acct{padding:8px 14px;border-radius:999px;border:1px solid var(--ln);background:var(--sf);color:var(--ink);text-decoration:none;font:700 .85rem Manrope,sans-serif;white-space:nowrap}.acct:hover{color:var(--ac2)}
-.btn.google{background:#fff;color:#1f1f1f;border:1px solid #dadce0}
-@media(max-width:480px){.acct{padding:7px 10px}}
-.media{display:grid;gap:12px;grid-template-columns:2fr 1fr;margin-top:22px}.media .side{display:grid;gap:12px}
-@media(max-width:760px){.media{grid-template-columns:1fr}.media .side{grid-template-columns:1fr 1fr}}
-.slot{margin:0;aspect-ratio:16/9;border-radius:14px;border:1px dashed var(--ln);background:linear-gradient(160deg,var(--sf),var(--bg));display:grid;place-items:center;color:var(--mut);font-size:.85rem;text-align:center;overflow:hidden;position:relative}
-.slot img,.slot video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
-.slot .ic{display:block;font-size:1.4rem;opacity:.6;margin-bottom:4px}
-.game-block{background:var(--sf);border:1px solid var(--ln);border-radius:20px;padding:clamp(20px,4vw,36px)}
-.chip.date{border-color:var(--ac);color:var(--ac2);background:color-mix(in srgb,var(--ac) 10%,transparent)}
-.cd{background:var(--sf);border:1px solid var(--ln);border-radius:16px;padding:20px;margin:16px 0}.cd-row{display:flex;gap:12px;flex-wrap:wrap}.cd-row div{background:var(--bg);border-radius:12px;padding:10px 16px;text-align:center;min-width:90px}.cd-row b{display:block;font:700 2.2rem Fraunces,serif;color:var(--ac2)}
-</style>
+<script>
+/* Dil: ziyaretçinin seçimi, yoksa tarayıcısının dili. Sayfa çizilmeden önce çalışır. */
+(function(){var d=document.documentElement,l=null;
+try{l=localStorage.getItem("ys_lang")||(localStorage.getItem("lang")==="tr"?"tr":null)}catch(e){}
+if(l!=="tr"&&l!=="en")l=/^tr\b/i.test((navigator.languages&&navigator.languages[0])||navigator.language||"")?"tr":"en";
+d.lang=l;
+/* Yalnız önizleme adresinde: ?renk=b ya da ?renk=c öteki renkleri gösterir; arama motorları önizlemeyi almaz. */
+if(!/^(www\.)?yilmazstudio\.com$/.test(location.hostname)){var r=/[?&]renk=([abc])\b/i.exec(location.search);if(r)d.dataset.palette=r[1].toLowerCase();var m=document.createElement("meta");m.name="robots";m.content="noindex";document.head.appendChild(m)}
+})();
+</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Alegreya+Sans:wght@400;500;700;800&family=Alegreya:wght@500;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/site.css?v=11">
 </head>
 <body>
 <header>
-<button class="burger" id="bg" aria-label="Menu" aria-expanded="false"><i></i><i></i><i></i></button>
-<a class="brand" href="#home" aria-label="Yılmaz Studio"><img class="wm" src="assets/logo-wordmark.png" alt="Yılmaz Studio"></a>
+<a class="brand" href="#home" aria-label="Yılmaz Studio"><img class="wm" src="assets/logo-wordmark.png" alt="Yılmaz Studio" width="504" height="146"></a>
 <div class="topnav" role="navigation" aria-label="Main">
 <a href="#games"><span lang="tr">Oyunlarımız</span><span lang="en">Games</span></a>
 <a href="#devlogs"><span lang="tr">Günlükler</span><span lang="en">Devlogs</span></a>
@@ -175,7 +52,8 @@ footer p{margin:6px 0}
 </div>
 <div class="sp"></div>
 <a class="acct" id="acct-link" href="#account"><span lang="tr">Giriş yap</span><span lang="en">Sign in</span></a>
-<div class="lang"><button class="lang-btn" id="lang-btn" type="button" aria-haspopup="true" aria-expanded="false" aria-label="Language / Dil"><span aria-hidden="true">🌐</span> <span id="lang-name">English</span> <span class="car" aria-hidden="true">▾</span></button><div class="lang-menu" id="lang-menu" role="menu" hidden><button type="button" role="menuitemradio" data-l="en">English</button><button type="button" role="menuitemradio" data-l="tr">Türkçe</button></div></div>
+<div class="lang"><button class="lang-btn" id="lang-btn" type="button" aria-haspopup="true" aria-expanded="false" aria-label="Language / Dil"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c3 3 3 15 0 18M12 3c-3 3-3 15 0 18"/></svg> <span id="lang-name">English</span> <span class="car" aria-hidden="true"></span></button><div class="lang-menu" id="lang-menu" role="menu" hidden><button type="button" role="menuitemradio" data-l="en">English</button><button type="button" role="menuitemradio" data-l="tr">Türkçe</button></div></div>
+<button class="burger" id="bg" aria-label="Menu" aria-expanded="false"><i></i><i></i></button>
 </header>
 <div class="scrim" id="sc"></div>
 <nav id="nv">
@@ -195,65 +73,69 @@ footer p{margin:6px 0}
 <main>
 
 <div class="page" id="p-home">
-<div class="hero"><div>
-<p class="eyebrow">Yılmaz Studio</p>
+<div class="intro">
 <h1><span lang="tr">Sakin, özenli oyunlar.</span><span lang="en">Calm, careful games.</span></h1>
+<div>
 <p class="lead"><span lang="tr">Yılmaz Studio oyunlar geliştiriyor. İlk oyunumuz <span data-game>Mendery</span> hazırlık aşamasında.</span><span lang="en">Yılmaz Studio makes games. Our first game, <span data-game>Mendery</span>, is in development.</span></p>
 <a class="btn" href="#mendery"><span lang="tr">Oyunu keşfet</span><span lang="en">Explore the game</span></a>
 <a class="btn alt" href="#games"><span lang="tr">Tüm oyunlar</span><span lang="en">All games</span></a>
 <p class="small" data-countdown-line hidden></p>
-</div><a href="#mendery" style="text-decoration:none" aria-label="Mendery"><div class="cover big"><div><span data-game>Mendery</span><small>Salih Usta'nın Atölyesi</small></div></div></a></div>
-<section class="s game-block"><p class="eyebrow"><span lang="tr">İlk oyunumuz</span><span lang="en">Our first game</span></p><h2><span data-game>Mendery</span></h2>
-<p class="lead"><span lang="tr">Büyükbabandan kalan antika dükkânında eşyaları temizle, onar ve sat; yadigârlardan çıkan notlarla Salih Usta'nın hikâyesini keşfet.</span><span lang="en">Clean, repair and sell antiques in the shop your grandfather left you, and uncover Salih Usta's story through notes hidden in his keepsakes.</span></p>
-<div class="grid" style="margin-top:20px">
-<div class="card feat"><div class="n">01</div><h3><span lang="tr">Temizle</span><span lang="en">Clean</span></h3><p><span lang="tr">Fırçalar, süngerler ve fısfıslarla çamuru, tozu, lekeyi ve pası katman katman sök.</span><span lang="en">Strip away mud, dust, stains and rust layer by layer with brushes, sponges and sprays.</span></p></div>
-<div class="card feat"><div class="n">02</div><h3><span lang="tr">Onar ve sat</span><span lang="en">Repair and sell</span></h3><p><span lang="tr">Yedek parça sipariş et, kırık eşyaları onar ve dükkânının vitrininde sat.</span><span lang="en">Order spare parts, fix broken items and sell them in your shop window.</span></p></div>
-<div class="card feat"><div class="n">03</div><h3><span lang="tr">Hikâyeyi keşfet</span><span lang="en">Uncover the story</span></h3><p><span lang="tr">Salih Usta'nın yadigârlarından çıkan notları ve fotoğrafları Hatıra Defteri'nde topla.</span><span lang="en">Collect the notes and photos from Salih Usta's keepsakes in his Memory Book.</span></p></div>
-</div>
-<p style="margin-top:20px"><span class="chip warn"><span lang="tr">Demo hazırlık aşamasında</span><span lang="en">Demo in preparation</span></span><span class="chip">PC</span><span class="chip"><span lang="tr">Tek oyunculu</span><span lang="en">Single player</span></span><span class="chip date"><span lang="tr">Demo: 15 Ocak 2027 (tahmini)</span><span lang="en">Demo: 15 January 2027 (estimated)</span></span></p>
-<!-- GÖRSEL YERLERİ: Hüseyin'in kendi ekran görüntüleri/videoları buraya gelecek. Örnek: <figure class="slot"><img src="assets/mendery-1.jpg" alt="..."></figure> -->
-<div class="media">
-<figure class="slot" data-slot="1"><div><span class="ic" aria-hidden="true">▶</span><span lang="tr">Oynanış videosu yakında</span><span lang="en">Gameplay video coming soon</span></div></figure>
-<div class="side">
-<figure class="slot" data-slot="2"><div><span class="ic" aria-hidden="true">◻</span><span lang="tr">Ekran görüntüsü yakında</span><span lang="en">Screenshot coming soon</span></div></figure>
-<figure class="slot" data-slot="3"><div><span class="ic" aria-hidden="true">◻</span><span lang="tr">Ekran görüntüsü yakında</span><span lang="en">Screenshot coming soon</span></div></figure>
 </div></div>
-<div class="stores" data-stores style="margin-top:22px"></div>
-<a class="btn alt" href="#mendery"><span lang="tr">Oyun sayfasına git</span><span lang="en">Go to the game page</span></a></section>
+<figure class="wipe"><div data-wipe data-before="assets/mendery-once.webp" data-after="assets/mendery-sonra.webp"></div>
+<figcaption><span lang="tr">Çizgiyi sürükle: oyundan bir eşya, temizlemeden önce ve sonra.</span><span lang="en">Drag the line: an item from the game, before and after cleaning.</span></figcaption></figure>
+
+<section class="s">
+<div class="game-head"><div><p class="eyebrow"><span lang="tr">İlk oyunumuz</span><span lang="en">Our first game</span></p><h2><span data-game>Mendery</span></h2></div>
+<div><p class="lead"><span lang="tr">Büyükbabandan kalan antika dükkânında eşyaları temizle, onar ve sat; yadigârlardan çıkan notlarla Salih Usta'nın hikâyesini keşfet.</span><span lang="en">Clean, repair and sell antiques in the shop your grandfather left you, and uncover Salih Usta's story through notes hidden in his keepsakes.</span></p>
+<p><span class="chip warn"><span lang="tr">Demo hazırlık aşamasında</span><span lang="en">Demo in preparation</span></span><span class="chip">PC</span><span class="chip"><span lang="tr">Tek oyunculu</span><span lang="en">Single player</span></span><span class="chip date"><span lang="tr">Demo: 15 Ocak 2027 (tahmini)</span><span lang="en">Demo: 15 January 2027 (estimated)</span></span></p>
+<div class="stores" data-stores></div>
+<a class="btn alt" href="#mendery"><span lang="tr">Oyun sayfasına git</span><span lang="en">Go to the game page</span></a></div></div>
+<div class="tells">
+<div class="tell"><figure class="shot"><button type="button" data-zoom><img src="assets/mendery-kalan-kir.webp" width="1600" height="900" loading="lazy" data-alt-tr="Tezgâhta temizlenen masa saati, kalan kir işaretli" data-alt-en="A mantel clock being cleaned on the bench, with the remaining dirt marked"></button></figure>
+<div><h3><span lang="tr">Temizle</span><span lang="en">Clean</span></h3><p><span lang="tr">Fırçalar, süngerler ve fısfıslarla çamuru, tozu, lekeyi ve pası katman katman sök.</span><span lang="en">Strip away mud, dust, stains and rust layer by layer with brushes, sponges and sprays.</span></p></div></div>
+<div class="tell"><figure class="shot"><button type="button" data-zoom><img src="assets/mendery-tezgah.webp" width="1600" height="900" loading="lazy" data-alt-tr="Dükkânın tezgâhı ve bekleyen müşteri" data-alt-en="The shop counter with a customer waiting"></button></figure>
+<div><h3><span lang="tr">Onar ve sat</span><span lang="en">Repair and sell</span></h3><p><span lang="tr">Yedek parça sipariş et, kırık eşyaları onar ve dükkânının vitrininde sat.</span><span lang="en">Order spare parts, fix broken items and sell them in your shop window.</span></p></div></div>
+<div class="tell"><figure class="shot"><button type="button" data-zoom><img src="assets/mendery-dukkan-ici.webp" width="1600" height="900" loading="lazy" data-alt-tr="Salih Usta'nın atölyesinin içi" data-alt-en="Inside Salih Usta's workshop"></button></figure>
+<div><h3><span lang="tr">Hikâyeyi keşfet</span><span lang="en">Uncover the story</span></h3><p><span lang="tr">Salih Usta'nın yadigârlarından çıkan notları ve fotoğrafları Hatıra Defteri'nde topla.</span><span lang="en">Collect the notes and photos from Salih Usta's keepsakes in his Memory Book.</span></p></div></div>
+</div></section>
+<section class="s street"><img src="assets/mendery-sokak.webp" width="1920" height="950" loading="lazy" data-alt-tr="Akşam sokağında Mendery dükkânı" data-alt-en="The Mendery shop on an evening street"></section>
+<!-- VİDEO YERİ: oynanış videosu hazır olunca <img> yerine <video> ya da <iframe> koy. -->
+<section class="s"><figure class="slot" data-slot="1"><div><span lang="tr">Oynanış videosu yakında</span><span lang="en">Gameplay video coming soon</span></div></figure></section>
 <section class="s" id="ba-home" hidden><h2><span lang="tr">Önce ve sonra</span><span lang="en">Before and after</span></h2><div data-ba></div></section>
 <section class="s" id="latest-section" hidden><h2><span lang="tr">Son duyurular</span><span lang="en">Latest announcements</span></h2><div id="latest-announcements" class="grid"></div></section>
-<section class="s"><h2><span lang="tr">Demo çıkınca haber al</span><span lang="en">Get notified when the demo is out</span></h2><div data-nl></div></section>
-<section class="s"><h2><span lang="tr">Bizi takip edin</span><span lang="en">Follow us</span></h2>
+<section class="s two"><div><h2><span lang="tr">Demo çıkınca haber al</span><span lang="en">Get notified when the demo is out</span></h2><div data-nl></div></div>
+<div><h2><span lang="tr">Bizi takip edin</span><span lang="en">Follow us</span></h2>
 <p class="lead"><span lang="tr">Geliştirme sürecini YouTube ve Instagram hesaplarımızda paylaşıyoruz.</span><span lang="en">We share the development on YouTube and Instagram.</span></p>
-<div class="stores"><a class="btn" data-track="youtube" href="https://www.youtube.com/@Yilmazstudiogames" target="_blank" rel="noopener">YouTube</a><a class="btn" data-track="instagram" href="https://www.instagram.com/yilmazstudiogames/" target="_blank" rel="noopener">Instagram</a><a class="btn discord" data-setting="discord_url" data-track="discord" target="_blank" rel="noopener" hidden>Discord</a></div></section>
+<div class="stores"><a class="btn alt" data-track="youtube" href="https://www.youtube.com/@Yilmazstudiogames" target="_blank" rel="noopener">YouTube</a><a class="btn alt" data-track="instagram" href="https://www.instagram.com/yilmazstudiogames/" target="_blank" rel="noopener">Instagram</a><a class="btn alt discord" data-setting="discord_url" data-track="discord" target="_blank" rel="noopener" hidden>Discord</a></div></div></section>
 </div>
 
 <div class="page" id="p-games"><h1><span lang="tr">Oyunlarımız</span><span lang="en">Our games</span></h1>
-<div class="grid"><a href="#mendery" style="text-decoration:none;color:inherit"><div class="card"><div class="cover"><span data-game>Mendery</span></div><h3 style="margin-top:14px">Salih Usta'nın Atölyesi</h3><p style="color:var(--mut)"><span lang="tr">Sakin antika temizleme, onarma ve dükkân işletme simülasyonu.</span><span lang="en">A calm antique cleaning, repair and shop-management sim.</span></p><span class="chip">PC</span><span class="chip warn"><span lang="tr">Demo hazırlanıyor</span><span lang="en">Demo in preparation</span></span></div></a></div></div>
+<a class="game-card" href="#mendery"><img src="assets/mendery-sokak.webp" width="1920" height="950" alt=""><div><h2><span data-game>Mendery</span></h2><h3>Salih Usta'nın Atölyesi</h3><p><span lang="tr">Sakin antika temizleme, onarma ve dükkân işletme simülasyonu.</span><span lang="en">A calm antique cleaning, repair and shop-management sim.</span></p><span class="chip">PC</span><span class="chip warn"><span lang="tr">Demo hazırlanıyor</span><span lang="en">Demo in preparation</span></span></div></a></div>
 
 <div class="page" id="p-mendery">
-<p><a href="#games">← <span lang="tr">Oyunlarımız</span><span lang="en">Our games</span></a></p>
-<h1><span data-game>Mendery</span></h1><p class="lead">Salih Usta'nın Atölyesi</p>
+<a class="back" href="#games"><span lang="tr">Oyunlarımız</span><span lang="en">Our games</span></a>
+<div class="intro"><h1><span data-game>Mendery</span></h1><div><p class="lead">Salih Usta'nın Atölyesi</p>
 <p><span class="chip"><span lang="tr">Tek oyunculu</span><span lang="en">Single player</span></span><span class="chip">PC</span><span class="chip warn"><span lang="tr">Demo hazırlık aşamasında</span><span lang="en">Demo in preparation</span></span></p>
-<div id="trailer-box" class="video" style="margin:18px 0" hidden></div>
-<div class="cover" id="game-cover" style="margin:18px 0"><span data-game>Mendery</span></div>
-<div class="stores"><a class="btn" href="#demo"><span lang="tr">Demo</span><span lang="en">Demo</span></a></div>
-<div class="stores" data-stores></div>
-<div lang="tr"><p>Büyükbaban Salih Usta'dan eski bir antika tamir dükkânı miras kaldı, ama onu pek tanımıyordun. Müşterilerin getirdiği eşyaları temizle, kırık parçaları onar, satın aldığın antikaları vitrinde sat. Dükkândaki yadigâr eşyaları temizledikçe içlerinden çıkan notlar ve fotoğraflarla Salih Usta'nın hikâyesini adım adım keşfet.</p></div>
-<div lang="en"><p>You have inherited an old antique repair shop from your grandfather, Salih Usta, a man you barely knew. Clean the items customers bring in, repair broken parts and sell the antiques you buy in your shop window. As you restore his keepsakes, the notes and photos hidden inside slowly reveal Salih Usta's story.</p></div>
-<section class="s"><h2><span lang="tr">Öne çıkanlar</span><span lang="en">Highlights</span></h2>
+<div class="stores"><a class="btn" href="#demo">Demo</a></div><div class="stores" data-stores></div></div></div>
+<div id="trailer-box" class="video" hidden></div>
+<div class="cover" id="game-cover"><img src="assets/mendery-sokak.webp" width="1920" height="950" data-alt-tr="Akşam sokağında Mendery dükkânı" data-alt-en="The Mendery shop on an evening street"></div>
+<section class="s two"><div>
+<p class="lead" lang="tr">Büyükbaban Salih Usta'dan eski bir antika tamir dükkânı miras kaldı, ama onu pek tanımıyordun. Müşterilerin getirdiği eşyaları temizle, kırık parçaları onar, satın aldığın antikaları vitrinde sat. Dükkândaki yadigâr eşyaları temizledikçe içlerinden çıkan notlar ve fotoğraflarla Salih Usta'nın hikâyesini adım adım keşfet.</p>
+<p class="lead" lang="en">You have inherited an old antique repair shop from your grandfather, Salih Usta, a man you barely knew. Clean the items customers bring in, repair broken parts and sell the antiques you buy in your shop window. As you restore his keepsakes, the notes and photos hidden inside slowly reveal Salih Usta's story.</p></div>
+<div><h2><span lang="tr">Öne çıkanlar</span><span lang="en">Highlights</span></h2>
 <ul lang="tr"><li>Çamur, toz, yapışkan leke ve pas için farklı fırçalar, süngerler ve fısfıslar</li><li>Müşteri siparişleri: eşyayı temizleyip geri ver ya da satın alıp onar ve sat</li><li>Yedek parça sipariş edip kırık eşyaları onarma</li><li>Aletleri hız, etki alanı ve hassasiyet yönünden geliştirme</li><li>Salih Usta'nın Hatıra Defteri: eşyalardan çıkan notlar ve fotoğraflar</li></ul>
-<ul lang="en"><li>Different brushes, sponges and sprays for mud, dust, sticky stains and rust</li><li>Customer orders: clean an item and hand it back, or buy it, repair it and sell it</li><li>Order spare parts and repair broken items</li><li>Upgrade your tools for speed, reach and precision</li><li>Salih Usta's Memory Book: notes and photos found inside the items</li></ul></section>
+<ul lang="en"><li>Different brushes, sponges and sprays for mud, dust, sticky stains and rust</li><li>Customer orders: clean an item and hand it back, or buy it, repair it and sell it</li><li>Order spare parts and repair broken items</li><li>Upgrade your tools for speed, reach and precision</li><li>Salih Usta's Memory Book: notes and photos found inside the items</li></ul></div></section>
 <section class="s" id="ba-game" hidden><h2><span lang="tr">Önce ve sonra</span><span lang="en">Before and after</span></h2><p class="lead"><span lang="tr">Çizgiyi kaydırarak eşyanın kirli ve temiz halini karşılaştır.</span><span lang="en">Drag the line to compare the dirty and clean item.</span></p><div data-ba></div></section>
-<section class="s" id="gallery-section" hidden><h2><span lang="tr">Ekran görüntüleri</span><span lang="en">Screenshots</span></h2><div id="gallery" class="gal"></div></section>
+<section class="s" id="gallery-section"><h2><span lang="tr">Ekran görüntüleri</span><span lang="en">Screenshots</span></h2>
+<div class="gal" data-shots></div><div id="gallery" class="gal" style="margin-top:clamp(14px,2vw,24px)"></div></section>
 <section class="s"><h2>Demo</h2><p class="lead"><span lang="tr">Yaklaşık 45–60 dakikalık bir demo hazırlıyoruz. Demo çıktığında bu sitede ve itch.io'da yer alacak; YouTube ve Instagram'da da duyuracağız.</span><span lang="en">We are preparing a demo of about 45–60 minutes. When it is out, it will be on this site and on itch.io, and we will announce it on YouTube and Instagram.</span></p><div data-nl></div></section>
-<section class="s"><h2><span lang="tr">Bilgiler</span><span lang="en">Facts</span></h2><ul>
+<section class="s two"><div><h2><span lang="tr">Bilgiler</span><span lang="en">Facts</span></h2><ul>
 <li><span lang="tr">Çıkış tarihi açıklanmadı.</span><span lang="en">Release date not announced.</span></li>
 <li><span lang="tr">Tek oyunculu; çok oyunculu mod yok.</span><span lang="en">Single player; no multiplayer mode.</span></li>
 <li><span lang="tr">Diller: Türkçe ve İngilizce (planlanan).</span><span lang="en">Languages: Turkish and English (planned).</span></li>
-<li><span lang="tr">Gerçek parayla oyun içi satın alım yok.</span><span lang="en">No real-money in-game purchases.</span></li></ul></section>
-<section class="s"><h2><span lang="tr">Sürüm notları ve bilinen sorunlar</span><span lang="en">Patch notes &amp; known issues</span></h2><p class="lead"><span lang="tr">Henüz demo yayımlanmadı; notlar demo ile birlikte <a href="#devlogs">geliştirme günlüklerinde</a> yer alacak.</span><span lang="en">No demo released yet; notes will appear in the <a href="#devlogs">devlogs</a> with it.</span></p></section>
-<section class="s"><h2><span lang="tr">Erişilebilirlik</span><span lang="en">Accessibility</span></h2><p class="lead"><span lang="tr">Ayarlar menüsünde ses düzeyleri, fare hassasiyeti ve grafik ayarları yer alacak. Diğer erişilebilirlik seçeneklerini demo yaklaştıkça burada paylaşacağız.</span><span lang="en">The settings menu will include volume levels, mouse sensitivity and graphics options. We will share other accessibility options here as the demo gets closer.</span></p></section>
+<li><span lang="tr">Gerçek parayla oyun içi satın alım yok.</span><span lang="en">No real-money in-game purchases.</span></li></ul></div>
+<div><h2><span lang="tr">Erişilebilirlik</span><span lang="en">Accessibility</span></h2><p><span lang="tr">Ayarlar menüsünde ses düzeyleri, fare hassasiyeti ve grafik ayarları yer alacak. Diğer erişilebilirlik seçeneklerini demo yaklaştıkça burada paylaşacağız.</span><span lang="en">The settings menu will include volume levels, mouse sensitivity and graphics options. We will share other accessibility options here as the demo gets closer.</span></p></div>
+<div><h2><span lang="tr">Sürüm notları ve bilinen sorunlar</span><span lang="en">Patch notes &amp; known issues</span></h2><p><span lang="tr">Henüz demo yayımlanmadı; notlar demo ile birlikte <a href="#devlogs">geliştirme günlüklerinde</a> yer alacak.</span><span lang="en">No demo released yet; notes will appear in the <a href="#devlogs">devlogs</a> with it.</span></p></div></section>
 <section class="s" data-faq-wrap hidden><h2><span lang="tr">SSS</span><span lang="en">FAQ</span></h2><div data-faq></div></section>
 </div>
 
@@ -296,7 +178,8 @@ footer p{margin:6px 0}
 <li><b><span lang="tr">Çıkış</span><span lang="en">Release</span></b> <span lang="tr">Açıklanmadı; önce demo</span><span lang="en">Not announced; demo first</span></li>
 <li><b><span lang="tr">İletişim</span><span lang="en">Contact</span></b> <a href="mailto:destek@yilmazstudio.com" data-track="email">destek@yilmazstudio.com</a></li>
 </ul></div>
-<p style="color:var(--mut)" id="press-art-note"><span lang="tr">Oyun görselleri ve ekran görüntüleri demo yaklaştığında burada olacak.</span><span lang="en">Game art and screenshots will be added here as the demo gets closer.</span></p><div id="press-gallery" class="gal"></div></section></div>
+<p class="small" id="press-art-note" hidden><span lang="tr">Oyun görselleri ve ekran görüntüleri demo yaklaştığında burada olacak.</span><span lang="en">Game art and screenshots will be added here as the demo gets closer.</span></p></section>
+<section class="s"><h2><span lang="tr">Oyun görselleri</span><span lang="en">Game images</span></h2><div class="gal" data-shots="dl"></div><div id="press-gallery" class="gal" style="margin-top:24px"></div></section></div>
 
 <div class="page" id="p-support"><h1><span lang="tr">SSS ve destek</span><span lang="en">FAQ &amp; support</span></h1>
 <details open><summary><span lang="tr">Sorun veya öneri nasıl iletilir?</span><span lang="en">How do I report a bug or suggestion?</span></summary><p><span lang="tr"><a href="#feedback">Geri bildirim</a> sayfasındaki formu kullanabilirsin; hesap gerekmez. İstersen <a href="mailto:destek@yilmazstudio.com">destek@yilmazstudio.com</a> adresine de yazabilirsin.</span><span lang="en">Use the form on the <a href="#feedback">Feedback</a> page; no account is needed. You can also email <a href="mailto:destek@yilmazstudio.com">destek@yilmazstudio.com</a>.</span></p></details>
@@ -320,7 +203,7 @@ footer p{margin:6px 0}
 <p style="color:var(--mut);font-size:.9rem"><span lang="tr">E-posta adresini yalnızca sana dönüş yapmak için kullanırız. Ayrıntılar: <a href="#privacy">Gizlilik politikası</a>.</span><span lang="en">We only use your email to reply to you. Details: <a href="#privacy">Privacy policy</a>.</span></p></form></div>
 
 <div class="page" id="p-about"><h1><span lang="tr">Hakkımızda</span><span lang="en">About</span></h1>
-<div class="logobox" style="max-width:420px"><img src="assets/logo-wordmark.png" alt="Yılmaz Studio"></div>
+<div class="cover"><img src="assets/mendery-dukkan-ici.webp" width="1600" height="900" loading="lazy" data-alt-tr="Mendery: Salih Usta'nın atölyesinin içi" data-alt-en="Mendery: inside Salih Usta's workshop"></div>
 <p class="lead" style="margin-top:20px"><span lang="tr">Yılmaz Studio sakin, özenli oyunlar geliştiren bir oyun stüdyosu. İlk oyunumuz <a href="#mendery"><span data-game>Mendery</span></a> şu anda geliştiriliyor.</span><span lang="en">Yılmaz Studio is a game studio making calm, careful games. Our first game, <a href="#mendery"><span data-game>Mendery</span></a>, is in development.</span></p>
 <h2 style="margin-top:32px"><span lang="tr">İletişim</span><span lang="en">Contact</span></h2>
 <p><a href="mailto:destek@yilmazstudio.com" data-track="email">destek@yilmazstudio.com</a> · <a data-track="youtube" href="https://www.youtube.com/@Yilmazstudiogames" target="_blank" rel="noopener">YouTube</a> · <a data-track="instagram" href="https://www.instagram.com/yilmazstudiogames/" target="_blank" rel="noopener">Instagram</a><span data-setting-wrap="discord_url" hidden> · <a data-setting="discord_url" data-track="discord" target="_blank" rel="noopener">Discord</a></span></p></div>
@@ -401,15 +284,14 @@ footer p{margin:6px 0}
 
 <div class="page" id="p-admin"><h1>Yönetim paneli</h1><p id="admin-status" class="note">Yükleniyor…</p><div id="admin-root"></div></div>
 
+
 </main>
-<footer>
-<div class="logobox"><img src="assets/logo-wordmark.png" alt="Yılmaz Studio"></div>
-<div class="fnav"><a href="#games"><span lang="tr">Oyunlarımız</span><span lang="en">Games</span></a><a href="#demo">Demo</a><a href="#roadmap"><span lang="tr">Yol haritası</span><span lang="en">Roadmap</span></a><a href="#devlogs"><span lang="tr">Günlükler</span><span lang="en">Devlogs</span></a><a href="#press"><span lang="tr">Basın kiti</span><span lang="en">Press kit</span></a><a href="#feedback"><span lang="tr">Sorun bildir</span><span lang="en">Report a bug</span></a><a href="#about"><span lang="tr">Hakkımızda</span><span lang="en">About</span></a><a data-track="youtube" href="https://www.youtube.com/@Yilmazstudiogames" target="_blank" rel="noopener">YouTube</a><a data-track="instagram" href="https://www.instagram.com/yilmazstudiogames/" target="_blank" rel="noopener">Instagram</a><a data-setting="discord_url" data-track="discord" target="_blank" rel="noopener" hidden>Discord</a></div>
-<p><a href="mailto:destek@yilmazstudio.com" data-track="email">destek@yilmazstudio.com</a> · <a href="#privacy"><span lang="tr">Gizlilik politikası</span><span lang="en">Privacy policy</span></a></p>
-<p>© 2026 Yılmaz Studio</p>
-</footer>
+<footer><div class="foot">
+<div><a class="brand" href="#home"><img src="assets/logo-wordmark.png" alt="Yılmaz Studio" width="504" height="146"></a>
+<p style="margin-top:14px"><a href="mailto:destek@yilmazstudio.com" data-track="email">destek@yilmazstudio.com</a></p><p>© 2026 Yılmaz Studio</p></div><div class="fnav"><a href="#games"><span lang="tr">Oyunlarımız</span><span lang="en">Games</span></a><a href="#demo">Demo</a><a href="#roadmap"><span lang="tr">Yol haritası</span><span lang="en">Roadmap</span></a><a href="#devlogs"><span lang="tr">Günlükler</span><span lang="en">Devlogs</span></a><a href="#press"><span lang="tr">Basın kiti</span><span lang="en">Press kit</span></a><a href="#feedback"><span lang="tr">Sorun bildir</span><span lang="en">Report a bug</span></a><a href="#about"><span lang="tr">Hakkımızda</span><span lang="en">About</span></a><a data-track="youtube" href="https://www.youtube.com/@Yilmazstudiogames" target="_blank" rel="noopener">YouTube</a><a data-track="instagram" href="https://www.instagram.com/yilmazstudiogames/" target="_blank" rel="noopener">Instagram</a><a data-setting="discord_url" data-track="discord" target="_blank" rel="noopener" hidden>Discord</a><a href="#privacy"><span lang="tr">Gizlilik politikası</span><span lang="en">Privacy policy</span></a></div>
+</div></footer>
 <template id="nl-tpl"><div class="nl"><p style="margin:0 0 10px"><span lang="tr">Demo çıktığında ve önemli bir gelişme olduğunda e-posta gönderelim. Ayda en fazla birkaç e-posta.</span><span lang="en">We'll email you when the demo is out and when there is big news. A few emails a month at most.</span></p><form class="nl-form" novalidate><input type="email" name="email" required maxlength="254" autocomplete="email" placeholder="e-posta@ornek.com" aria-label="E-posta / Email"><button class="btn" type="submit" style="margin:0"><span lang="tr">Kaydol</span><span lang="en">Sign up</span></button><label class="consent"><input type="checkbox" name="consent" required><span><span lang="tr"><span data-game>Mendery</span> demosu ve Yılmaz Studio haberleri için bana e-posta gönderilmesine açık rıza veriyorum. İstediğim zaman abonelikten çıkabilirim. Ayrıntılar: <a href="#privacy">Gizlilik politikası</a>.</span><span lang="en">I agree to receive emails about the <span data-game>Mendery</span> demo and Yılmaz Studio news. I can unsubscribe at any time. Details: <a href="#privacy">Privacy policy</a>.</span></span></label><p class="small" role="status" style="flex-basis:100%;margin:0"></p></form></div></template>
-<script src="assets/site.js?v=10"></script>
-<script type="module" src="assets/app.js?v=10"></script>
+<script src="assets/site.js?v=11"></script>
+<script type="module" src="assets/app.js?v=11"></script>
 </body>
 </html>

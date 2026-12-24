@@ -5,10 +5,17 @@ var PAGES=["home","games","mendery","demo","roadmap","news","devlogs","press","s
 var nv=document.getElementById("nv"),sc=document.getElementById("sc"),bg=document.getElementById("bg");
 var YS=window.YS={page:"home"};
 
-function lang(l){document.documentElement.lang=l;document.querySelectorAll(".lang [data-l]").forEach(function(b){b.setAttribute("aria-pressed",String(b.dataset.l===l))});var ln=document.getElementById("lang-name");if(ln)ln.textContent=l==="tr"?"Türkçe":"English";try{localStorage.setItem("lang",l)}catch(e){}document.dispatchEvent(new CustomEvent("ys:lang",{detail:l}))}
-var saved=null;try{saved=localStorage.getItem("lang")}catch(e){}
-lang(saved==="tr"||saved==="en"?saved:"en");
-(function(){var btn=document.getElementById("lang-btn"),menu=document.getElementById("lang-menu");if(!btn||!menu)return;function show(o){menu.hidden=!o;btn.setAttribute("aria-expanded",String(o))}btn.onclick=function(e){e.stopPropagation();show(menu.hidden)};document.addEventListener("click",function(e){if(!menu.hidden&&!menu.contains(e.target))show(false)});document.addEventListener("keydown",function(e){if(e.key==="Escape")show(false)});menu.querySelectorAll("[data-l]").forEach(function(b){b.onclick=function(){lang(b.dataset.l);show(false);btn.focus()}})})();
+function lang(l,secti){document.documentElement.lang=l;document.querySelectorAll("img[data-alt-tr]").forEach(function(i){i.alt=l==="tr"?i.dataset.altTr:i.dataset.altEn});document.querySelectorAll(".lang [data-l]").forEach(function(b){b.setAttribute("aria-pressed",String(b.dataset.l===l))});var ln=document.getElementById("lang-name");if(ln)ln.textContent=l==="tr"?"Türkçe":"English";if(secti)try{localStorage.setItem("ys_lang",l)}catch(e){}document.dispatchEvent(new CustomEvent("ys:lang",{detail:l}))}
+/* Oyundan kareler: oyun sayfası ve basın kiti aynı listeyi kullanır */
+var SHOTS=[["dukkan-disaridan","Akşam sokağında dükkân","The shop on an evening street"],["dukkan-ici","Atölyenin içi","Inside the workshop"],["tezgah","Tezgâhta bir müşteri","A customer at the counter"],["kalan-kir","Kalan kiri gösteren temizlik","Cleaning, with the remaining dirt marked"],["once-sonra","Önce ve sonra fotoğrafı","The before and after photo"],["yukseltmeler","Dükkân defterinde yükseltmeler","Upgrades in the shop ledger"]];
+document.querySelectorAll("[data-shots]").forEach(function(box){SHOTS.forEach(function(s){var src="assets/mendery-"+s[0]+".webp",f=document.createElement("figure"),b=document.createElement("button"),i=new Image(),c=document.createElement("figcaption");
+b.type="button";b.dataset.zoom="";i.src=src;i.width=1600;i.height=900;i.loading="lazy";i.dataset.altTr=s[1];i.dataset.altEn=s[2];b.appendChild(i);
+[["tr",s[1]],["en",s[2]]].forEach(function(x){var e=document.createElement("span");e.lang=x[0];e.textContent=x[1];c.appendChild(e)});f.append(b,c);
+if(box.dataset.shots==="dl"){var a=document.createElement("a");a.className="dl";a.href=src;a.download="";a.dataset.download="art-"+s[0];a.innerHTML='<span lang="tr">İndir (WebP)</span><span lang="en">Download (WebP)</span>';f.appendChild(a)}
+box.appendChild(f)})});
+document.addEventListener("click",function(e){var b=e.target.closest&&e.target.closest("[data-zoom]");if(b){var i=b.querySelector("img");YS.lightbox(i.src,i.alt)}});
+lang(document.documentElement.lang==="tr"?"tr":"en");
+(function(){var btn=document.getElementById("lang-btn"),menu=document.getElementById("lang-menu");if(!btn||!menu)return;function show(o){menu.hidden=!o;btn.setAttribute("aria-expanded",String(o))}btn.onclick=function(e){e.stopPropagation();show(menu.hidden)};document.addEventListener("click",function(e){if(!menu.hidden&&!menu.contains(e.target))show(false)});document.addEventListener("keydown",function(e){if(e.key==="Escape")show(false)});menu.querySelectorAll("[data-l]").forEach(function(b){b.onclick=function(){lang(b.dataset.l,true);show(false);btn.focus()}})})();
 YS.t=function(tr,en){return document.documentElement.lang==="en"?en:tr};
 
 function menu(o){nv.classList.toggle("open",o);sc.classList.toggle("show",o);bg.setAttribute("aria-expanded",String(o))}
@@ -48,6 +55,13 @@ var r=document.createElement("input");r.type="range";r.min="0";r.max="100";r.val
 r.oninput=function(){w.style.setProperty("--cut",r.value+"%")};
 w.append(a,b,line,t1,t2,r);box.appendChild(w)});
 document.querySelectorAll("#ba-home,#ba-game").forEach(function(s){s.hidden=false})};
+document.querySelectorAll("[data-wipe]").forEach(function(box){box.className="ba tall";
+function img(src,cls,tr,en){var i=new Image();i.src=src;i.className=cls;i.dataset.altTr=tr;i.dataset.altEn=en;i.alt=YS.t(tr,en);return i}
+function tag(cls,tr,en){var t=document.createElement("span");t.className="tag "+cls;[["tr",tr],["en",en]].forEach(function(x){var e=document.createElement("span");e.lang=x[0];e.textContent=x[1];t.appendChild(e)});return t}
+var line=document.createElement("div");line.className="line";
+var r=document.createElement("input");r.type="range";r.min="0";r.max="100";r.value="50";r.setAttribute("aria-label",YS.t("Önce ve sonra karşılaştırması","Before and after comparison"));
+r.oninput=function(){box.style.setProperty("--cut",r.value+"%")};
+box.append(img(box.dataset.before,"","Temizlemeden önce","Before cleaning"),img(box.dataset.after,"after","Temizledikten sonra","After cleaning"),line,tag("l","Önce","Before"),tag("r","Sonra","After"),r)});
 
 /* Görsel büyütme */
 YS.lightbox=function(src,alt){var d=document.createElement("div");d.className="lb";d.tabIndex=-1;var i=new Image();i.src=src;i.alt=alt||"";d.appendChild(i);d.onclick=function(){d.remove()};d.onkeydown=function(e){if(e.key==="Escape")d.remove()};document.body.appendChild(d);d.focus()};
