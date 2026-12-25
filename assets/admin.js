@@ -336,8 +336,9 @@ async function media(body) {
 // ---------------- Site ayarları ----------------
 const SETTINGS = [
   ["game_name", "Oyunun adı", "Örn. Mendery", "Sitedeki bütün oyun adı geçişleri buradan değişir. Boş bırakılırsa sitedeki varsayılan ad kalır."],
-  ["steam_url", "Steam mağaza sayfası", "https://store.steampowered.com/app/…", "Steam sayfan açılınca adresini yaz; “Steam'de istek listesine ekle” düğmeleri o zaman sitede görünür. Boşken gizli."],
+  ["steam_url", "Steam mağaza sayfası", "https://store.steampowered.com/app/…", "Steam sayfan açılınca adresini yaz; “Steam'de istek listesine ekle” düğmeleri o zaman sitede açılır. Boşken “Steam sayfası yakında” yazar."],
   ["itch_url", "itch.io sayfası", "https://yilmazstudio.itch.io/…", "Girilince itch.io düğmeleri görünür."],
+  ["discord_url", "Discord davet bağlantısı", "https://discord.gg/…", "Girilince Discord bağlantıları görünür. Boşken gizli."],
   ["demo_url", "Demo indirme bağlantısı", "https://…/Demo.zip", "Girilince demo sayfası “Demoyu indir” düğmesiyle açılır ve indirmeler sayılır."],
   ["demo_version", "Demo sürümü", "0.1.0", ""],
   ["demo_size", "Demo boyutu", "850 MB", ""],

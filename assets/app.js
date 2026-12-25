@@ -1,7 +1,7 @@
 // Yılmaz Studio: Supabase'e bağlanan parçalar (sayaç, bülten, içerik, geri bildirim, giriş).
 import { createClient } from "https://esm.sh/@supabase/supabase-js@2";
 const db = createClient("https://rfvlbfiufpsupmwiwprp.supabase.co", "sb_publishable_-9qaEhJuCiDotvczaGrTjQ_iGYKf-3m");
-import * as yorum from "./yorum.js?v=12";
+import * as yorum from "./yorum.js?v=13";
 const YS = window.YS; YS.db = db;
 const $ = (id) => document.getElementById(id);
 const t = (tr, en) => YS.t(tr, en);
@@ -406,7 +406,7 @@ async function openAdmin() {
   if (!user) { stEl.textContent = "Yönetim paneli için giriş yapmalısın."; $("admin-root").textContent = ""; const a = el("a", "btn", "Giriş yap"); a.href = "#account"; $("admin-root").append(a); return; }
   if (await role() !== "admin") { stEl.textContent = "Bu hesabın yönetim paneline erişim yetkisi yok."; $("admin-root").textContent = ""; return; }
   stEl.textContent = "Oturum: " + user.email;
-  if (!adminMod) adminMod = await import("./admin.js?v=12");
+  if (!adminMod) adminMod = await import("./admin.js?v=13");
   adminMod.mount($("admin-root"), { db, YS, mediaUrl, user, refreshSite: () => { loadSettings(); loadFaq(); loaded.gallery = false; } });
 }
 

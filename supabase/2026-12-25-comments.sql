@@ -1,5 +1,5 @@
 -- Yılmaz Studio: herkese açık yorumlar (25 Aralık 2026)
--- DURUM: HENÜZ UYGULANMADI. Canlı veritabanına ancak Hüseyin onaylayınca uygulanır.
+-- DURUM: 25 Aralık 2026'da canlı veritabanına uygulandı (public_comments). Yeniden çalıştırma.
 -- Yalnız yeni tablo ve işlev ekler; var olan hiçbir tabloyu, satırı ya da işlevi silmez.
 -- Tek değişen işlev track_hit: izin verilen sayaç adlarına yeni sayfalar eklenir, eskiler aynen kalır.
 --
