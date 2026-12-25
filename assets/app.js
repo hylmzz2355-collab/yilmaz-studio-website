@@ -111,9 +111,18 @@ function renderPost(p) {
   } else a.append(body);
   return a;
 }
+// Yalnız önizleme adresinde görünen duyuru taslağı; canlı sitede hiç çıkmaz. Onaylanınca panelden yayımlanır, buradan silinir.
+const DRAFT_POST = {
+  title_tr: "Mendery'nin demosu 4 Ocak'ta çıkıyor (TASLAK)", title_en: "The Mendery demo is out on 4 January (DRAFT)",
+  published_at: "2026-12-26T09:00:00+03:00",
+  body_tr: "İlk oyunumuz Mendery'nin demosu 4 Ocak 2027'de çıkıyor. Ücretsiz; Windows için yilmazstudio.com'dan ve itch.io'dan indirebileceksin.\n\nDeden Salih Usta'dan kalan küçük dükkânı yeniden açıyorsun. Mahalleli eski eşyalarını getiriyor; tozunu alıyor, pasını söküyor, kırık parçasını değiştirip sahibine teslim ediyorsun. Dükkânda bir de kedi var: Zemberek.\n\nDemo Türkçe ve İngilizce, ikisinde de seslendirme var. Oynadıktan sonra düşünceni yorumlara yazarsan çok seviniriz; hepsini okuyoruz.\n\nYılmaz Studio",
+  body_en: "The demo of our first game, Mendery, comes out on 4 January 2027. It is free, and you will be able to download it for Windows from yilmazstudio.com and itch.io.\n\nYou reopen the small shop your grandfather, Master Salih, left you. Neighbors bring in their old things; you brush off the dust, take off the rust, replace the broken part and hand each one back to its owner. There is also a cat in the shop: Zemberek.\n\nThe demo is in Turkish and English, with voices in both. If you play it, tell us what you think in the comments. We read them all.\n\nYılmaz Studio",
+};
+const IS_PREVIEW = /^onizleme\.|\.pages\.dev$|^localhost$/.test(location.hostname);
 async function loadPosts(kind, target) {
   const box = $(target); if (!box) return;
-  const { data, error } = await db.from("posts").select("id,title_tr,title_en,summary_tr,summary_en,body_tr,body_en,cover_path,published_at,created_at").eq("kind", kind).eq("published", true).order("published_at", { ascending: false, nullsFirst: false }).order("created_at", { ascending: false }).limit(target === "latest-announcements" ? 3 : 50);
+  let { data, error } = await db.from("posts").select("id,title_tr,title_en,summary_tr,summary_en,body_tr,body_en,cover_path,published_at,created_at").eq("kind", kind).eq("published", true).order("published_at", { ascending: false, nullsFirst: false }).order("created_at", { ascending: false }).limit(target === "latest-announcements" ? 3 : 50);
+  if (IS_PREVIEW && kind === "announcement" && !error) data = [DRAFT_POST, ...(data || [])];
   const sec = target === "latest-announcements" ? $("latest-section") : null;
   if (error || !data?.length) {
     if (sec) { sec.hidden = true; return; }
@@ -128,7 +137,7 @@ async function loadPosts(kind, target) {
 // Panelde yayımlanmış madde yoksa bu taslak görünür. Tarihler hedeftir.
 const RM_DEFAULT = [
   { status: "done", when_tr: "2026", when_en: "2026", title_tr: "Dükkânın temelleri", title_en: "The foundations of the shop", body_tr: "Temizlik, onarım, müşteriler, sokak, Türkçe ve İngilizce seslendirme.", body_en: "Cleaning, repairs, customers, the street, and voices in Turkish and English." },
-  { status: "in_progress", when_tr: "Ocak 2027", when_en: "January 2027", title_tr: "Demo", title_en: "Demo", body_tr: "İlk 10 seviye, yaklaşık 2 saat. Bu sitede ve itch.io'da ücretsiz.", body_en: "The first 10 levels, about 2 hours. Free on this site and on itch.io." },
+  { status: "in_progress", when_tr: "4 Ocak 2027", when_en: "4 January 2027", title_tr: "Demo", title_en: "Demo", body_tr: "İlk 10 seviye, yaklaşık 2 saat. Bu sitede ve itch.io'da ücretsiz.", body_en: "The first 10 levels, about 2 hours. Free on this site and on itch.io." },
   { status: "planned", when_tr: "Şubat 2027", when_en: "February 2027", title_tr: "Demo güncellemesi", title_en: "Demo update", body_tr: "Yorumlarda yazılan sorunların düzeltmeleri ve seçilen öneriler.", body_en: "Fixes for problems reported in the comments, and selected suggestions." },
   { status: "planned", when_tr: "İlkbahar 2027", when_en: "Spring 2027", title_tr: "Yeni seviyeler ve Steam sayfası", title_en: "New levels and the Steam page", body_tr: "11–20. seviyeler: yeni eşyalar, yeni müşteriler ve hikâyenin devamı. Steam'de istek listesi açılır.", body_en: "Levels 11–20: new items, new customers and more of the story. Wishlisting opens on Steam." },
   { status: "planned", when_tr: "Yaz 2027", when_en: "Summer 2027", title_tr: "Hikâyenin sonu ve beta", title_en: "The end of the story and beta", body_tr: "21–30. seviyeler ve beta testçileriyle deneme.", body_en: "Levels 21–30 and testing with beta testers." },
@@ -139,6 +148,8 @@ async function loadRoadmap() {
   let { data, error } = await db.from("roadmap_items").select("title_tr,title_en,body_tr,body_en,when_tr,when_en,status,sort").eq("published", true).order("sort").order("created_at");
   box.textContent = "";
   if (error || !data?.length) data = RM_DEFAULT;
+  // Önizleme: paneldeki "Demo" maddesinin tarihi onaylanınca panelden değişecek; o zamana kadar burada yeni tarih görünür.
+  if (IS_PREVIEW) data = data.map((r) => (r.title_tr === "Demo" ? { ...r, when_tr: "4 Ocak 2027", when_en: "4 January 2027" } : r));
   const label = { planned: t("Planlandı", "Planned"), in_progress: t("Üzerinde çalışıyoruz", "In progress"), done: t("Tamamlandı", "Done") };
   data.forEach((r) => {
     const li = el("li", r.status);
