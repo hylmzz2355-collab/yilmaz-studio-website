@@ -220,6 +220,13 @@ document.querySelectorAll("form.nl-form").forEach((f) => f.addEventListener("sub
 }));
 
 async function unsubscribe() {
+  const y = YS.params().y, spans = document.querySelectorAll("#p-unsubscribe h1 span");
+  if (spans.length === 2) { spans[0].textContent = y ? "Yorum e-postaları" : "Bülten aboneliği"; spans[1].textContent = y ? "Comment emails" : "Newsletter subscription"; }
+  if (y) { // yorum e-postasındaki "kapat" bağlantısı
+    const { data, error } = /^[0-9a-f-]{36}$/i.test(y) ? await db.rpc("stop_comment_emails", { p_token: y }) : { data: false };
+    $("unsub-status").textContent = error ? t("Şu an işlem yapılamadı; lütfen daha sonra tekrar dene.", "Something went wrong; please try again later.") : data ? t("Yorum e-postaların kapatıldı. Yanıtları sitedeki zilde görmeye devam edersin.", "Comment emails are turned off. You will still see replies under the bell on the site.") : t("Bağlantı geçersiz. Kapatmak için destek@yilmazstudio.com adresine yazabilirsin.", "This link is not valid. To turn them off, email destek@yilmazstudio.com.");
+    return;
+  }
   const tok = YS.params().t, st = $("unsub-status");
   if (!tok || !/^[0-9a-f-]{36}$/i.test(tok)) { st.textContent = t("Bağlantı geçersiz. Çıkmak için destek@yilmazstudio.com adresine yazabilirsin.", "This link is not valid. To unsubscribe, email destek@yilmazstudio.com."); return; }
   const { data, error } = await db.rpc("unsubscribe_newsletter", { p_token: tok });
@@ -406,7 +413,7 @@ async function openAdmin() {
   if (!user) { stEl.textContent = "Yönetim paneli için giriş yapmalısın."; $("admin-root").textContent = ""; const a = el("a", "btn", "Giriş yap"); a.href = "#account"; $("admin-root").append(a); return; }
   if (await role() !== "admin") { stEl.textContent = "Bu hesabın yönetim paneline erişim yetkisi yok."; $("admin-root").textContent = ""; return; }
   stEl.textContent = "Oturum: " + user.email;
-  if (!adminMod) adminMod = await import("./admin.js?v=13");
+  if (!adminMod) adminMod = await import("./admin.js?v=14");
   adminMod.mount($("admin-root"), { db, YS, mediaUrl, user, refreshSite: () => { loadSettings(); loadFaq(); loaded.gallery = false; } });
 }
 
