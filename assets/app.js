@@ -138,18 +138,17 @@ async function loadPosts(kind, target) {
 const RM_DEFAULT = [
   { status: "done", when_tr: "2026", when_en: "2026", title_tr: "Dükkânın temelleri", title_en: "The foundations of the shop", body_tr: "Temizlik, onarım, müşteriler, sokak, Türkçe ve İngilizce seslendirme.", body_en: "Cleaning, repairs, customers, the street, and voices in Turkish and English." },
   { status: "in_progress", when_tr: "4 Ocak 2027", when_en: "4 January 2027", title_tr: "Demo", title_en: "Demo", body_tr: "İlk 7 seviye, 16 iş. Bu sitede ve itch.io'da ücretsiz.", body_en: "The first 7 levels, 16 jobs. Free on this site and on itch.io." },
-  { status: "planned", when_tr: "Şubat 2027", when_en: "February 2027", title_tr: "Demo güncellemesi", title_en: "Demo update", body_tr: "Yorumlarda yazılan sorunların düzeltmeleri ve seçilen öneriler.", body_en: "Fixes for problems reported in the comments, and selected suggestions." },
-  { status: "planned", when_tr: "İlkbahar 2027", when_en: "Spring 2027", title_tr: "Yeni seviyeler ve Steam sayfası", title_en: "New levels and the Steam page", body_tr: "11–20. seviyeler: yeni eşyalar, yeni müşteriler ve hikâyenin devamı. Steam'de istek listesi açılır.", body_en: "Levels 11–20: new items, new customers and more of the story. Wishlisting opens on Steam." },
-  { status: "planned", when_tr: "Yaz 2027", when_en: "Summer 2027", title_tr: "Hikâyenin sonu ve beta", title_en: "The end of the story and beta", body_tr: "21–30. seviyeler ve beta testçileriyle deneme.", body_en: "Levels 21–30 and testing with beta testers." },
-  { status: "planned", when_tr: "Sonbahar 2027", when_en: "Autumn 2027", title_tr: "Tam sürüm", title_en: "Full version", body_tr: "30 seviyenin tamamı Steam'de.", body_en: "All 30 levels on Steam." },
+  { status: "planned", when_tr: "Ocak 2027", when_en: "January 2027", title_tr: "Demo güncellemesi", title_en: "Demo update", body_tr: "Yorumlarda yazılan sorunların düzeltmeleri ve seçilen öneriler.", body_en: "Fixes for problems reported in the comments, and selected suggestions." },
+  { status: "planned", when_tr: "Şubat 2027", when_en: "February 2027", title_tr: "Steam sayfası ve beta", title_en: "Steam page and beta", body_tr: "Steam'de istek listesi açılır. 30 seviyenin tamamı beta testçileriyle denenir.", body_en: "Wishlisting opens on Steam. All 30 levels are tried with beta testers." },
+  { status: "planned", when_tr: "Mart 2027 ortası", when_en: "Mid-March 2027", title_tr: "Tam sürüm", title_en: "Full version", body_tr: "30 seviyenin tamamı Steam'de.", body_en: "All 30 levels on Steam." },
 ];
 async function loadRoadmap() {
   const box = $("roadmap-list"); if (!box) return;
   let { data, error } = await db.from("roadmap_items").select("title_tr,title_en,body_tr,body_en,when_tr,when_en,status,sort").eq("published", true).order("sort").order("created_at");
   box.textContent = "";
   if (error || !data?.length) data = RM_DEFAULT;
-  // Önizleme: paneldeki "Demo" maddesinin tarihi onaylanınca panelden değişecek; o zamana kadar burada yeni tarih görünür.
-  if (IS_PREVIEW) data = data.map((r) => (r.title_tr === "Demo" ? { ...r, when_tr: "4 Ocak 2027", when_en: "4 January 2027" } : r));
+  // Önizleme: yeni yol haritası onaylanınca panele yazılacak (supabase/2026-12-26-roadmap.sql); o zamana kadar yalnız burada görünür.
+  if (IS_PREVIEW) data = RM_DEFAULT;
   const label = { planned: t("Planlandı", "Planned"), in_progress: t("Üzerinde çalışıyoruz", "In progress"), done: t("Tamamlandı", "Done") };
   data.forEach((r) => {
     const li = el("li", r.status);
