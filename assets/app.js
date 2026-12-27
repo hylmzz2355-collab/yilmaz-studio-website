@@ -128,11 +128,10 @@ async function loadPosts(kind, target) {
 // Panelde yayımlanmış madde yoksa bu taslak görünür. Tarihler hedeftir.
 const RM_DEFAULT = [
   { status: "done", when_tr: "2026", when_en: "2026", title_tr: "Dükkânın temelleri", title_en: "The foundations of the shop", body_tr: "Temizlik, onarım, müşteriler, sokak, Türkçe ve İngilizce seslendirme.", body_en: "Cleaning, repairs, customers, the street, and voices in Turkish and English." },
-  { status: "in_progress", when_tr: "Ocak 2027", when_en: "January 2027", title_tr: "Demo", title_en: "Demo", body_tr: "İlk 10 seviye, yaklaşık 2 saat. Bu sitede ve itch.io'da ücretsiz.", body_en: "The first 10 levels, about 2 hours. Free on this site and on itch.io." },
-  { status: "planned", when_tr: "Şubat 2027", when_en: "February 2027", title_tr: "Demo güncellemesi", title_en: "Demo update", body_tr: "Yorumlarda yazılan sorunların düzeltmeleri ve seçilen öneriler.", body_en: "Fixes for problems reported in the comments, and selected suggestions." },
-  { status: "planned", when_tr: "İlkbahar 2027", when_en: "Spring 2027", title_tr: "Yeni seviyeler ve Steam sayfası", title_en: "New levels and the Steam page", body_tr: "11–20. seviyeler: yeni eşyalar, yeni müşteriler ve hikâyenin devamı. Steam'de istek listesi açılır.", body_en: "Levels 11–20: new items, new customers and more of the story. Wishlisting opens on Steam." },
-  { status: "planned", when_tr: "Yaz 2027", when_en: "Summer 2027", title_tr: "Hikâyenin sonu ve beta", title_en: "The end of the story and beta", body_tr: "21–30. seviyeler ve beta testçileriyle deneme.", body_en: "Levels 21–30 and testing with beta testers." },
-  { status: "planned", when_tr: "Sonbahar 2027", when_en: "Autumn 2027", title_tr: "Tam sürüm", title_en: "Full version", body_tr: "30 seviyenin tamamı Steam'de.", body_en: "All 30 levels on Steam." },
+  { status: "in_progress", when_tr: "4 Ocak 2027", when_en: "4 January 2027", title_tr: "Demo", title_en: "Demo", body_tr: "İlk 7 seviye, 16 iş. Bu sitede ve itch.io'da ücretsiz.", body_en: "The first 7 levels, 16 jobs. Free on this site and on itch.io." },
+  { status: "planned", when_tr: "Ocak 2027", when_en: "January 2027", title_tr: "Demo güncellemesi", title_en: "Demo update", body_tr: "Yorumlarda yazılan sorunların düzeltmeleri ve seçilen öneriler.", body_en: "Fixes for problems reported in the comments, and selected suggestions." },
+  { status: "planned", when_tr: "Şubat 2027", when_en: "February 2027", title_tr: "Steam sayfası ve beta", title_en: "Steam page and beta", body_tr: "Steam'de istek listesi açılır. 30 seviyenin tamamı beta testçileriyle denenir.", body_en: "Wishlisting opens on Steam. All 30 levels are tried with beta testers." },
+  { status: "planned", when_tr: "Mart 2027 ortası", when_en: "Mid-March 2027", title_tr: "Tam sürüm", title_en: "Full version", body_tr: "30 seviyenin tamamı Steam'de.", body_en: "All 30 levels on Steam." },
 ];
 async function loadRoadmap() {
   const box = $("roadmap-list"); if (!box) return;
@@ -220,6 +219,13 @@ document.querySelectorAll("form.nl-form").forEach((f) => f.addEventListener("sub
 }));
 
 async function unsubscribe() {
+  const y = YS.params().y, spans = document.querySelectorAll("#p-unsubscribe h1 span");
+  if (spans.length === 2) { spans[0].textContent = y ? "Yorum e-postaları" : "Bülten aboneliği"; spans[1].textContent = y ? "Comment emails" : "Newsletter subscription"; }
+  if (y) { // yorum e-postasındaki "kapat" bağlantısı
+    const { data, error } = /^[0-9a-f-]{36}$/i.test(y) ? await db.rpc("stop_comment_emails", { p_token: y }) : { data: false };
+    $("unsub-status").textContent = error ? t("Şu an işlem yapılamadı; lütfen daha sonra tekrar dene.", "Something went wrong; please try again later.") : data ? t("Yorum e-postaların kapatıldı. Yanıtları sitedeki zilde görmeye devam edersin.", "Comment emails are turned off. You will still see replies under the bell on the site.") : t("Bağlantı geçersiz. Kapatmak için destek@yilmazstudio.com adresine yazabilirsin.", "This link is not valid. To turn them off, email destek@yilmazstudio.com.");
+    return;
+  }
   const tok = YS.params().t, st = $("unsub-status");
   if (!tok || !/^[0-9a-f-]{36}$/i.test(tok)) { st.textContent = t("Bağlantı geçersiz. Çıkmak için destek@yilmazstudio.com adresine yazabilirsin.", "This link is not valid. To unsubscribe, email destek@yilmazstudio.com."); return; }
   const { data, error } = await db.rpc("unsubscribe_newsletter", { p_token: tok });
@@ -406,7 +412,7 @@ async function openAdmin() {
   if (!user) { stEl.textContent = "Yönetim paneli için giriş yapmalısın."; $("admin-root").textContent = ""; const a = el("a", "btn", "Giriş yap"); a.href = "#account"; $("admin-root").append(a); return; }
   if (await role() !== "admin") { stEl.textContent = "Bu hesabın yönetim paneline erişim yetkisi yok."; $("admin-root").textContent = ""; return; }
   stEl.textContent = "Oturum: " + user.email;
-  if (!adminMod) adminMod = await import("./admin.js?v=13");
+  if (!adminMod) adminMod = await import("./admin.js?v=14");
   adminMod.mount($("admin-root"), { db, YS, mediaUrl, user, refreshSite: () => { loadSettings(); loadFaq(); loaded.gallery = false; } });
 }
 

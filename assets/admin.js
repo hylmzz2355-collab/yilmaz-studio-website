@@ -152,12 +152,20 @@ async function feedback(body) {
 const CM_CAT = { bug: "Hata", suggestion: "Öneri", question: "Soru" }, CM_ST = { new: "Yeni", read: "Okundu", planned: "Planlandı", resolved: "Çözüldü" };
 const CM_VIS = { published: "Yayında", pending: "Onay bekliyor", hidden: "Gizli", rejected: "Reddedildi" };
 const CM_WHY = { link: "bağlantı var", email: "e-posta adresi var", phone: "telefon numarası olabilir", spam: "tekrarlanan harfler", caps: "hepsi büyük harf", word: "engelli sözcük", name: "yazanın adı süzgece takıldı" };
-let cmFilter = "all";
+let cmFilter = "all", cmMailed = false;
+// Bekleyen yorum e-postalarını gönderir (supabase/functions/yorum-eposta). Dönen metin panelde gösterilir.
+const MAIL_ERR = { no_password: "e-posta şifresi henüz girilmedi", password_refused: "Google e-posta şifresini kabul etmedi", not_allowed: "yetki yok" };
+async function sendMails(deneme) {
+  const { data: r, error } = await ctx.db.functions.invoke("yorum-eposta", { body: { deneme: !!deneme } });
+  if (error) { let c = ""; try { c = (await error.context.json()).error; } catch (e) { /* yanıt okunamadı */ } return "E-posta gönderilemedi" + (MAIL_ERR[c] ? ": " + MAIL_ERR[c] : "") + "."; }
+  return r.failed ? r.failed + " e-posta gönderilemedi; paneli açınca yeniden denenir." : r.sent ? r.sent + " e-posta gönderildi." : "";
+}
 async function comments(body) {
   const { data, error } = await ctx.db.rpc("admin_list_comments");
   if (error) { body.replaceChildren(h("p", { class: "note", text: "Yorum tablosu henüz kurulmadı. supabase/2026-12-25-comments.sql uygulanınca bu sekme çalışır." })); return; }
   const { data: words } = await ctx.db.rpc("admin_get_blocked_words");
-  const save = async (id, patch, msg) => { const { data: r, error: er } = await ctx.db.rpc("admin_update_comment", { p_id: id, ...patch }); if (er || r !== "ok") toast("Kaydedilemedi: " + (er?.message || r)); else { toast(msg); await poll(true); render(); } };
+  if (!cmMailed && data.some((c) => c.notify_email)) { cmMailed = true; sendMails().then((m) => m && toast(m)); }
+  const save = async (id, patch, msg) => { const { data: r, error: er } = await ctx.db.rpc("admin_update_comment", { p_id: id, ...patch }); if (er || r !== "ok") toast("Kaydedilemedi: " + (er?.message || r)); else { const mail = data.find((c) => c.id === id)?.notify_email ? await sendMails() : ""; toast(mail ? msg + " " + mail : msg); await poll(true); render(); } };
   const FILTERS = { all: ["Tümü", () => true], pending: ["Onay bekleyen", (c) => c.visibility === "pending"], new: ["Yeni", (c) => c.status === "new"], noreply: ["Yanıtlanmamış", (c) => !c.reply && c.visibility === "published"], bug: ["Hatalar", (c) => c.category === "bug"], suggestion: ["Öneriler", (c) => c.category === "suggestion"], question: ["Sorular", (c) => c.category === "question"], hidden: ["Gizli ya da reddedilen", (c) => c.visibility === "hidden" || c.visibility === "rejected"] };
   const list = data.filter(FILTERS[cmFilter][1]);
   const filter = h("select", { style: "width:auto", onchange: (e) => { cmFilter = e.target.value; render(); } }, Object.entries(FILTERS).map(([v, [l, fn]]) => h("option", { value: v, selected: v === cmFilter ? "" : null }, `${l} (${data.filter(fn).length})`)));
@@ -165,7 +173,7 @@ async function comments(body) {
   const items = list.map((c) => {
     const reply = h("textarea", { rows: 2, maxlength: 2000, placeholder: "Herkesin göreceği yanıt", value: c.reply || "" });
     return h("div", { class: "fb-item" + (c.visibility === "pending" ? " new" : "") },
-      h("div", null, h("b", { text: c.author_name + " " }), h("span", { class: "small", text: `${c.email} · ${fmt(c.created_at)} · ${c.lang.toUpperCase()}` })),
+      h("div", null, h("b", { text: c.author_name + " " }), h("span", { class: "small", text: `${c.email} · ${fmt(c.created_at)} · ${c.lang.toUpperCase()}${c.notify_email ? " · e-posta istiyor" : ""}` })),
       h("div", null, h("span", { class: "chip" + (c.category === "bug" ? " warn" : ""), text: CM_CAT[c.category] }), h("span", { class: "chip", text: CM_VIS[c.visibility] + (c.visibility === "pending" && c.flag_reason ? ": " + (CM_WHY[c.flag_reason] || c.flag_reason) : "") }), h("span", { class: "chip", text: (c.rating ? c.rating + "/5 puan · " : "") + c.like_count + " beğeni" })),
       h("div", { class: "msg", text: c.body }),
       c.visibility === "pending" ? h("div", null, btn("", "Onayla ve yayımla", () => save(c.id, { p_visibility: "published" }, "Yorum yayında.")), btn("danger", "Reddet", () => save(c.id, { p_visibility: "rejected" }, "Yorum reddedildi."))) : null,
@@ -177,7 +185,7 @@ async function comments(body) {
   });
   const wbox = h("textarea", { rows: 8, value: words || "" });
   body.replaceChildren(
-    h("div", { class: "inline", style: "flex-wrap:wrap;margin-bottom:12px" }, filter, h("button", { class: "btn alt sm", type: "button", onclick: () => csv("yorumlar.csv", [["Tarih", "Ad", "Kategori", "Puan", "Beğeni", "Durum", "Görünürlük", "Yorum", "Yanıt"], ...list.map((c) => [fmt(c.created_at), c.author_name, CM_CAT[c.category], c.rating, c.like_count, CM_ST[c.status], CM_VIS[c.visibility], c.body, c.reply])]) }, "CSV indir")),
+    h("div", { class: "inline", style: "flex-wrap:wrap;margin-bottom:12px" }, filter, h("button", { class: "btn alt sm", type: "button", onclick: () => csv("yorumlar.csv", [["Tarih", "Ad", "Kategori", "Puan", "Beğeni", "Durum", "Görünürlük", "Yorum", "Yanıt"], ...list.map((c) => [fmt(c.created_at), c.author_name, CM_CAT[c.category], c.rating, c.like_count, CM_ST[c.status], CM_VIS[c.visibility], c.body, c.reply])]) }, "CSV indir"), h("button", { class: "btn alt sm", type: "button", onclick: async (e) => { const b = e.currentTarget; b.disabled = true; toast(await sendMails(true)); b.disabled = false; } }, "Bana deneme e-postası gönder")),
     h("p", { class: "small", text: "Temiz yorumlar hemen yayımlanır. Küfür, bağlantı ya da istenmeyen ileti içerebilecekler burada onay bekler." }),
     items.length ? h("div", null, items) : h("p", { class: "small", text: "Bu filtrede yorum yok." }),
     h("details", { style: "margin-top:20px" }, h("summary", { text: "Engelli sözcükler" }), h("p", { class: "small", text: "Her satıra bir sözcük. Sonuna * koyarsan o harflerle başlayan bütün sözcükler süzülür." }), wbox,
