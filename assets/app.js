@@ -40,16 +40,35 @@ document.addEventListener("click", (e) => {
 
 // ---------- Site ayarları: mağaza bağlantıları, demo, fragman, önce/sonra ----------
 let settings = {};
+let settingsLoaded = false;
+let settingsRequest = 0;
+function settingsStatus(ok) {
+  YS.settingsVerified = ok;
+  const status = $("demo-status");
+  if (status) status.hidden = ok;
+}
 async function loadSettings() {
-  const { data } = await db.from("site_settings").select("key,value");
-  settings = Object.fromEntries((data || []).map((r) => [r.key, r.value]));
+  const request = ++settingsRequest;
+  try {
+    const { data, error } = await db.from("site_settings").select("key,value");
+    if (request !== settingsRequest) return;
+    if (error || !Array.isArray(data)) { settingsStatus(false); return; }
+    settings = Object.fromEntries(data.map((r) => [r.key, r.value]));
+    settingsLoaded = true;
+    renderSettings();
+    settingsStatus(true);
+  } catch {
+    if (request === settingsRequest) settingsStatus(false);
+  }
+}
+function renderSettings() {
   // Demo sayfasında tek durum: bağlantı girildiyse indirme, yoksa "haber al"
   const demoReady = isHttps(settings.demo_url);
   if (demoReady && !$("demo-ready")) $("demo-soon").after($("demo-ready-tpl").content.cloneNode(true));
   if (!demoReady) $("demo-ready")?.remove();
   $("demo-soon").hidden = demoReady;
-  document.querySelectorAll("[data-demo-chip]").forEach((c) => { if (demoReady) c.textContent = t("Demo çıktı", "Demo out now"); });
-  document.querySelectorAll("[data-demo-btn]").forEach((c) => { if (demoReady) c.textContent = t("Demoyu indir", "Download the demo"); });
+  document.querySelectorAll("[data-demo-chip]").forEach((c) => { c.textContent = demoReady ? t("Demo çıktı", "Demo out now") : t("Demo: 4 Ocak 2027", "Demo: 4 January 2027"); });
+  document.querySelectorAll("[data-demo-btn]").forEach((c) => { c.textContent = demoReady ? t("Demoyu indir", "Download the demo") : t("Demo çıkınca haber al", "Get notified about the demo"); });
   document.querySelectorAll("a[data-setting]").forEach((a) => {
     const v = settings[a.dataset.setting];
     if (isHttps(v)) { a.href = v; a.hidden = false; } else { a.removeAttribute("href"); a.hidden = true; }
@@ -72,7 +91,7 @@ async function loadSettings() {
   setupCountdown();
   if (settings.before_image && settings.after_image) YS.beforeAfter(mediaUrl(settings.before_image), mediaUrl(settings.after_image));
 }
-document.addEventListener("ys:lang", () => { if (Object.keys(settings).length) loadSettings(); });
+document.addEventListener("ys:lang", () => { if (settingsLoaded) renderSettings(); });
 
 // ---------- Galeri ----------
 async function loadGallery() {
@@ -420,5 +439,5 @@ async function openAdmin() {
 db.from("posts").select("id", { count: "exact", head: true }).eq("kind", "devlog").eq("published", true).then(({ count }) => { document.querySelectorAll("[data-soon=devlog]").forEach((e) => { e.hidden = !!count; }); });
 
 yorum.init({ db, YS, t, el });
-Promise.allSettled([loadSettings(), loadFaq(), loadPosts("announcement", "latest-announcements"), document.fonts?.ready]).then(YS.ready);
+Promise.allSettled([loadSettings(), loadFaq(), loadPosts("announcement", "latest-announcements")]);
 onRoute(YS.page);
