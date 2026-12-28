@@ -167,7 +167,7 @@ footer{border-top:1px solid var(--ln);padding:44px var(--gut) 52px}
 @media(max-width:900px){.foot{grid-template-columns:1fr 1fr}}@media(max-width:480px){.foot{grid-template-columns:1fr}}
 
 /* yükleme ekranı: tozlu logo soldan sağa silinir */
-.yl{position:fixed;inset:0;z-index:100;display:grid;place-items:center;background:var(--paper);transition:opacity .4s ease;animation:yl-son .4s 6s forwards}
+.yl{position:fixed;inset:0;z-index:100;display:grid;place-items:center;background:var(--paper);transition:opacity .4s ease;animation:yl-son .4s 1s forwards}
 .yl.git{opacity:0;pointer-events:none}
 .yl-in{text-align:center;opacity:0;animation:yl-gel .3s .15s forwards}
 .yl p{font:500 1.15rem var(--serif);color:var(--mut);margin:18px auto 0}
@@ -233,4 +233,4 @@ button.more{background:none;border:0;color:var(--seal2);font:700 1.02rem var(--s
 .adm-grid{display:grid;gap:16px;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr))}
 .thumb{width:100%;aspect-ratio:16/9;object-fit:cover;border-radius:3px;background:var(--ln)}
 @media(max-width:480px){.acct{font-size:1rem}.lang-btn{font-size:1rem}.brand img{height:24px}header{gap:8px}}
-@media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}.yl{animation:yl-son 1ms 6s forwards!important}.yl-in{opacity:1}.yl-logo i{display:none}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important} .yl{display:none!important}.yl-in{opacity:1}.yl-logo i{display:none}}
