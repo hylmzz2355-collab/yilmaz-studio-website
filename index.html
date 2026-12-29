@@ -2,26 +2,26 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<title>Mendery | Yılmaz Studio</title>
-<meta name="description" content="Yılmaz Studio sakin, özenli oyunlar geliştiriyor. İlk oyunumuz Mendery: rahat bir antika temizleme, onarım ve dükkân simülasyonu. Demo: 4 Ocak 2027.">
+<title>Mendery | Cozy Antique Restoration Game – Yılmaz Studio</title>
+<meta name="description" content="Mendery is a cozy antique cleaning, restoration and repair game. Inherit your grandfather’s shop. Free Windows demo: 7 levels and 16 jobs, planned for January 4, 2027.">
 <link rel="canonical" href="https://yilmazstudio.com/">
 <link rel="alternate" hreflang="tr" href="https://yilmazstudio.com/?lang=tr">
 <link rel="alternate" hreflang="en" href="https://yilmazstudio.com/?lang=en">
 <link rel="alternate" hreflang="x-default" href="https://yilmazstudio.com/">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Yılmaz Studio">
-<meta property="og:title" content="Mendery | Yılmaz Studio">
-<meta property="og:description" content="Sakin, özenli oyunlar. İlk oyunumuz Mendery: rahat bir antika temizleme, onarım ve dükkân simülasyonu.">
+<meta property="og:title" content="Mendery | Cozy Antique Restoration Game – Yılmaz Studio">
+<meta property="og:description" content="Clean and repair treasured antiques in your grandfather’s workshop. Mendery is a cozy first-person restoration game.">
 <meta property="og:url" content="https://yilmazstudio.com/">
 <meta property="og:image" content="https://yilmazstudio.com/assets/og-mendery-brass.jpg?v=3">
-<meta property="og:image:alt" content="Mendery oyunundan akşam sokağında antika dükkânı">
+<meta property="og:image:alt" content="Mendery antique repair shop on an evening street">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
-<meta property="og:locale" content="tr_TR">
-<meta property="og:locale:alternate" content="en_US">
+<meta property="og:locale" content="en_US">
+<meta property="og:locale:alternate" content="tr_TR">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="Mendery | Yılmaz Studio">
-<meta name="twitter:description" content="Rahat bir antika temizleme, onarım ve dükkân simülasyonu. Demo yakında.">
+<meta name="twitter:title" content="Mendery | Cozy Antique Restoration Game – Yılmaz Studio">
+<meta name="twitter:description" content="Clean and repair treasured antiques in your grandfather’s workshop. Mendery is a cozy first-person restoration game.">
 <meta name="twitter:image" content="https://yilmazstudio.com/assets/og-mendery-brass.jpg?v=3">
 <meta name="theme-color" content="#F4ECDD">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
@@ -43,11 +43,11 @@ if(!/^(www\.)?yilmazstudio\.com$/.test(location.hostname)){var m=document.create
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Alegreya+Sans:wght@400;500;700;800&family=Alegreya:wght@500;700;800&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="assets/site.css?v=13">
+<link rel="stylesheet" href="assets/site.css?v=14">
 <noscript><style>.yl{display:none!important}</style></noscript>
 </head>
 <body>
-<!-- Yükleme ekranı: logonun üstündeki toz silinir. Site hazır olunca site.js kaldırır; betik çalışmazsa CSS 6 saniyede gizler. -->
+<!-- Yükleme ekranı: site.js ilk sayfayı kurunca kalkar; bağlantı ya da betik gecikirse CSS kısa sürede gizler. -->
 <div class="yl" id="yl" role="status"><div class="yl-in"><div class="yl-logo" aria-hidden="true"><img class="toz" src="assets/logo-wordmark-brass.png" alt="" width="504" height="146"><img class="net" src="assets/logo-wordmark-brass.png" alt="" width="504" height="146"><i></i></div><p><span lang="tr">Yükleniyor</span><span lang="en">Loading</span></p></div></div>
 <header>
 <a class="brand" href="#home" aria-label="Yılmaz Studio"><img class="wm" src="assets/logo-wordmark-brass.png" alt="Yılmaz Studio" width="504" height="146"></a>
@@ -83,7 +83,7 @@ if(!/^(www\.)?yilmazstudio\.com$/.test(location.hostname)){var m=document.create
 </nav>
 <main>
 
-<div class="page" id="p-home">
+<div class="page on" id="p-home">
 <div class="intro">
 <h1><span lang="tr">Sakin, özenli oyunlar.</span><span lang="en">Calm, careful games.</span></h1>
 <div>
@@ -92,7 +92,10 @@ if(!/^(www\.)?yilmazstudio\.com$/.test(location.hostname)){var m=document.create
 <a class="btn alt" href="#games"><span lang="tr">Tüm oyunlar</span><span lang="en">All games</span></a>
 <p class="small" data-countdown-line hidden></p>
 </div></div>
-<figure class="wipe"><div data-wipe data-before="assets/mendery-once.webp?v=4" data-after="assets/mendery-sonra.webp?v=4"></div>
+<figure class="wipe"><div class="ba tall" data-wipe>
+<img src="assets/mendery-once.webp?v=4" alt="Before cleaning" data-alt-tr="Temizlemeden önce" data-alt-en="Before cleaning" fetchpriority="high">
+<img class="after" src="assets/mendery-sonra.webp?v=4" alt="After cleaning" data-alt-tr="Temizledikten sonra" data-alt-en="After cleaning">
+</div>
 <figcaption><span lang="tr">Çizgiyi sürükle: oyundan bir eşya, temizlemeden önce ve sonra.</span><span lang="en">Drag the line: an item from the game, before and after cleaning.</span></figcaption></figure>
 
 <section class="s">
@@ -157,6 +160,7 @@ if(!/^(www\.)?yilmazstudio\.com$/.test(location.hostname)){var m=document.create
 </div>
 
 <div class="page" id="p-demo"><h1><span lang="tr"><span data-game>Mendery</span> demosu</span><span lang="en"><span data-game>Mendery</span> demo</span></h1>
+<p class="note" id="demo-status" role="status" hidden><span lang="tr">Güncel demo indirme durumu doğrulanamadı. Lütfen bir süre sonra tekrar kontrol et.</span><span lang="en">We could not verify the current demo download status. Please check again shortly.</span></p>
 <div id="demo-soon">
 <p class="lead"><span lang="tr">Demo 4 Ocak 2027'de çıkacak. İlk 7 seviye ve 16 iş var; buradan ve itch.io'dan ücretsiz indirebileceksin.</span><span lang="en">The demo comes out on 4 January 2027. It has the first 7 levels and 16 jobs, and you will be able to download it for free here and on itch.io.</span></p>
 <div class="stores"><a class="btn" href="#demo" data-to-nl><span lang="tr">Demo çıkınca haber al</span><span lang="en">Get notified when it is out</span></a></div>
@@ -359,7 +363,7 @@ if(!/^(www\.)?yilmazstudio\.com$/.test(location.hostname)){var m=document.create
 </div></footer>
 <div class="cerez" id="cerez" role="region" data-aria-tr="Çerez bilgisi" data-aria-en="Cookie note" hidden><p><span lang="tr">Reklam ya da izleme çerezi kullanmıyoruz. Tarayıcında yalnızca dil seçimin ve giriş yaparsan oturumun saklanır. <a href="#privacy">Ayrıntılar</a></span><span lang="en">We use no advertising or tracking cookies. Your browser only stores your language and, if you sign in, your session. <a href="#privacy">Details</a></span></p><button class="btn sm" type="button" id="cerez-ok"><span lang="tr">Tamam</span><span lang="en">OK</span></button></div>
 <template id="nl-tpl"><div class="nl"><p style="margin:0 0 10px"><span lang="tr">Demo çıktığında ve önemli bir gelişme olduğunda e-posta gönderelim. Ayda en fazla birkaç e-posta.</span><span lang="en">We'll email you when the demo is out and when there is big news. A few emails a month at most.</span></p><form class="nl-form" novalidate><input type="email" name="email" required maxlength="254" autocomplete="email" data-ph-tr="e-posta@ornek.com" data-ph-en="name@example.com" data-aria-tr="E-posta" data-aria-en="Email"><button class="btn" type="submit" style="margin:0"><span lang="tr">Kaydol</span><span lang="en">Sign up</span></button><label class="consent"><input type="checkbox" name="consent" required><span><span lang="tr"><span data-game>Mendery</span> demosu ve Yılmaz Studio haberleri için bana e-posta gönderilmesine açık rıza veriyorum. İstediğim zaman abonelikten çıkabilirim. Ayrıntılar: <a href="#privacy">Gizlilik politikası</a>.</span><span lang="en">I agree to receive emails about the <span data-game>Mendery</span> demo and Yılmaz Studio news. I can unsubscribe at any time. Details: <a href="#privacy">Privacy policy</a>.</span></span></label><p class="small" role="status" style="flex-basis:100%;margin:0"></p></form></div></template>
-<script src="assets/site.js?v=14"></script>
-<script type="module" src="assets/app.js?v=17"></script>
+<script src="assets/site.js?v=15"></script>
+<script type="module" src="assets/app.js?v=18"></script>
 </body>
 </html>

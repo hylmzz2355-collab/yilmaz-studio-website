@@ -22,6 +22,8 @@
 
 25 Aralık 2026 (2) güncellemesi: yorum e-postaları. Gönderen `supabase/functions/yorum-eposta` (Google Workspace SMTP, destek@yilmazstudio.com), veritabanı `supabase/2026-12-25-comment-emails.sql`. Şifre yalnız Supabase > Edge Functions > Secrets içinde `SMTP_PASS` adıyla durur. İşlev kendi yönetici denetimini yapar (`verify_jwt` kapalı).
 
+28 Aralık 2026 (Kalfa, taslak): ilk sayfa veritabanı/font beklemeden açılır; önce/sonra görselleri doğrudan HTML'de yüklenir; temel TR/EN SEO başlıkları ve demo bağlantısının doğrulanamadığı durumda uyarı eklendi. Güncel ve geri çekilen indirme ayarı ile dil değişimi için `node tests/site-settings-smoke.cjs` (canlı servise bağlanmaz).
+
 Eski notlar (bir kısmı artık tamam):
 - Giriş, hesap, admin/editör rolleri, 2 aşamalı doğrulama
 - Admin paneli, duyuru/günlük, sürüm geçmişi, medya yükleme
