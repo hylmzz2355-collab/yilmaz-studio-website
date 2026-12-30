@@ -7,12 +7,14 @@ var YS=window.YS={page:"home"};
 
 var TITLES={games:["Oyunlarımız","Games"],mendery:["Mendery","Mendery"],demo:["Demo","Demo"],roadmap:["Yol haritası","Roadmap"],news:["Duyurular","Announcements"],devlogs:["Geliştirme günlükleri","Devlogs"],press:["Basın kiti","Press kit"],support:["SSS ve destek","FAQ & support"],feedback:["Sorun bildir","Report a bug"],comments:["Yorumlar","Comments"],terms:["Demo koşulları","Demo terms"],about:["Hakkımızda","About"],privacy:["Gizlilik politikası","Privacy policy"],account:["Hesabım","My account"]};
 var GAME_TITLE=["Mendery | Antika Temizleme ve Tamir Oyunu – Yılmaz Studio","Mendery | Cozy Antique Restoration Game – Yılmaz Studio"];
+var HOME_TITLE=["Yılmaz Studio | Mendery, Antika Temizleme ve Tamir Oyunu","Yılmaz Studio | Mendery, a Cozy Antique Restoration Game"];
+var HOME_DESC=["Yılmaz Studio sakin, özenli oyunlar geliştiren bağımsız bir oyun stüdyosu. İlk oyunumuz Mendery: dedenin dükkânında antikaları temizle ve onar. Ücretsiz Windows demosu 4 Ocak 2027'de.","Yılmaz Studio is an indie game studio making calm, careful games. Our first game is Mendery: clean, restore and repair antiques in your grandfather’s shop. Free Windows demo planned for January 4, 2027."];
 var DESC=["Dedenin antika tamir dükkânını devral. Eşyaları temizle ve onar; Mendery sakin bir birinci şahıs restorasyon oyunu.","Inherit your grandfather’s antique repair shop. Clean and repair treasured objects in Mendery, a cozy first-person restoration game."];
 var DEMO_DESC=["Mendery Windows demosu: 7 seviye, 16 iş, Türkçe ve İngilizce. Hedef çıkış: 4 Ocak 2027.","Mendery Windows demo: 7 levels, 16 jobs, Turkish and English. Planned release: January 4, 2027."];
 function title(){
- var en=document.documentElement.lang==="en",i=en?1:0,x=TITLES[YS.page],main=YS.page==="home"||YS.page==="mendery",demo=YS.page==="demo";
- var name=main?GAME_TITLE[i]:demo?(en?"Mendery | Free Windows Demo – Yılmaz Studio":"Mendery | Ücretsiz Windows Demosu – Yılmaz Studio"):(x?x[i]:"Mendery")+" | Yılmaz Studio";
- var desc=demo?DEMO_DESC[i]:DESC[i];
+ var en=document.documentElement.lang==="en",i=en?1:0,x=TITLES[YS.page],home=YS.page==="home",main=YS.page==="mendery",demo=YS.page==="demo";
+ var name=home?HOME_TITLE[i]:main?GAME_TITLE[i]:demo?(en?"Mendery | Free Windows Demo – Yılmaz Studio":"Mendery | Ücretsiz Windows Demosu – Yılmaz Studio"):(x?x[i]:"Mendery")+" | Yılmaz Studio";
+ var desc=home?HOME_DESC[i]:demo?DEMO_DESC[i]:DESC[i];
  document.title=name;
  [["meta[name=description]",desc],["meta[property='og:title']",name],["meta[property='og:description']",desc],["meta[name='twitter:title']",name],["meta[name='twitter:description']",desc],["meta[property='og:locale']",en?"en_US":"tr_TR"],["meta[property='og:locale:alternate']",en?"tr_TR":"en_US"],["meta[property='og:image:alt']",en?"Mendery antique repair shop on an evening street":"Mendery oyunundan akşam sokağında antika dükkânı"]].forEach(function(pair){var m=document.querySelector(pair[0]);if(m)m.content=pair[1]});
 }
