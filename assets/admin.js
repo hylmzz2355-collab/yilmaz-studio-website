@@ -58,7 +58,7 @@ function render() {
 const PAGE_LABELS = { home: "Ana sayfa", games: "Oyunlarımız", mendery: "Oyun sayfası", demo: "Demo", roadmap: "Yol haritası", news: "Duyurular", devlogs: "Günlükler", press: "Basın kiti", business: "İş birliği", support: "Destek", feedback: "Geri bildirim", about: "Hakkımızda", privacy: "Gizlilik", comments: "Yorumlar", terms: "Demo koşulları", unsubscribe: "Bülten çıkışı", newsletter: "Bülten" };
 const SRC_LABELS = { direct: "Doğrudan", search: "Arama motoru", social: "Sosyal medya", other: "Diğer siteler" };
 const CLICK_LABELS = { youtube: "YouTube", instagram: "Instagram", discord: "Discord", steam: "Steam", itch: "itch.io", email: "E-posta bağlantısı" };
-const DL_LABELS = { demo: "Demo", "logo-main": "Ana logo", "logo-icon": "Simge", "logo-wordmark": "Yazı logosu", "press-zip": "Basın kiti (ZIP)", "art-key": "Ana görsel", "art-gif": "Kısa GIF" };
+const DL_LABELS = { demo: "Demo", "logo-main": "Ana logo", "logo-icon": "Simge", "logo-wordmark": "Yazı logosu", "press-zip": "Basın kiti (ZIP)", "creator-zip": "İçerik paketi (ZIP)", "art-key": "Ana görsel", "art-gif": "Kısa GIF" };
 const EV_LABELS = { newsletter_signup: "Bülten kaydı", feedback_sent: "Geri bildirim gönderildi", trailer_play: "Fragman oynatma", signup: "Yeni hesap (kayıt formu)", beta_join: "Beta testçisi olan", comment_sent: "Yorum gönderildi", business_sent: "İş birliği başvurusu" };
 
 async function overview(body) {
