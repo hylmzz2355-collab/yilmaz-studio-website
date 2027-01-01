@@ -1,4 +1,4 @@
--- Yol haritası: Ocak, Şubat, Mart 2027 (onaydan sonra çalıştırılır; satır silmez, eskisi yayından kalkar)
+-- Yol haritası: Ocak, Şubat, Mart 2027 (27 Aralık 2026'da uygulandı; satır silmez, eskisi yayından kalkar)
 begin;
 update public.roadmap_items set when_tr='4 Ocak 2027', when_en='4 January 2027', body_tr='İlk 7 seviye, 16 iş. Bu sitede ve itch.io''da ücretsiz.', body_en='The first 7 levels, 16 jobs. Free on this site and on itch.io.' where id='e7307dc8-48d0-4efc-b498-b3eed00dca91';
 update public.roadmap_items set when_tr='Ocak 2027', when_en='January 2027' where id='1d61d32e-d9c0-4937-a15d-fa44b193d19f';

@@ -40,16 +40,35 @@ document.addEventListener("click", (e) => {
 
 // ---------- Site ayarları: mağaza bağlantıları, demo, fragman, önce/sonra ----------
 let settings = {};
+let settingsLoaded = false;
+let settingsRequest = 0;
+function settingsStatus(ok) {
+  YS.settingsVerified = ok;
+  const status = $("demo-status");
+  if (status) status.hidden = ok;
+}
 async function loadSettings() {
-  const { data } = await db.from("site_settings").select("key,value");
-  settings = Object.fromEntries((data || []).map((r) => [r.key, r.value]));
+  const request = ++settingsRequest;
+  try {
+    const { data, error } = await db.from("site_settings").select("key,value");
+    if (request !== settingsRequest) return;
+    if (error || !Array.isArray(data)) { settingsStatus(false); return; }
+    settings = Object.fromEntries(data.map((r) => [r.key, r.value]));
+    settingsLoaded = true;
+    renderSettings();
+    settingsStatus(true);
+  } catch {
+    if (request === settingsRequest) settingsStatus(false);
+  }
+}
+function renderSettings() {
   // Demo sayfasında tek durum: bağlantı girildiyse indirme, yoksa "haber al"
   const demoReady = isHttps(settings.demo_url);
   if (demoReady && !$("demo-ready")) $("demo-soon").after($("demo-ready-tpl").content.cloneNode(true));
   if (!demoReady) $("demo-ready")?.remove();
   $("demo-soon").hidden = demoReady;
-  document.querySelectorAll("[data-demo-chip]").forEach((c) => { if (demoReady) c.textContent = t("Demo çıktı", "Demo out now"); });
-  document.querySelectorAll("[data-demo-btn]").forEach((c) => { if (demoReady) c.textContent = t("Demoyu indir", "Download the demo"); });
+  document.querySelectorAll("[data-demo-chip]").forEach((c) => { c.textContent = demoReady ? t("Demo çıktı", "Demo out now") : t("Demo: 4 Ocak 2027", "Demo: 4 January 2027"); });
+  document.querySelectorAll("[data-demo-btn]").forEach((c) => { c.textContent = demoReady ? t("Demoyu indir", "Download the demo") : t("Demo çıkınca haber al", "Get notified about the demo"); });
   document.querySelectorAll("a[data-setting]").forEach((a) => {
     const v = settings[a.dataset.setting];
     if (isHttps(v)) { a.href = v; a.hidden = false; } else { a.removeAttribute("href"); a.hidden = true; }
@@ -72,7 +91,7 @@ async function loadSettings() {
   setupCountdown();
   if (settings.before_image && settings.after_image) YS.beforeAfter(mediaUrl(settings.before_image), mediaUrl(settings.after_image));
 }
-document.addEventListener("ys:lang", () => { if (Object.keys(settings).length) loadSettings(); });
+document.addEventListener("ys:lang", () => { if (settingsLoaded) renderSettings(); });
 
 // ---------- Galeri ----------
 async function loadGallery() {
@@ -111,18 +130,9 @@ function renderPost(p) {
   } else a.append(body);
   return a;
 }
-// Yalnız önizleme adresinde görünen duyuru taslağı; canlı sitede hiç çıkmaz. Onaylanınca panelden yayımlanır, buradan silinir.
-const DRAFT_POST = {
-  title_tr: "Mendery'nin demosu 4 Ocak'ta çıkıyor (TASLAK)", title_en: "The Mendery demo is out on 4 January (DRAFT)",
-  published_at: "2026-12-26T09:00:00+03:00",
-  body_tr: "İlk oyunumuz Mendery'nin demosu 4 Ocak 2027'de çıkıyor. Ücretsiz; Windows için yilmazstudio.com'dan ve itch.io'dan indirebileceksin.\n\nDeden Salih Usta'dan kalan küçük dükkânı yeniden açıyorsun. Mahalleli eski eşyalarını getiriyor; tozunu alıyor, pasını söküyor, kırık parçasını değiştirip sahibine teslim ediyorsun. Dükkânda bir de kedi var: Zemberek.\n\nDemo Türkçe ve İngilizce, ikisinde de seslendirme var. Oynadıktan sonra düşünceni yorumlara yazarsan çok seviniriz; hepsini okuyoruz.\n\nYılmaz Studio",
-  body_en: "The demo of our first game, Mendery, comes out on 4 January 2027. It is free, and you will be able to download it for Windows from yilmazstudio.com and itch.io.\n\nYou reopen the small shop your grandfather, Master Salih, left you. Neighbors bring in their old things; you brush off the dust, take off the rust, replace the broken part and hand each one back to its owner. There is also a cat in the shop: Zemberek.\n\nThe demo is in Turkish and English, with voices in both. If you play it, tell us what you think in the comments. We read them all.\n\nYılmaz Studio",
-};
-const IS_PREVIEW = /^onizleme\.|\.pages\.dev$|^localhost$/.test(location.hostname);
 async function loadPosts(kind, target) {
   const box = $(target); if (!box) return;
-  let { data, error } = await db.from("posts").select("id,title_tr,title_en,summary_tr,summary_en,body_tr,body_en,cover_path,published_at,created_at").eq("kind", kind).eq("published", true).order("published_at", { ascending: false, nullsFirst: false }).order("created_at", { ascending: false }).limit(target === "latest-announcements" ? 3 : 50);
-  if (IS_PREVIEW && kind === "announcement" && !error) data = [DRAFT_POST, ...(data || [])];
+  const { data, error } = await db.from("posts").select("id,title_tr,title_en,summary_tr,summary_en,body_tr,body_en,cover_path,published_at,created_at").eq("kind", kind).eq("published", true).order("published_at", { ascending: false, nullsFirst: false }).order("created_at", { ascending: false }).limit(target === "latest-announcements" ? 3 : 50);
   const sec = target === "latest-announcements" ? $("latest-section") : null;
   if (error || !data?.length) {
     if (sec) { sec.hidden = true; return; }
@@ -147,8 +157,6 @@ async function loadRoadmap() {
   let { data, error } = await db.from("roadmap_items").select("title_tr,title_en,body_tr,body_en,when_tr,when_en,status,sort").eq("published", true).order("sort").order("created_at");
   box.textContent = "";
   if (error || !data?.length) data = RM_DEFAULT;
-  // Önizleme: yeni yol haritası onaylanınca panele yazılacak (supabase/2026-12-26-roadmap.sql); o zamana kadar yalnız burada görünür.
-  if (IS_PREVIEW) data = RM_DEFAULT;
   const label = { planned: t("Planlandı", "Planned"), in_progress: t("Üzerinde çalışıyoruz", "In progress"), done: t("Tamamlandı", "Done") };
   data.forEach((r) => {
     const li = el("li", r.status);
@@ -255,6 +263,22 @@ $("feedback-form")?.addEventListener("submit", async (e) => {
   const { error } = await db.from("feedback").insert({ category: $("fb-category").value, message: $("fb-message").value.trim(), pc_specs: $("fb-specs").value.trim() || null, contact_email: $("fb-email").value.trim() || null });
   st.textContent = error ? t("Gönderilemedi. Yazdıkların duruyor; lütfen tekrar dene ya da destek@yilmazstudio.com adresine yaz.", "Could not send. Your text is still here; please try again or email destek@yilmazstudio.com.") : "";
   if (!error) { e.target.reset(); track("event", "feedback_sent"); fbSent = true; feedbackView(); $("fb-done").scrollIntoView({ block: "center" }); }
+  b.disabled = false;
+});
+
+// ---------- İş birliği başvurusu (giriş gerekmez) ----------
+const bzView = (sent) => { $("bz-done").hidden = !sent; $("business-form").hidden = sent; };
+$("bz-again")?.addEventListener("click", () => { bzView(false); $("bz-message").focus(); });
+$("business-form")?.addEventListener("submit", async (e) => {
+  e.preventDefault();
+  const b = e.submitter || e.target.querySelector("button"), st = $("bz-status"), v = (k) => $("bz-" + k).value.trim();
+  b.disabled = true; st.textContent = t("Gönderiliyor...", "Sending...");
+  const { error } = await db.functions.invoke("is-birligi", { body: { name: v("name"), email: v("email"), platform: v("platform"), link: v("link"), followers: v("followers"), kind: v("kind"), message: v("message"), website: v("website"), consent: $("bz-consent").checked, lang: document.documentElement.lang === "en" ? "en" : "tr" } });
+  const code = error?.context?.status;
+  st.textContent = !error ? "" : code === 429 ? t("Şu anda çok fazla başvuru var. Yazdıkların duruyor; yarın tekrar dene ya da destek@yilmazstudio.com adresine yaz.", "There are too many requests right now. Your text is still here; please try again tomorrow or email destek@yilmazstudio.com.")
+    : code === 400 ? t("Bazı alanlar eksik ya da hatalı. E-posta adresini, kanal bağlantısını ve mesajını (en az 10 karakter) kontrol et.", "Some fields are missing or wrong. Check your email address, channel link and message (at least 10 characters).")
+    : t("Gönderilemedi. Yazdıkların duruyor; lütfen tekrar dene ya da destek@yilmazstudio.com adresine yaz.", "Could not send. Your text is still here; please try again or email destek@yilmazstudio.com.");
+  if (!error) { e.target.reset(); track("event", "business_sent"); bzView(true); $("bz-done").scrollIntoView({ block: "center" }); }
   b.disabled = false;
 });
 
@@ -423,7 +447,7 @@ async function openAdmin() {
   if (!user) { stEl.textContent = "Yönetim paneli için giriş yapmalısın."; $("admin-root").textContent = ""; const a = el("a", "btn", "Giriş yap"); a.href = "#account"; $("admin-root").append(a); return; }
   if (await role() !== "admin") { stEl.textContent = "Bu hesabın yönetim paneline erişim yetkisi yok."; $("admin-root").textContent = ""; return; }
   stEl.textContent = "Oturum: " + user.email;
-  if (!adminMod) adminMod = await import("./admin.js?v=14");
+  if (!adminMod) adminMod = await import("./admin.js?v=15");
   adminMod.mount($("admin-root"), { db, YS, mediaUrl, user, refreshSite: () => { loadSettings(); loadFaq(); loaded.gallery = false; } });
 }
 
@@ -431,5 +455,5 @@ async function openAdmin() {
 db.from("posts").select("id", { count: "exact", head: true }).eq("kind", "devlog").eq("published", true).then(({ count }) => { document.querySelectorAll("[data-soon=devlog]").forEach((e) => { e.hidden = !!count; }); });
 
 yorum.init({ db, YS, t, el });
-Promise.allSettled([loadSettings(), loadFaq(), loadPosts("announcement", "latest-announcements"), document.fonts?.ready]).then(YS.ready);
+Promise.allSettled([loadSettings(), loadFaq(), loadPosts("announcement", "latest-announcements")]);
 onRoute(YS.page);

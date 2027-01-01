@@ -32,6 +32,7 @@ Deno.serve(async (req: Request) => {
   const db = createClient(url, key("SUPABASE_SECRET_KEYS", "SUPABASE_SERVICE_ROLE_KEY"), opt);
   let sent = 0, failed = 0;
   try {
+    await smtp.verify(); // şifre yanlışsa bildirimlerin deneme hakkı harcanmasın, panel sebebi söylesin
     if (deneme) { // örnekler yalnız yöneticinin kendi adresine gider
       const { data: u } = await caller.auth.getUser(auth.replace(/^Bearer /i, ""));
       for (const r of DENEME) { await send(u.user!.email!, r, "[Deneme] "); sent++; }
@@ -45,7 +46,7 @@ Deno.serve(async (req: Request) => {
     }
     return out({ sent, failed });
   } catch (e) {
-    const c = (e as { code?: string }).code ?? "unknown"; console.error("hata", c, (e as { responseCode?: number }).responseCode);
+    const c = (e as { code?: string }).code ?? "unknown"; console.error("hata", c, (e as { responseCode?: number }).responseCode, "uygulama sifresi bicimi:", /^[a-z]{16}$/i.test(pass));
     return out({ error: c === "EAUTH" ? "password_refused" : "send_failed", code: c, sent }, 502);
   } finally { smtp.close(); }
 });

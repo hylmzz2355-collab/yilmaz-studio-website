@@ -1,5 +1,5 @@
 -- Yılmaz Studio: yorum e-postaları (25 Aralık 2026)
--- DURUM: henüz uygulanmadı; Hüseyin'in onayını bekliyor.
+-- DURUM: canlı veri tabanına 27 Aralık 2026'da uygulandı.
 -- Yalnız sütun ve işlev ekler; hiçbir satırı silmez. Gönderen: supabase/functions/yorum-eposta
 begin;
 
@@ -43,7 +43,7 @@ language sql security definer set search_path = '' as $$
   with due as (
     select n.id from public.comment_notifications n join public.comments c on c.id = n.comment_id join auth.users u on u.id = n.user_id
     where n.email_due and n.emailed_at is null and n.email_attempts < 5 and n.created_at > now() - interval '7 days'
-      and c.notify_email and c.visibility = 'published' and (n.kind <> 'reply' or c.reply is not null) and u.email_confirmed_at is not null
+      and c.notify_email and c.visibility = 'published' and (n.kind <> 'reply' or c.reply is not null) and (n.kind <> 'status' or n.status = c.status) and u.email_confirmed_at is not null
     order by n.created_at limit least(greatest(p_limit, 1), 50) for update of n skip locked
   ), taken as (
     update public.comment_notifications n set emailed_at = now(), email_attempts = n.email_attempts + 1 from due where n.id = due.id
