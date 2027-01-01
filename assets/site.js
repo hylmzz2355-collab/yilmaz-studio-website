@@ -1,14 +1,36 @@
 /* Yılmaz Studio: dil, menü, sayfa geçişi, mini oyun. Veritabanı olmadan da çalışır. */
 (function(){
 "use strict";
-var PAGES=["home","games","mendery","demo","roadmap","news","devlogs","press","support","feedback","about","privacy","unsubscribe","account","admin"];
+var PAGES=["home","games","mendery","demo","roadmap","news","devlogs","press","business","support","feedback","comments","terms","about","privacy","unsubscribe","account","admin"];
 var nv=document.getElementById("nv"),sc=document.getElementById("sc"),bg=document.getElementById("bg");
 var YS=window.YS={page:"home"};
 
-function lang(l){document.documentElement.lang=l;document.querySelectorAll(".lang [data-l]").forEach(function(b){b.setAttribute("aria-pressed",String(b.dataset.l===l))});var ln=document.getElementById("lang-name");if(ln)ln.textContent=l==="tr"?"Türkçe":"English";try{localStorage.setItem("lang",l)}catch(e){}document.dispatchEvent(new CustomEvent("ys:lang",{detail:l}))}
-var saved=null;try{saved=localStorage.getItem("lang")}catch(e){}
-lang(saved==="tr"||saved==="en"?saved:"en");
-(function(){var btn=document.getElementById("lang-btn"),menu=document.getElementById("lang-menu");if(!btn||!menu)return;function show(o){menu.hidden=!o;btn.setAttribute("aria-expanded",String(o))}btn.onclick=function(e){e.stopPropagation();show(menu.hidden)};document.addEventListener("click",function(e){if(!menu.hidden&&!menu.contains(e.target))show(false)});document.addEventListener("keydown",function(e){if(e.key==="Escape")show(false)});menu.querySelectorAll("[data-l]").forEach(function(b){b.onclick=function(){lang(b.dataset.l);show(false);btn.focus()}})})();
+var TITLES={games:["Oyunlarımız","Games"],mendery:["Usta's Legacy","Usta's Legacy"],demo:["Demo","Demo"],roadmap:["Yol haritası","Roadmap"],news:["Duyurular","Announcements"],devlogs:["Geliştirme günlükleri","Devlogs"],press:["Basın kiti","Press kit"],business:["İş birliği","Business"],support:["SSS ve destek","FAQ & support"],feedback:["Sorun bildir","Report a bug"],comments:["Yorumlar","Comments"],terms:["Demo koşulları","Demo terms"],about:["Hakkımızda","About"],privacy:["Gizlilik politikası","Privacy policy"],account:["Hesabım","My account"]};
+var GAME_TITLE=["Usta's Legacy | Antika Temizleme ve Tamir Oyunu – Yılmaz Studio","Usta's Legacy | Cozy Antique Restoration Game – Yılmaz Studio"];
+var HOME_TITLE=["Yılmaz Studio Games | Usta's Legacy, Antika Temizleme ve Tamir Oyunu","Yılmaz Studio Games | Usta's Legacy, a Cozy Antique Restoration Game"];
+var HOME_DESC=["Yılmaz Studio (Yılmaz Studio Games) sakin, özenli oyunlar geliştiren bağımsız bir oyun stüdyosu. İlk oyunumuz Usta's Legacy: dedenin dükkânında antikaları temizle ve onar. Ücretsiz Windows demosu 4 Ocak 2027'de.","Yılmaz Studio (Yılmaz Studio Games) is an indie game studio making calm, careful games. Our first game is Usta's Legacy: clean, restore and repair antiques in your grandfather’s shop. Free Windows demo planned for January 4, 2027."];
+var DESC=["Dedenin antika tamir dükkânını devral. Eşyaları temizle ve onar; Usta's Legacy sakin bir birinci şahıs restorasyon oyunu.","Inherit your grandfather’s antique repair shop. Clean and repair treasured objects in Usta's Legacy, a cozy first-person restoration game."];
+var DEMO_DESC=["Usta's Legacy Windows demosu: 7 seviye, 16 iş, Türkçe ve İngilizce. Hedef çıkış: 4 Ocak 2027.","Usta's Legacy Windows demo: 7 levels, 16 jobs, Turkish and English. Planned release: January 4, 2027."];
+function title(){
+ var en=document.documentElement.lang==="en",i=en?1:0,x=TITLES[YS.page],home=YS.page==="home",main=YS.page==="mendery",demo=YS.page==="demo";
+ var name=home?HOME_TITLE[i]:main?GAME_TITLE[i]:demo?(en?"Usta's Legacy | Free Windows Demo – Yılmaz Studio":"Usta's Legacy | Ücretsiz Windows Demosu – Yılmaz Studio"):(x?x[i]:"Usta's Legacy")+" | Yılmaz Studio";
+ var desc=home?HOME_DESC[i]:demo?DEMO_DESC[i]:DESC[i];
+ document.title=name;
+ [["meta[name=description]",desc],["meta[property='og:title']",name],["meta[property='og:description']",desc],["meta[name='twitter:title']",name],["meta[name='twitter:description']",desc],["meta[property='og:locale']",en?"en_US":"tr_TR"],["meta[property='og:locale:alternate']",en?"tr_TR":"en_US"],["meta[property='og:image:alt']",en?"Usta's Legacy antique repair shop on an evening street":"Usta's Legacy oyunundan akşam sokağında antika dükkânı"]].forEach(function(pair){var m=document.querySelector(pair[0]);if(m)m.content=pair[1]});
+}
+/* data-aria-*, data-ph-*, data-tr/en: içine etiket konamayan yazılar tek dilde */
+function attrs(l,kok){(kok||document).querySelectorAll("[data-aria-tr]").forEach(function(e){e.setAttribute("aria-label",e.getAttribute("data-aria-"+l))});(kok||document).querySelectorAll("[data-ph-tr]").forEach(function(e){e.placeholder=e.getAttribute("data-ph-"+l)});(kok||document).querySelectorAll("option[data-tr]").forEach(function(e){e.textContent=e.getAttribute("data-"+l)})}
+function lang(l,secti){document.documentElement.lang=l;attrs(l);title();document.querySelectorAll("img[data-alt-tr]").forEach(function(i){i.alt=l==="tr"?i.dataset.altTr:i.dataset.altEn});document.querySelectorAll(".lang [data-l]").forEach(function(b){b.setAttribute("aria-pressed",String(b.dataset.l===l))});var ln=document.getElementById("lang-name");if(ln)ln.textContent=l==="tr"?"Türkçe":"English";if(secti)try{localStorage.setItem("ys_lang",l)}catch(e){}document.dispatchEvent(new CustomEvent("ys:lang",{detail:l}))}
+/* Oyundan kareler: oyun sayfası ve basın kiti aynı listeyi kullanır */
+var SHOTS=[["dukkan-disaridan","Akşam sokağında dükkân","The shop on an evening street"],["dukkan-ici","Dükkânın içi","Inside the shop"],["tezgah","Tezgâhta bir müşteri","A customer at the counter"],["kalan-kir","Kalan kiri gösteren temizlik","Cleaning, with the remaining dirt marked"],["once-sonra","Önce ve sonra fotoğrafı","The before and after photo"],["yukseltmeler","Dükkân defterinde yükseltmeler","Upgrades in the shop ledger"]];
+document.querySelectorAll("[data-shots]").forEach(function(box){SHOTS.forEach(function(s){var src="assets/mendery-"+s[0]+".webp?v=5",f=document.createElement("figure"),b=document.createElement("button"),i=new Image(),c=document.createElement("figcaption");
+b.type="button";b.dataset.zoom="";i.src=src;i.width=1600;i.height=900;i.loading="lazy";i.dataset.altTr=s[1];i.dataset.altEn=s[2];b.appendChild(i);
+[["tr",s[1]],["en",s[2]]].forEach(function(x){var e=document.createElement("span");e.lang=x[0];e.textContent=x[1];c.appendChild(e)});f.append(b,c);
+if(box.dataset.shots==="dl"){var a=document.createElement("a");a.className="dl";a.href=src;a.download="";a.dataset.download="art-"+s[0];a.innerHTML='<span lang="tr">İndir (WebP)</span><span lang="en">Download (WebP)</span>';f.appendChild(a)}
+box.appendChild(f)})});
+document.addEventListener("click",function(e){var b=e.target.closest&&e.target.closest("[data-zoom]");if(b){var i=b.querySelector("img");YS.lightbox(i.src,i.alt)}});
+lang(document.documentElement.lang==="tr"?"tr":"en");
+(function(){var btn=document.getElementById("lang-btn"),menu=document.getElementById("lang-menu");if(!btn||!menu)return;function show(o){menu.hidden=!o;btn.setAttribute("aria-expanded",String(o))}btn.onclick=function(e){e.stopPropagation();show(menu.hidden)};document.addEventListener("click",function(e){if(!menu.hidden&&!menu.contains(e.target))show(false)});document.addEventListener("keydown",function(e){if(e.key==="Escape")show(false)});menu.querySelectorAll("[data-l]").forEach(function(b){b.onclick=function(){lang(b.dataset.l,true);show(false);btn.focus()}})})();
 YS.t=function(tr,en){return document.documentElement.lang==="en"?en:tr};
 
 function menu(o){nv.classList.toggle("open",o);sc.classList.toggle("show",o);bg.setAttribute("aria-expanded",String(o))}
@@ -18,12 +40,14 @@ YS.params=function(){var raw=(location.hash||"").slice(1),o={};raw.split("&").sl
 function route(){var raw=(location.hash||"#home").slice(1);
 var h=raw.indexOf("access_token=")>=0||raw.indexOf("type=signup")>=0||raw.indexOf("type=recovery")>=0?"account":raw.split("&")[0];
 if(h==="play"){location.replace("#home");return}
-if(["game","game-dust-relic","game-relic-restorer","game-antique-restoration"].indexOf(h)>=0){location.replace("#mendery");return}
+/* oyunun eski sayfa adresleri */
+if(/^game(-|$)/.test(h)){location.replace("#mendery");return}
+if(h==="cookies")h="privacy";
 if(PAGES.indexOf(h)<0)h="home";
 var changed=h!==YS.page||!YS.routed;YS.page=h;YS.routed=true;
 document.querySelectorAll(".page").forEach(function(p){p.classList.toggle("on",p.id==="p-"+h)});
 document.querySelectorAll("nav a,.topnav a").forEach(function(a){a.classList.toggle("on",a.getAttribute("href")==="#"+h)});
-menu(false);if(changed)window.scrollTo(0,0);
+menu(false);title();if(changed)window.scrollTo(0,0);
 document.dispatchEvent(new CustomEvent("ys:route",{detail:h}));}
 addEventListener("hashchange",route);
 
@@ -34,6 +58,22 @@ YS.toast=function(msg){var d=document.createElement("div");d.className="toast";d
 /* Bülten formlarını şablondan kopyala */
 var tpl=document.getElementById("nl-tpl");
 document.querySelectorAll("[data-nl]").forEach(function(box){box.appendChild(tpl.content.cloneNode(true))});
+attrs(document.documentElement.lang);
+document.addEventListener("click",function(e){var a=e.target.closest&&e.target.closest("[data-to-nl]");if(!a)return;e.preventDefault();var n=document.getElementById("demo-nl");n.scrollIntoView({block:"center"});var i=n.querySelector("input[type=email]");if(i)i.focus({preventScroll:true})});
+
+/* İlk sayfa hazır olduğunda kaldır; veritabanı ve fontları bekletme. CSS de kısa bir geri dönüş sağlar. */
+YS.ready=function(){var y=document.getElementById("yl");if(!y||y.dataset.git)return;y.dataset.git="1";y.classList.add("git");setTimeout(function(){y.remove()},500)};
+setTimeout(YS.ready,1000);
+/* app.js veya bağlantı gecikirse indirme bilgisinin doğrulanmadığını açıkça belirt. */
+setTimeout(function(){var s=document.getElementById("demo-status");if(s&&!YS.settingsVerified)s.hidden=false},4000);
+
+/* Çerez bilgisi: onay gerektiren çerez yok, yalnız bilgi verilir */
+(function(){var c=document.getElementById("cerez"),ok=false;try{ok=localStorage.getItem("ys_cerez")==="1"}catch(e){}if(!c||ok)return;c.hidden=false;document.getElementById("cerez-ok").onclick=function(){c.hidden=true;try{localStorage.setItem("ys_cerez","1")}catch(e){}}})();
+
+/* Giriş yapınca geri dönülecek sayfa (bir saat geçerli) */
+YS.next=function(p){try{localStorage.setItem("ys_next",p+"|"+Date.now())}catch(e){}location.hash="#account"};
+YS.takeNext=function(){try{var v=(localStorage.getItem("ys_next")||"").split("|");localStorage.removeItem("ys_next");if(PAGES.indexOf(v[0])>=0&&Date.now()-v[1]<36e5)return v[0]}catch(e){}return null};
+document.addEventListener("click",function(e){var a=e.target.closest&&e.target.closest("[data-return]");if(a){e.preventDefault();YS.next(a.dataset.return)}});
 
 /* Önce/sonra kaydırıcısı: görsel adresleri gelince kurulur */
 YS.beforeAfter=function(beforeUrl,afterUrl){
@@ -48,6 +88,12 @@ var r=document.createElement("input");r.type="range";r.min="0";r.max="100";r.val
 r.oninput=function(){w.style.setProperty("--cut",r.value+"%")};
 w.append(a,b,line,t1,t2,r);box.appendChild(w)});
 document.querySelectorAll("#ba-home,#ba-game").forEach(function(s){s.hidden=false})};
+document.querySelectorAll("[data-wipe]").forEach(function(box){box.className="ba tall";
+function tag(cls,tr,en){var t=document.createElement("span");t.className="tag "+cls;[["tr",tr],["en",en]].forEach(function(x){var e=document.createElement("span");e.lang=x[0];e.textContent=x[1];t.appendChild(e)});return t}
+var line=document.createElement("div");line.className="line";
+var r=document.createElement("input");r.type="range";r.min="0";r.max="100";r.value="50";r.dataset.ariaTr="Önce ve sonra karşılaştırması";r.dataset.ariaEn="Before and after comparison";r.setAttribute("aria-label",YS.t(r.dataset.ariaTr,r.dataset.ariaEn));
+r.oninput=function(){box.style.setProperty("--cut",r.value+"%")};
+box.append(line,tag("l","Önce","Before"),tag("r","Sonra","After"),r)});
 
 /* Görsel büyütme */
 YS.lightbox=function(src,alt){var d=document.createElement("div");d.className="lb";d.tabIndex=-1;var i=new Image();i.src=src;i.alt=alt||"";d.appendChild(i);d.onclick=function(){d.remove()};d.onkeydown=function(e){if(e.key==="Escape")d.remove()};document.body.appendChild(d);d.focus()};
@@ -139,4 +185,5 @@ if(document.fonts&&document.fonts.ready)document.fonts.ready.then(go);else go();
 }
 
 route();
+YS.ready();
 })();
