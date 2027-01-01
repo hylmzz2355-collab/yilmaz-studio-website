@@ -1,11 +1,11 @@
 /* Yılmaz Studio: dil, menü, sayfa geçişi, mini oyun. Veritabanı olmadan da çalışır. */
 (function(){
 "use strict";
-var PAGES=["home","games","mendery","demo","roadmap","news","devlogs","press","support","feedback","comments","terms","about","privacy","unsubscribe","account","admin"];
+var PAGES=["home","games","mendery","demo","roadmap","news","devlogs","press","business","support","feedback","comments","terms","about","privacy","unsubscribe","account","admin"];
 var nv=document.getElementById("nv"),sc=document.getElementById("sc"),bg=document.getElementById("bg");
 var YS=window.YS={page:"home"};
 
-var TITLES={games:["Oyunlarımız","Games"],mendery:["Usta's Legacy","Usta's Legacy"],demo:["Demo","Demo"],roadmap:["Yol haritası","Roadmap"],news:["Duyurular","Announcements"],devlogs:["Geliştirme günlükleri","Devlogs"],press:["Basın kiti","Press kit"],support:["SSS ve destek","FAQ & support"],feedback:["Sorun bildir","Report a bug"],comments:["Yorumlar","Comments"],terms:["Demo koşulları","Demo terms"],about:["Hakkımızda","About"],privacy:["Gizlilik politikası","Privacy policy"],account:["Hesabım","My account"]};
+var TITLES={games:["Oyunlarımız","Games"],mendery:["Usta's Legacy","Usta's Legacy"],demo:["Demo","Demo"],roadmap:["Yol haritası","Roadmap"],news:["Duyurular","Announcements"],devlogs:["Geliştirme günlükleri","Devlogs"],press:["Basın kiti","Press kit"],business:["İş birliği","Business"],support:["SSS ve destek","FAQ & support"],feedback:["Sorun bildir","Report a bug"],comments:["Yorumlar","Comments"],terms:["Demo koşulları","Demo terms"],about:["Hakkımızda","About"],privacy:["Gizlilik politikası","Privacy policy"],account:["Hesabım","My account"]};
 var GAME_TITLE=["Usta's Legacy | Antika Temizleme ve Tamir Oyunu – Yılmaz Studio","Usta's Legacy | Cozy Antique Restoration Game – Yılmaz Studio"];
 var HOME_TITLE=["Yılmaz Studio Games | Usta's Legacy, Antika Temizleme ve Tamir Oyunu","Yılmaz Studio Games | Usta's Legacy, a Cozy Antique Restoration Game"];
 var HOME_DESC=["Yılmaz Studio (Yılmaz Studio Games) sakin, özenli oyunlar geliştiren bağımsız bir oyun stüdyosu. İlk oyunumuz Usta's Legacy: dedenin dükkânında antikaları temizle ve onar. Ücretsiz Windows demosu 4 Ocak 2027'de.","Yılmaz Studio (Yılmaz Studio Games) is an indie game studio making calm, careful games. Our first game is Usta's Legacy: clean, restore and repair antiques in your grandfather’s shop. Free Windows demo planned for January 4, 2027."];

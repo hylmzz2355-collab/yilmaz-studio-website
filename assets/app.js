@@ -266,6 +266,22 @@ $("feedback-form")?.addEventListener("submit", async (e) => {
   b.disabled = false;
 });
 
+// ---------- İş birliği başvurusu (giriş gerekmez) ----------
+const bzView = (sent) => { $("bz-done").hidden = !sent; $("business-form").hidden = sent; };
+$("bz-again")?.addEventListener("click", () => { bzView(false); $("bz-message").focus(); });
+$("business-form")?.addEventListener("submit", async (e) => {
+  e.preventDefault();
+  const b = e.submitter || e.target.querySelector("button"), st = $("bz-status"), v = (k) => $("bz-" + k).value.trim();
+  b.disabled = true; st.textContent = t("Gönderiliyor...", "Sending...");
+  const { error } = await db.functions.invoke("is-birligi", { body: { name: v("name"), email: v("email"), platform: v("platform"), link: v("link"), followers: v("followers"), kind: v("kind"), message: v("message"), website: v("website"), consent: $("bz-consent").checked, lang: document.documentElement.lang === "en" ? "en" : "tr" } });
+  const code = error?.context?.status;
+  st.textContent = !error ? "" : code === 429 ? t("Şu anda çok fazla başvuru var. Yazdıkların duruyor; yarın tekrar dene ya da destek@yilmazstudio.com adresine yaz.", "There are too many requests right now. Your text is still here; please try again tomorrow or email destek@yilmazstudio.com.")
+    : code === 400 ? t("Bazı alanlar eksik ya da hatalı. E-posta adresini, kanal bağlantısını ve mesajını (en az 10 karakter) kontrol et.", "Some fields are missing or wrong. Check your email address, channel link and message (at least 10 characters).")
+    : t("Gönderilemedi. Yazdıkların duruyor; lütfen tekrar dene ya da destek@yilmazstudio.com adresine yaz.", "Could not send. Your text is still here; please try again or email destek@yilmazstudio.com.");
+  if (!error) { e.target.reset(); track("event", "business_sent"); bzView(true); $("bz-done").scrollIntoView({ block: "center" }); }
+  b.disabled = false;
+});
+
 // ---------- Hesaplar: isteğe bağlı kayıt ve giriş (e-posta/şifre, Google) ----------
 const say = (id, m) => { const x = $(id); if (x) x.textContent = m; };
 const initialHref = location.href;
@@ -431,7 +447,7 @@ async function openAdmin() {
   if (!user) { stEl.textContent = "Yönetim paneli için giriş yapmalısın."; $("admin-root").textContent = ""; const a = el("a", "btn", "Giriş yap"); a.href = "#account"; $("admin-root").append(a); return; }
   if (await role() !== "admin") { stEl.textContent = "Bu hesabın yönetim paneline erişim yetkisi yok."; $("admin-root").textContent = ""; return; }
   stEl.textContent = "Oturum: " + user.email;
-  if (!adminMod) adminMod = await import("./admin.js?v=14");
+  if (!adminMod) adminMod = await import("./admin.js?v=15");
   adminMod.mount($("admin-root"), { db, YS, mediaUrl, user, refreshSite: () => { loadSettings(); loadFaq(); loaded.gallery = false; } });
 }
 

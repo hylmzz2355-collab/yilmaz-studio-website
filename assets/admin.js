@@ -26,7 +26,7 @@ function csv(name, rows) {
 }
 const field = (label, input) => h("div", null, h("label", { text: label }), input);
 
-const TABS = [["overview", "Genel bakış"], ["feedback", "Geri bildirimler"], ["comments", "Yorumlar"], ["newsletter", "Bülten"], ["posts", "Duyuru ve günlükler"], ["roadmap", "Yol haritası"], ["faq", "SSS"], ["media", "Galeri ve medya"], ["accounts", "Hesaplar"], ["settings", "Site ayarları"]];
+const TABS = [["overview", "Genel bakış"], ["feedback", "Geri bildirimler"], ["business", "İş birliği"], ["comments", "Yorumlar"], ["newsletter", "Bülten"], ["posts", "Duyuru ve günlükler"], ["roadmap", "Yol haritası"], ["faq", "SSS"], ["media", "Galeri ve medya"], ["accounts", "Hesaplar"], ["settings", "Site ayarları"]];
 
 export function mount(el, c) {
   ctx = c; root = el;
@@ -51,15 +51,15 @@ function render() {
   const tabs = h("div", { class: "adm-tabs", role: "tablist" }, TABS.map(([k, label]) => h("button", { type: "button", role: "tab", "aria-selected": String(k === tab), onclick: () => { tab = k; render(); } }, label, k === "feedback" ? h("span", { class: "badge", "data-fb-badge": "", hidden: !lastNew }, lastNew || "") : k === "comments" ? h("span", { class: "badge", "data-cm-badge": "", hidden: !cmNew }, cmNew || "") : null)));
   const body = h("div", null, h("p", { class: "small", text: "Yükleniyor…" }));
   root.append(tabs, body);
-  ({ overview, feedback, comments, newsletter, posts, roadmap, faq, media, accounts, settings })[tab](body).catch((e) => { body.textContent = "Bir hata oluştu: " + (e?.message || e); });
+  ({ overview, feedback, business, comments, newsletter, posts, roadmap, faq, media, accounts, settings })[tab](body).catch((e) => { body.textContent = "Bir hata oluştu: " + (e?.message || e); });
 }
 
 // ---------------- Genel bakış ----------------
-const PAGE_LABELS = { home: "Ana sayfa", games: "Oyunlarımız", mendery: "Oyun sayfası", demo: "Demo", roadmap: "Yol haritası", news: "Duyurular", devlogs: "Günlükler", press: "Basın kiti", support: "Destek", feedback: "Geri bildirim", about: "Hakkımızda", privacy: "Gizlilik", comments: "Yorumlar", terms: "Demo koşulları", unsubscribe: "Bülten çıkışı", newsletter: "Bülten" };
+const PAGE_LABELS = { home: "Ana sayfa", games: "Oyunlarımız", mendery: "Oyun sayfası", demo: "Demo", roadmap: "Yol haritası", news: "Duyurular", devlogs: "Günlükler", press: "Basın kiti", business: "İş birliği", support: "Destek", feedback: "Geri bildirim", about: "Hakkımızda", privacy: "Gizlilik", comments: "Yorumlar", terms: "Demo koşulları", unsubscribe: "Bülten çıkışı", newsletter: "Bülten" };
 const SRC_LABELS = { direct: "Doğrudan", search: "Arama motoru", social: "Sosyal medya", other: "Diğer siteler" };
 const CLICK_LABELS = { youtube: "YouTube", instagram: "Instagram", discord: "Discord", steam: "Steam", itch: "itch.io", email: "E-posta bağlantısı" };
 const DL_LABELS = { demo: "Demo", "logo-main": "Ana logo", "logo-icon": "Simge", "logo-wordmark": "Yazı logosu", "press-zip": "Basın kiti (ZIP)", "art-key": "Ana görsel", "art-gif": "Kısa GIF" };
-const EV_LABELS = { newsletter_signup: "Bülten kaydı", feedback_sent: "Geri bildirim gönderildi", trailer_play: "Fragman oynatma", signup: "Yeni hesap (kayıt formu)", beta_join: "Beta testçisi olan", comment_sent: "Yorum gönderildi" };
+const EV_LABELS = { newsletter_signup: "Bülten kaydı", feedback_sent: "Geri bildirim gönderildi", trailer_play: "Fragman oynatma", signup: "Yeni hesap (kayıt formu)", beta_join: "Beta testçisi olan", comment_sent: "Yorum gönderildi", business_sent: "İş birliği başvurusu" };
 
 async function overview(body) {
   const from = istDay(rangeDays - 1);
@@ -146,6 +146,25 @@ async function feedback(body) {
       h("button", { class: "btn alt sm", type: "button", onclick: () => csv("geri-bildirimler.csv", [["Tarih", "Kategori", "Durum", "Mesaj", "Bilgisayar", "E-posta", "Not"], ...data.map((f) => [fmt(f.created_at), FB_CAT[f.category], FB_STATUS[f.status], f.message, f.pc_specs, f.contact_email, f.admin_note])]) }, "CSV indir")),
     h("p", { class: "small", text: "Yeni bildirimler panel açıkken her dakika kontrol edilir; gelince bildirim çıkar ve menüde sayı görünür." }),
     data.length ? h("div", null, items) : h("p", { class: "small", text: "Bu filtrede bildirim yok." }));
+}
+
+// ---------------- İş birliği başvuruları ----------------
+const BZ_KIND = { key: "Oyun anahtarı", promo: "Tanıtım", sponsor: "Sponsorluk", other: "Diğer" };
+const BZ_PLATFORM = { youtube: "YouTube", twitch: "Twitch", tiktok: "TikTok", instagram: "Instagram", other: "Diğer" };
+async function business(body) {
+  const { data, error } = await ctx.db.from("business_inquiries").select("*").order("created_at", { ascending: false }).limit(500); if (error) throw error;
+  const items = data.map((f) => h("div", { class: "fb-item" + (f.status === "new" ? " new" : "") },
+    h("div", null, h("span", { class: "chip" }, BZ_KIND[f.kind] || f.kind), h("span", { class: "chip" }, BZ_PLATFORM[f.platform] || f.platform), f.mailed_at ? null : h("span", { class: "chip warn" }, "E-posta gitmedi"), h("span", { class: "small" }, fmt(f.created_at))),
+    h("p", null, h("b", { text: f.name }), f.followers ? " · " + f.followers + " takipçi" : "", f.lang === "en" ? " · İngilizce" : ""),
+    h("div", { class: "msg", text: f.message }),
+    h("p", { class: "small" }, "Kanal: ", /^https?:\/\//i.test(f.link) ? h("a", { href: f.link, target: "_blank", rel: "noopener noreferrer nofollow" }, f.link) : f.link),
+    h("p", { class: "small" }, "E-posta: ", h("a", { href: "mailto:" + encodeURIComponent(f.email).replace(/%40/g, "@") }, f.email)),
+    h("div", { class: "inline", style: "flex-wrap:wrap;margin-top:8px" },
+      h("select", { style: "width:auto", "aria-label": "Durum", onchange: async (e) => { const { error: er } = await ctx.db.from("business_inquiries").update({ status: e.target.value }).eq("id", f.id); toast(er ? "Kaydedilemedi: " + er.message : "Kaydedildi."); render(); } }, Object.entries(FB_STATUS).map(([v, l]) => h("option", { value: v, selected: v === f.status ? "" : null }, l))),
+      h("button", { class: "btn danger sm", type: "button", onclick: async () => { if (!confirm("Bu başvuru kalıcı olarak silinsin mi?")) return; const { error: er } = await ctx.db.from("business_inquiries").delete().eq("id", f.id); toast(er ? "Silinemedi: " + er.message : "Silindi."); render(); } }, "Sil"))));
+  body.replaceChildren(
+    h("p", { class: "small", text: "İş birliği sayfasından gelen başvurular. Her biri destek@yilmazstudio.com adresine de e-posta olarak gider; o e-postayı yanıtlarsan yanıtın başvuran kişiye gider." }),
+    data.length ? h("div", null, items) : h("p", { class: "small", text: "Henüz başvuru yok." }));
 }
 
 // ---------------- Yorumlar ----------------

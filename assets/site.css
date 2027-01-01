@@ -33,7 +33,7 @@ header{position:sticky;top:0;z-index:20;display:flex;align-items:center;gap:clam
 .topnav a:hover{border-color:var(--brass)}
 .topnav a.on{border-color:var(--seal)}
 .topnav a.cta{color:var(--seal2);font-weight:800}
-@media(min-width:1080px){.topnav{display:flex}}
+@media(min-width:1240px){.topnav{display:flex}}
 .acct,.lang-btn{font:500 1.05rem var(--sans);color:var(--ink);background:none;border:0;padding:8px 4px;text-decoration:none;white-space:nowrap;cursor:pointer;display:flex;align-items:center;gap:7px}
 .acct:hover,.lang-btn:hover{text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:.3em}
 .lang{position:relative}
